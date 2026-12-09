@@ -420,7 +420,7 @@ const escapeHtml=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').r
 const createRandomRoomCode=()=>`pb-${Math.floor(1000+Math.random()*9000)}`;
 const sanitizeRoomId=raw=>String(raw||'').trim().replace(/[.#$\[\]\/]/g,'-').slice(0,64);
 const sanitizeCourtView=raw=>{const v=String(raw||'').trim().toUpperCase();return(v==='ALL'||COURT_IDS.includes(v))?v:'A'};
-function createEmptyCourt(id='A'){return{id,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',courtSlots:[],setHistory:[],winner:null,history:[],updatedAt:0}}
+function createEmptyCourt(id='A'){return{id,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',courtSlots:[],setHistory:[],winner:null,history:[],startedAt:Date.now(),updatedAt:0}}
 function createEmptyState(){return{initialized:false,mode:'standard',targetScore:11,winByTwo:true,sideChangeAt6:true,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',setHistory:[],players:[],courtSlots:[],activeCourts:['A'],courts:{A:createEmptyCourt('A')},priorityQueue:[],seqPointer:0,nextPreviewText:'',recentLineups:[],nextForced:[],rotationVersion:2,winner:null,history:[],updatedAt:0}}
 function ensureCourts(s){
  if(!s||typeof s!=='object')return s;
@@ -966,18 +966,18 @@ function smartPlan(s,forced=[],avoidKey='',opts={}){
    for(const id of ids){
     const p=s.players[id],streak=streakMap.get(id),wait=waitMap.get(id),g=gamesMap.get(id);
     // 1) Games fairness + wait fairness (highest priority: keep everyone's game count within 0-1)
-    score+=(maxGames-g)*55+Math.min(wait,6)*8;
+    score+=(maxGames-g)*55+Math.min(wait,6)*11;
     if(prioritySet.has(id))score+=36;
     // 2) Streak protection: strongly prefer stopping at 2 consecutive games; hard-block 4th above
     score-=streak>=3?(360+(streak-3)*120):streak===2?75:streak===1?5:0;
     if(p.skipCount>0&&!mandatory.includes(id))score-=240;
     // 2.5) Multi-court cross-court circulation: avoid sticking to the same court repeatedly
     if(multi&&targetCourtId){
-     if(p.lastCourt===targetCourtId)score-=14;
+     if(p.lastCourt===targetCourtId)score-=9;
      const cc=p.courtCounts||{};
      const minC=Math.min(...openCourtIds.map(cid=>cc[cid]||0));
      const curC=cc[targetCourtId]||0;
-     if(curC>minC)score-=Math.min(curC-minC,3)*7;
+     if(curC>minC)score-=Math.min(curC-minC,3)*5;
     }
    }
    // When forming a shared bench Next-Up group across multiple courts, reward blending players from different previous courts
@@ -1015,7 +1015,20 @@ function smartPlan(s,forced=[],avoidKey='',opts={}){
  const chosen=shortlist[Math.floor(Math.random()*shortlist.length)];
  return{slots:chooseTeamOrder(s,chosen.ids),key:fourKey(chosen.ids)};
 }
-function lockSmartNext(s,forced=s.nextForced||[],reroll=false){
+function likelyNextCourt(s){
+ ensureCourts(s);
+ const ids=s.activeCourts||['A'];
+ if(ids.length<=1)return ids[0]||'A';
+ // Prefer the court closest to finishing: winner waiting > highest leading score > earliest startedAt
+ return [...ids].sort((a,b)=>{
+  const ca=s.courts[a],cb=s.courts[b];
+  const wa=ca?.winner?1:0,wb=cb?.winner?1:0;if(wa!==wb)return wb-wa;
+  const sa=Math.max(ca?.scoreA||0,ca?.scoreB||0),sb=Math.max(cb?.scoreA||0,cb?.scoreB||0);
+  if(sa!==sb)return sb-sa;
+  return (ca?.startedAt||0)-(cb?.startedAt||0);
+ })[0];
+}
+function lockSmartNext(s,forced=s.nextForced||[],reroll=false,hintCourtId=null){
  if(s.mode!=='casual_rand')return;
  ensureCourts(s);
  const multi=(s.activeCourts||['A']).length>1;
@@ -1031,7 +1044,8 @@ function lockSmartNext(s,forced=s.nextForced||[],reroll=false){
   const valid=Array.isArray(s.nextLineup)&&s.nextLineup.length===4&&new Set(s.nextLineup).size===4&&s.nextLineup.every(i=>bench.includes(i));
   if(valid&&!reroll&&fourKey(cleanForced)===fourKey(s.nextForced||[]))return;
   const previousKey=reroll&&valid?fourKey(s.nextLineup):'';
-  const plan=smartPlan(s,cleanForced,previousKey,{excludeIds:busy,targetCourtId:null});
+  const targetCid=hintCourtId||likelyNextCourt(s);
+  const plan=smartPlan(s,cleanForced,previousKey,{excludeIds:busy,targetCourtId:targetCid});
   s.nextForced=cleanForced;s.nextLineup=plan?.slots||null;
   delete s.nextIncomingIdx;
   return;
@@ -1329,7 +1343,7 @@ async function handleNextMatch(targetCourtId=null){
    });
   }
   if(n.mode==='casual_rand'&&n.rotationVersion===2)recordSmartMatch(n,finishedSlots);
-  Object.assign(court,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,winner:null,history:[]});
+  Object.assign(court,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,winner:null,history:[],startedAt:Date.now()});
   delete n.podiumReveal;sideChangeNotified=false;
   if(n.mode==='casual_rand'&&n.rotationVersion===2){
    court.courtSlots=[];
@@ -1355,7 +1369,8 @@ async function handleNextMatch(targetCourtId=null){
     if(nextSlots.includes(idx)){p.skipCount=0;p.benchWait=0}
     else{p.consecGames=0;p.benchWait=(p.benchWait||0)+1;if(p.skipCount>0)p.skipCount--}
    });
-   lockSmartNext(n,[],true);
+   const nextHint=(n.activeCourts||[]).filter(x=>x!==cid).sort((a,b)=>(n.courts[a]?.startedAt||0)-(n.courts[b]?.startedAt||0))[0]||cid;
+   lockSmartNext(n,[],true,nextHint);
    n.nextPreviewText=computeNextPreview(n);
   }else if(n.mode!=='standard'&&n.players?.length>=4){
    const [s0,s1,s2]=finishedSlots,stay=[s0,s1,s2];
