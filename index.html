@@ -118,34 +118,385 @@ header{background:#0d141b;border-bottom-color:#27323c;box-shadow:inset 0 -1px #f
 @media(max-height:480px) and (orientation:landscape){.draw-shell{gap:5px}.draw-heading{font-size:33px}.draw-focus{min-height:42px;padding:4px}.draw-focus-number{font-size:30px}.draw-focus-name{font-size:18px}.draw-team{min-height:82px;gap:3px;padding:6px}.draw-bench{max-height:45px}}
 @media(prefers-reduced-motion:reduce){.draw-slot,.draw-vs,.draw-progress>div{transition:none!important}}
 .smart-next-panel{padding:12px;margin:12px 0;background:#0c1a25;border:1px solid #426276;border-radius:8px}.smart-next-picks{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.smart-next-picks button{border:1px solid #405569;background:#192a39;color:#d8e5ef;border-radius:5px;padding:8px 10px;font-size:12px;font-weight:800}.smart-next-picks button.selected{background:#30451c;border-color:#c9ef36;color:#eaffad}.smart-next-picks button:disabled{opacity:.4}.smart-next-panel .hint{margin:7px 0}.smart-next-warning{color:#ffd16a!important}
+/* =====================================================
+   COURTSIDE VISIBILITY & UNIFIED REMOTE OVERRIDES
+   ===================================================== */
+.led-side{transition:background .28s ease,box-shadow .28s ease,border-color .28s ease}
+.led-side.side-a.serving{border-left:9px solid #24b5e7;border-right:0;background:radial-gradient(ellipse at 16% 50%,rgba(19,186,255,.40) 0%,rgba(12,78,118,.28) 44%,#07111a 86%);box-shadow:inset 0 0 72px rgba(19,186,255,.30),inset 12px 0 34px rgba(19,186,255,.36)}
+.led-side.side-b.serving{border-right:9px solid #ff4769;border-left:0;background:radial-gradient(ellipse at 84% 50%,rgba(255,71,105,.42) 0%,rgba(126,24,48,.30) 44%,#13090f 86%);box-shadow:inset 0 0 72px rgba(255,71,105,.32),inset -12px 0 34px rgba(255,71,105,.38)}
+.led-ribbon.swapped .led-side.side-a.serving{border-left:0;border-right:9px solid #24b5e7;background:radial-gradient(ellipse at 84% 50%,rgba(19,186,255,.40) 0%,rgba(12,78,118,.28) 44%,#07111a 86%);box-shadow:inset 0 0 72px rgba(19,186,255,.30),inset -12px 0 34px rgba(19,186,255,.36)}
+.led-ribbon.swapped .led-side.side-b.serving{border-right:0;border-left:9px solid #ff4769;background:radial-gradient(ellipse at 16% 50%,rgba(255,71,105,.42) 0%,rgba(126,24,48,.30) 44%,#13090f 86%);box-shadow:inset 0 0 72px rgba(255,71,105,.32),inset 12px 0 34px rgba(255,71,105,.38)}
+.led-side:not(.serving){border-color:#5b6774!important;background:radial-gradient(ellipse at 50% 50%,rgba(142,155,170,.16) 0%,rgba(44,52,62,.20) 50%,#090c11 100%)!important;box-shadow:inset 0 0 54px rgba(140,152,166,.14)!important}
+.led-side.serving .led-players{color:#f7fbff;text-shadow:0 2px 14px #000b}
+.led-side:not(.serving) .led-players{color:#9ca8b4;text-shadow:0 1px 4px #0008}
+.led-side.side-a.serving .led-score{color:#ffffff;text-shadow:0 0 4px #ffffffb8,0 0 26px rgba(19,186,255,.78),0 0 60px rgba(19,186,255,.36)}
+.led-side.side-b.serving .led-score{color:#ffffff;text-shadow:0 0 4px #ffffffb8,0 0 26px rgba(255,71,105,.80),0 0 60px rgba(255,71,105,.38)}
+.led-side:not(.serving) .led-score{color:#8f9ca8;text-shadow:0 0 14px rgba(155,168,182,.20)}
+.led-info{align-items:flex-start}
+.side-b .led-info,.swapped .side-a .led-info{align-items:flex-end}
+.swapped .side-b .led-info{align-items:flex-start}
+.led-side .led-info{padding-bottom:clamp(44px,8dvh,88px)}
+.remote-mode .led-side .led-info{padding-bottom:clamp(42px,8dvh,72px)}
+.serve-indicator,.serving .serve-indicator{position:absolute;bottom:clamp(16px,2.6dvh,30px);left:clamp(18px,2.4vw,30px);right:auto;display:inline-flex;align-items:center;gap:clamp(12px,1.5vw,22px);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:1;transition:opacity .22s}
+.led-side.side-b .serve-indicator,.led-ribbon.swapped .led-side.side-a .serve-indicator{left:auto;right:clamp(18px,2.4vw,30px);flex-direction:row-reverse}
+.led-ribbon.swapped .led-side.side-b .serve-indicator{left:clamp(18px,2.4vw,30px);right:auto;flex-direction:row}
+.serve-lamp{width:clamp(38px,min(5.4vw,8.2dvh),72px);height:clamp(38px,min(5.4vw,8.2dvh),72px);border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 35% 30%,#556270 0%,#333d47 55%,#1d242c 100%);border:2px solid #4c5966;box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.45);transition:background .2s,border-color .2s,box-shadow .2s,opacity .2s}
+.led-side:not(.serving) .serve-lamp{opacity:.42}
+.serve-lamp.lit{opacity:1!important;background:radial-gradient(circle at 34% 28%,#f4ff9c 0%,#d2ff16 52%,#96c400 100%);border-color:#ebff7a;box-shadow:0 0 18px rgba(210,255,22,.82),0 0 38px rgba(210,255,22,.38),inset 0 2px 6px rgba(255,255,255,.45)}
+.remote-mode .serve-lamp{width:clamp(30px,min(4.2vw,6dvh),50px);height:clamp(30px,min(4.2vw,6dvh),50px)}
+.ctrl-active-box{border-width:2px;border-radius:10px;padding:11px 12px;gap:10px}
+.ctrl-active-box.serving-a{border-color:#24b5e7;background:linear-gradient(180deg,#122838,#0c1722);box-shadow:0 0 20px rgba(36,181,231,.16),inset 0 1px #ffffff12}
+.ctrl-active-box.serving-b{border-color:#ee526a;background:linear-gradient(180deg,#301622,#170e15);box-shadow:0 0 20px rgba(238,82,106,.18),inset 0 1px #ffffff12}
+.ctrl-active-box .ctrl-header{font-size:14px;font-weight:800;letter-spacing:.4px;color:#edf5fc}
+.ctrl-action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctrl-action-row .btn{min-height:64px;font-size:clamp(15px,2.2vw,20px);padding:14px 10px}
+.victory-actions{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100%,460px);margin-top:6px}
+.victory-primary-btn{width:min(100%,340px);border:0!important;border-radius:12px!important;padding:18px 26px!important;font-size:clamp(19px,3vw,23px)!important;font-weight:900!important;background:linear-gradient(180deg,#ffdb58,#e0ae24)!important;color:#141005!important;box-shadow:0 10px 30px rgba(242,193,52,.32),inset 0 1px #fff7c2!important;letter-spacing:.4px}
+.victory-primary-btn:hover{filter:brightness(1.06)}
+.victory-secondary-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.victory-secondary-row button{border:1px solid #3c4d60;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:800;background:#162330;color:#c7d5e2}
+.victory-secondary-row button:hover{background:#203244}
+.btn-victory-undo{background:#2d2210!important;border-color:#9e7b34!important;color:#f5d88e!important}
+.btn-victory-undo:hover{background:#3e2f15!important}
+.btn-victory-podium{background:#15291e!important;border-color:#7d9c2f!important;color:#d6f57e!important}
+.btn-victory-podium:hover{background:#1d3929!important}
+.btn-stats-podium{width:100%;background:linear-gradient(180deg,#d8f44a,#b5d925);color:#111900;border:0;border-radius:9px;padding:12px;font-weight:900;font-size:15px;margin-top:8px;box-shadow:0 6px 20px rgba(201,239,54,.20)}
+.btn-stats-podium:hover{filter:brightness(1.06)}
+.guard-modal{z-index:280}
+.guard-card{width:min(100%,420px);text-align:center}
+.guard-desc{color:#bfd0df;font-size:13px;line-height:1.7;margin:0 0 14px}
+.guard-progress{height:5px;border-radius:99px;background:#1b2936;overflow:hidden;margin:0 0 16px}
+.guard-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#f5b93b,#d2ff16);transition:width .25s linear}
+.guard-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.guard-confirm-btn{border:0;border-radius:8px;padding:12px 10px;font-size:14px;font-weight:900;background:#e5bb4b;color:#141005}
+.guard-confirm-btn:disabled{background:#243240;color:#8fa2b4;opacity:1;cursor:not-allowed}
+
+/* =====================================================
+   MULTI-COURT (A–D) SWITCHER, OVERVIEW & COURT MANAGER
+   ===================================================== */
+.court-switcher-bar{display:none;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:7px 12px;background:#0a121b;border-bottom:1px solid #2a3a4a}
+.court-switcher-bar.visible{display:flex}
+.court-tab-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #384a5c;background:#14202c;color:#cbd8e5;border-radius:6px;padding:7px 13px;font-size:12px;font-weight:800;transition:background .15s,border-color .15s}
+.court-tab-btn:hover{background:#1d2e3f;border-color:#5b738b}
+.court-tab-btn.active{background:var(--lime);color:#101800;border-color:var(--lime)}
+.court-tab-win{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffce36;box-shadow:0 0 8px #ffce36}
+.court-tab-btn.active .court-tab-win{background:#101800;box-shadow:none}
+.court-count-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.court-count-btn{border:1px solid #3a4f63;background:#0c1724;color:#d6e4f0;border-radius:8px;padding:10px 6px;font-size:13px;font-weight:800;text-align:center}
+.court-count-btn small{display:block;font-size:10px;color:#8ea3b7;font-weight:600;margin-top:2px}
+.court-count-btn.selected{border-color:var(--lime);background:#1b2e19;color:#eaff9c}
+.court-count-btn.selected small{color:#c9ef36}
+.overview-wrap{display:none;flex:1;padding:12px clamp(10px,1.8vw,22px) 16px;background:radial-gradient(ellipse at 50% -20%,#1a273124,transparent 63%),#06090d}
+.overview-wrap.visible{display:flex;flex-direction:column;gap:12px}
+.overview-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:stretch}
+.ov-card{display:flex;flex-direction:column;border:1px solid #3e4e5e;border-radius:10px;overflow:hidden;background:#080d14;box-shadow:0 14px 34px #0009;cursor:pointer;transition:border-color .18s,transform .14s}
+.ov-card:hover{border-color:#69829b;transform:translateY(-1px)}
+.ov-card.has-winner{border-color:#e5bb4b;box-shadow:0 0 24px rgba(229,187,75,.22),0 14px 34px #0009}
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;background:linear-gradient(180deg,#1b2530,#111922);border-bottom:1px solid #324252}
+.ov-title{display:flex;align-items:center;gap:8px;font:900 14px 'Barlow Condensed',sans-serif;letter-spacing:1.4px;color:#eef5fc}
+.ov-badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#192836;color:#9cc2db;border:1px solid #355066}
+.ov-badge.win{background:#3f2f0d;color:#ffe282;border-color:#d8ad3c}
+.ov-head-actions{display:flex;gap:6px;align-items:center}
+.ov-btn{border:1px solid #44586c;background:#192634;color:#e5f0fa;border-radius:5px;padding:5px 10px;font-size:11px;font-weight:800}
+.ov-btn.primary{background:var(--yellow);color:#141005;border-color:var(--yellow)}
+.ov-body{flex:1;display:flex;min-height:190px}
+.overview-grid.courts-2 .ov-body{min-height:280px}
+.ov-side{position:relative;flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:16px clamp(12px,1.8vw,22px);gap:10px;overflow:hidden}
+.ov-side.side-b{flex-direction:row-reverse}
+.ov-side.side-a.serving{border-left:7px solid #24b5e7;background:radial-gradient(ellipse at 18% 50%,rgba(19,186,255,.36),rgba(12,78,118,.24) 48%,#071019 88%);box-shadow:inset 0 0 46px rgba(19,186,255,.22)}
+.ov-side.side-b.serving{border-right:7px solid #ff4769;background:radial-gradient(ellipse at 82% 50%,rgba(255,71,105,.38),rgba(126,24,48,.26) 48%,#13090f 88%);box-shadow:inset 0 0 46px rgba(255,71,105,.24)}
+.ov-side:not(.serving){border-color:#4d5966;background:radial-gradient(ellipse at 50% 50%,rgba(135,148,162,.14),#090c11 92%)}
+.ov-divider{width:1px;background:linear-gradient(180deg,transparent,#5a6b7a,transparent);flex-shrink:0}
+.ov-info{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding-bottom:36px}
+.ov-side.side-b .ov-info{align-items:flex-end;text-align:right}
+.ov-team-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:1.4px;color:#93a6b8}
+.ov-names{font-size:clamp(18px,2.1vw,30px);font-weight:900;line-height:1.25;overflow-wrap:anywhere;color:#f5faff;text-shadow:0 2px 10px #000b}
+.overview-grid.courts-2 .ov-names{font-size:clamp(22px,2.6vw,38px)}
+.ov-side:not(.serving) .ov-names{color:#9aa7b4;text-shadow:none}
+.ov-score-box{flex-shrink:0;display:flex;align-items:center;justify-content:center;min-width:28%}
+.ov-score{font:900 clamp(64px,8.5vw,118px)/.88 'Barlow Condensed','Arial Narrow',sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.overview-grid.courts-2 .ov-score{font-size:clamp(80px,11.5vw,165px)}
+.ov-side.side-a.serving .ov-score{text-shadow:0 0 3px #fffb,0 0 22px rgba(19,186,255,.76),0 0 46px rgba(19,186,255,.32)}
+.ov-side.side-b.serving .ov-score{text-shadow:0 0 3px #fffb,0 0 22px rgba(255,71,105,.78),0 0 46px rgba(255,71,105,.34)}
+.ov-side:not(.serving) .ov-score{color:#8c99a6}
+.ov-lamps{position:absolute;bottom:12px;left:clamp(12px,1.8vw,22px);display:inline-flex;gap:10px;align-items:center}
+.ov-side.side-b .ov-lamps{left:auto;right:clamp(12px,1.8vw,22px);flex-direction:row-reverse}
+.ov-lamp{width:clamp(20px,2.3vw,30px);height:clamp(20px,2.3vw,30px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#556270 0%,#333d47 55%,#1d242c 100%);border:1.5px solid #4d5b69;box-shadow:inset 0 1px 4px #0008;opacity:.42}
+.overview-grid.courts-2 .ov-lamp{width:clamp(26px,3vw,40px);height:clamp(26px,3vw,40px)}
+.ov-lamp.lit{opacity:1;background:radial-gradient(circle at 34% 28%,#f4ff9c 0%,#d2ff16 52%,#96c400 100%);border-color:#f0ff94;box-shadow:0 0 14px rgba(210,255,22,.85),0 0 28px rgba(210,255,22,.36)}
+.court-mgr-panel{padding:12px;margin:10px 0 12px;background:#0a1724;border:1px solid #35546d;border-radius:9px}
+.court-mgr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.court-mgr-chips{display:flex;gap:7px;flex-wrap:wrap}
+.court-mgr-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:#142433;border:1px solid #3a546b;font-size:12px;font-weight:800;color:#dce9f5}
+.draw-multi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.draw-multi-card{background:#0b1724;border:1px solid #354a5e;border-top:3px solid var(--lime);border-radius:6px;padding:10px 12px;opacity:.22;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.draw-multi-card.visible{opacity:1;transform:translateY(0)}
+.draw-multi-head{font:900 13px 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:var(--lime);margin-bottom:6px}
+.draw-multi-match{font-size:clamp(13px,2.2vw,17px);font-weight:800;line-height:1.45;color:#eff6fc;overflow-wrap:anywhere}
+.draw-multi-vs{color:#8fa6bc;font:800 12px 'Barlow Condensed',sans-serif;padding:0 5px}
+@media(max-width:768px){
+ .overview-grid{grid-template-columns:1fr}
+ .ov-body{min-height:132px}
+ .draw-multi-grid{grid-template-columns:1fr}
+}
+
+/* =====================================================
+   FINAL PODIUM — Motorsport Grand Prix Ceremony
+   ===================================================== */
+.podium-reveal{position:fixed;inset:0;z-index:270;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:max(14px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 18%,#1b2c3b 0%,#091018 56%,#04070c 100%);color:#f4f8fc;isolation:isolate}
+.podium-reveal.hidden{display:none!important}
+.podium-reveal::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.24;background-image:radial-gradient(circle,#b8c8d838 .7px,transparent 1px);background-size:4px 4px}
+.podium-reveal::after{content:"";position:absolute;inset:-40%;pointer-events:none;z-index:0;background:linear-gradient(102deg,transparent 43%,rgba(214,255,66,.12) 49.5%,transparent 56%);transform:translateX(-90%)}
+.podium-reveal.is-playing::after{animation:podiumSweep 1.25s cubic-bezier(.16,.75,.25,1) both}
+.podium-champ-beam{position:absolute;top:0;left:50%;width:min(52vw,520px);height:82%;transform:translateX(-50%) scaleX(.6);pointer-events:none;z-index:1;opacity:0;background:conic-gradient(from 180deg at 50% 0%,transparent 148deg,rgba(255,216,77,.24) 172deg,rgba(255,238,150,.36) 180deg,rgba(255,216,77,.24) 188deg,transparent 212deg);filter:blur(10px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,.84,.24,1)}
+.podium-reveal.champ-lit .podium-champ-beam{opacity:1;transform:translateX(-50%) scaleX(1)}
+.podium-checkered-bar{position:relative;z-index:2;height:7px;width:100%;flex-shrink:0;opacity:.62;background:repeating-conic-gradient(#d8e3ee 0% 25%,#121a24 0% 50%) 0 0/14px 14px;border-bottom:1px solid #3c4d5e}
+.podium-shell{position:relative;z-index:2;flex:1;min-height:0;width:min(100%,1060px);margin:0 auto;padding:12px clamp(12px,2.4vw,28px) 10px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.podium-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.podium-header{min-width:0}
+.podium-kicker{font:800 clamp(10px,1.2vw,13px) 'Barlow Condensed',sans-serif;letter-spacing:.26em;color:#cfff00;text-transform:uppercase}
+.podium-title{font:900 clamp(34px,7vw,76px)/.95 'Barlow Condensed',Impact,sans-serif;letter-spacing:.055em;margin:4px 0 4px;color:#f7fbff;text-shadow:0 4px 26px #000a}
+.podium-subtitle{font-size:clamp(11px,1.4vw,14px);color:#9eb2c4;font-weight:700}
+.podium-controls{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.podium-btn{border:1px solid #4c5f72;background:#111d29ee;color:#e7f0f8;border-radius:6px;padding:8px 13px;font-size:12px;font-weight:800}
+.podium-btn:hover{background:#1c2d3e;border-color:#748ca3}
+.podium-btn.continue{border-color:#7ea632;background:#192e1bee;color:#dcff82}
+.podium-btn.continue:hover{background:#244226;border-color:#a8d948}
+.podium-btn.restart{border-color:#b88e35;background:#332612ee;color:#ffe299}
+.podium-btn.restart:hover{background:#473518;border-color:#e5b94d}
+.podium-stage{position:relative;flex:1;min-height:240px;max-height:560px;margin:auto 0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:end;gap:clamp(8px,2vw,24px);padding-top:16px}
+.podium-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.podium-slot.empty .podium-card{visibility:hidden;pointer-events:none}
+.podium-slot.empty .podium-step{opacity:.35}
+.podium-sparks{position:absolute;inset:-24px -18px auto;height:180px;pointer-events:none;z-index:3;opacity:0}
+.podium-slot.p1.revealed .podium-sparks{opacity:1}
+.podium-spark{position:absolute;left:50%;top:55%;width:7px;height:7px;border-radius:2px;background:#ffe066;box-shadow:0 0 10px #ffd84d;opacity:0}
+.podium-spark:nth-child(odd){background:#d8ff4d;box-shadow:0 0 10px #c9ef36}
+.podium-slot.p1.revealed .podium-spark{animation:podiumSparkBurst 1.35s cubic-bezier(.16,.84,.28,1) forwards}
+.podium-spark:nth-child(1){--sx:-130px;--sy:-95px;--sr:-45deg;animation-delay:.02s}
+.podium-spark:nth-child(2){--sx:-90px;--sy:-135px;--sr:35deg;animation-delay:.08s}
+.podium-spark:nth-child(3){--sx:-38px;--sy:-155px;--sr:-60deg;animation-delay:.04s}
+.podium-spark:nth-child(4){--sx:25px;--sy:-160px;--sr:50deg;animation-delay:.06s}
+.podium-spark:nth-child(5){--sx:88px;--sy:-138px;--sr:-30deg;animation-delay:.10s}
+.podium-spark:nth-child(6){--sx:135px;--sy:-92px;--sr:65deg;animation-delay:.03s}
+.podium-spark:nth-child(7){--sx:-148px;--sy:-30px;--sr:25deg;animation-delay:.12s}
+.podium-spark:nth-child(8){--sx:148px;--sy:-32px;--sr:-40deg;animation-delay:.11s}
+.podium-spark:nth-child(9){--sx:-65px;--sy:-110px;--sr:80deg;animation-delay:.15s}
+.podium-spark:nth-child(10){--sx:68px;--sy:-112px;--sr:-75deg;animation-delay:.14s}
+.podium-card{width:100%;text-align:center;padding:clamp(10px,1.5vw,18px) clamp(8px,1.4vw,16px) clamp(10px,1.3vw,14px);border-radius:12px 12px 0 0;border:1px solid #3c4f61;border-bottom:0;background:linear-gradient(180deg,#152230,#0c151f);box-shadow:inset 0 1px #ffffff16,0 16px 34px #0008;position:relative;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .58s cubic-bezier(.18,.82,.24,1),transform .68s cubic-bezier(.16,.86,.24,1),box-shadow .6s ease}
+.podium-slot.p3 .podium-card{transform:translateX(56px);border-color:#c9824f;background:linear-gradient(180deg,#2a1d17 0%,#15171e 60%,#0c1118 100%);box-shadow:inset 0 1px #ffd3b024,0 0 22px rgba(217,138,84,.15),0 16px 34px #0009}
+.podium-slot.p2 .podium-card{transform:translateX(-56px);border-color:#9bb0c4;background:linear-gradient(180deg,#1c2834 0%,#101923 60%,#0b121a 100%);box-shadow:inset 0 1px #ffffff24,0 0 24px rgba(176,202,226,.16),0 16px 34px #0009}
+.podium-slot.p1 .podium-card{transform:translateY(-48px) scale(1.06);border:2px solid #f4c84a;border-bottom:0;background:linear-gradient(180deg,#3d3012 0%,#1d1d20 55%,#0e141c 100%);box-shadow:inset 0 1px #fff0ad55,0 0 54px rgba(255,212,68,.36),0 22px 46px #000b}
+.podium-slot.revealed .podium-card{opacity:1;transform:translate(0,0) scale(1);pointer-events:auto}
+.podium-slot.p1.revealed .podium-card{animation:podiumChampPulse 2.4s ease-in-out infinite alternate}
+.podium-slot.p1.revealed .podium-card::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(108deg,transparent 41%,rgba(255,238,156,.28) 50%,transparent 59%);animation:podiumGoldGlint 2.3s ease-in-out infinite}
+.podium-medal-wrap{display:flex;justify-content:center;align-items:center;margin:0 auto 6px}
+.podium-medal-svg{width:clamp(42px,5.2vw,60px);height:clamp(42px,5.2vw,60px);display:block;filter:drop-shadow(0 5px 12px #000a)}
+.p1 .podium-medal-svg{width:clamp(58px,7vw,82px);height:clamp(58px,7vw,82px);filter:drop-shadow(0 0 18px rgba(255,216,77,.65))}
+.podium-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font:900 clamp(10px,1.15vw,12px) 'Barlow Condensed',sans-serif;letter-spacing:.18em;margin-bottom:6px}
+.p1 .podium-badge{background:rgba(255,214,74,.24);color:#ffea94;border:1px solid rgba(255,220,92,.85);box-shadow:0 0 14px rgba(255,214,74,.28)}
+.p2 .podium-badge{background:rgba(202,218,235,.14);color:#e1edf8;border:1px solid rgba(190,210,230,.5)}
+.p3 .podium-badge{background:rgba(228,148,94,.16);color:#f8c49c;border:1px solid rgba(224,142,88,.5)}
+.podium-name{font-weight:900;font-size:clamp(18px,3vw,36px);line-height:1.18;overflow-wrap:anywhere;color:#f6faff;text-shadow:0 2px 12px #000b}
+.p1 .podium-name{font-size:clamp(24px,4.2vw,50px);color:#fff9df;text-shadow:0 0 18px rgba(255,216,77,.42),0 3px 14px #000c}
+.podium-rate{font:900 clamp(26px,4.2vw,52px)/1 'Barlow Condensed',sans-serif;margin:7px 0 4px;font-variant-numeric:tabular-nums}
+.p1 .podium-rate{font-size:clamp(32px,5.2vw,64px);color:#ffe05c;text-shadow:0 0 26px rgba(255,216,77,.55)}
+.p2 .podium-rate{color:#dce8f5}
+.p3 .podium-rate{color:#eba16c}
+.podium-rec{font-size:clamp(11px,1.3vw,14px);font-weight:700;color:#9eb2c4}
+.p1 .podium-rec{color:#e6d69d}
+.podium-step{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:1px solid #354555;border-top-width:4px;box-shadow:inset 0 12px 26px #0006,0 14px 30px #000a;overflow:hidden;transition:border-color .5s ease,box-shadow .5s ease,background .5s ease}
+.podium-step::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff14 0%,transparent 35%,#0006 100%)}
+.p1 .podium-step{height:clamp(118px,19.5dvh,182px);border-color:#7d6728;border-top-color:#b59438;background:linear-gradient(180deg,#262010 0%,#15130d 55%,#0c0f14 100%)}
+.p2 .podium-step{height:clamp(90px,15dvh,138px);border-color:#5b6d7e;border-top-color:#8fa4b8;background:linear-gradient(180deg,#1b242d 0%,#121922 60%,#0b1016 100%)}
+.p3 .podium-step{height:clamp(70px,11.5dvh,108px);border-color:#6d472e;border-top-color:#9e6640;background:linear-gradient(180deg,#231812 0%,#141110 60%,#0b0f14 100%)}
+.podium-slot.p1.revealed .podium-step{border-color:#f0c342;border-top-color:#ffea85;background:linear-gradient(180deg,#4c3b14 0%,#261e0d 55%,#101216 100%);box-shadow:inset 0 16px 34px rgba(255,216,77,.20),0 0 42px rgba(255,212,68,.28)}
+.podium-slot.p2.revealed .podium-step{border-color:#96adc2;border-top-color:#e3eef8;background:linear-gradient(180deg,#293846 0%,#17222d 60%,#0d1218 100%);box-shadow:inset 0 12px 26px rgba(205,224,242,.12),0 14px 30px #000a}
+.podium-slot.p3.revealed .podium-step{border-color:#ba7546;border-top-color:#f2ad7c;background:linear-gradient(180deg,#382317 0%,#1e1511 60%,#0d1116 100%);box-shadow:inset 0 12px 26px rgba(236,158,104,.12),0 14px 30px #000a}
+.podium-pos-num{font:900 clamp(38px,6.8vw,82px)/.88 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.02em;opacity:.75;transition:opacity .45s,text-shadow .45s}
+.podium-slot.revealed .podium-pos-num{opacity:1}
+.p3 .podium-pos-num{font-size:clamp(32px,5.2vw,60px);color:#e69b67}
+.p1 .podium-pos-num{color:#ffd84d}
+.podium-slot.p1.revealed .podium-pos-num{text-shadow:0 0 28px rgba(255,216,77,.58)}
+.p2 .podium-pos-num{color:#d3e2f0}
+.podium-pos-tag{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:.22em;color:#9eb1c3;margin-top:4px}
+.podium-status-line{text-align:center;font:800 clamp(11px,1.3vw,13px) 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:#c9ef36;min-height:18px}
+.podium-ticker-wrap{position:relative;z-index:2;flex-shrink:0;border-top:1px solid #354759;border-bottom:1px solid #263544;background:linear-gradient(90deg,#08111c,#0e1b29 50%,#08111c);display:flex;align-items:center;overflow:hidden;min-height:44px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.podium-ticker-wrap.visible{opacity:1;transform:translateY(0)}
+.podium-ticker-wrap.hidden{display:none!important}
+.podium-ticker-label{flex-shrink:0;padding:11px 14px;background:#c9ef36;color:#0e1600;font:900 12px 'Barlow Condensed',sans-serif;letter-spacing:.16em;z-index:2;box-shadow:8px 0 18px #07101a}
+.podium-ticker-viewport{flex:1;min-width:0;overflow:hidden;white-space:nowrap;padding:9px 0}
+.podium-ticker-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:podiumTickerScroll var(--ticker-sec,22s) linear infinite}
+.podium-ticker-group{display:inline-flex;align-items:center;gap:24px;padding-right:24px}
+.podium-ticker-item{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#e6eff8}
+.podium-ticker-rank{font:900 17px 'Barlow Condensed',sans-serif;color:#c9ef36;letter-spacing:.04em}
+.podium-ticker-rate{font:900 16px 'Barlow Condensed',sans-serif;color:#7dd3fc}
+.podium-ticker-rec{font-size:12px;color:#93a8bc;font-weight:700}
+.podium-ticker-sep{color:#41566a}
+.podium-footer-note{position:relative;z-index:2;text-align:center;padding:8px 14px;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:#8ba0b4}
+@keyframes podiumSweep{to{transform:translateX(90%)}}
+@keyframes podiumGoldGlint{0%,100%{transform:translateX(-95%)}50%{transform:translateX(95%)}}
+@keyframes podiumChampPulse{from{box-shadow:inset 0 1px #fff0ad55,0 0 42px rgba(255,212,68,.30),0 22px 46px #000b}to{box-shadow:inset 0 1px #fff4bf80,0 0 68px rgba(255,220,82,.52),0 22px 46px #000b}}
+@keyframes podiumSparkBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(1.15) rotate(var(--sr))}}
+@keyframes podiumTickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){
+ .podium-shell{padding:8px 10px 6px;gap:6px}
+ .podium-title{font-size:clamp(30px,10vw,44px)}
+ .podium-stage{gap:6px}
+ .podium-card{padding:8px 5px}
+ .podium-medal-svg{width:34px;height:34px}
+ .p1 .podium-medal-svg{width:48px;height:48px}
+ .podium-badge{padding:2px 6px;font-size:9px;letter-spacing:.08em;margin-bottom:4px}
+ .podium-name{font-size:clamp(15px,4.4vw,21px)}
+ .p1 .podium-name{font-size:clamp(18px,5.4vw,26px)}
+ .podium-rate{font-size:clamp(22px,6.2vw,32px)}
+ .p1 .podium-rate{font-size:clamp(26px,7.4vw,38px)}
+ .podium-rec{font-size:10px}
+ .p1 .podium-step{height:clamp(94px,16.5dvh,130px)}
+ .p2 .podium-step{height:clamp(74px,12.5dvh,102px)}
+ .p3 .podium-step{height:clamp(58px,10dvh,82px)}
+ .podium-pos-num{font-size:clamp(30px,8vw,48px)}
+ .p3 .podium-pos-num{font-size:clamp(26px,7vw,40px)}
+ .podium-ticker-label{padding:9px 10px;font-size:11px}
+ .podium-ticker-item{font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .podium-title{font-size:32px;margin:2px 0}
+ .podium-stage{min-height:150px}
+ .podium-medal-svg{width:28px;height:28px}.p1 .podium-medal-svg{width:36px;height:36px}
+ .p1 .podium-step{height:68px}.p2 .podium-step{height:50px}.p3 .podium-step{height:40px}
+ .podium-pos-num{font-size:30px}.p3 .podium-pos-num{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ .podium-reveal::after,.podium-slot.p1.revealed .podium-card::after,.podium-slot.p1.revealed .podium-card,.podium-slot.p1.revealed .podium-spark,.podium-ticker-track{animation:none!important}
+ .podium-card,.podium-step,.podium-champ-beam,.podium-ticker-wrap{transition:none!important}
+}
+@media(max-width:768px) and (orientation:portrait){
+ .led-info,.led-side .led-info,.remote-mode .led-side .led-info,.led-side.side-b .led-info,.led-ribbon.swapped .led-side.side-a .led-info{align-items:flex-start;text-align:left;align-self:stretch;padding-bottom:0}
+ .led-side.side-a.serving,.led-ribbon.swapped .led-side.side-a.serving{border-left:8px solid #24b5e7;border-right:0;background:radial-gradient(ellipse at 12% 50%,rgba(19,186,255,.38) 0%,rgba(12,78,118,.26) 46%,#07111a 88%);box-shadow:inset 0 0 46px rgba(19,186,255,.26),inset 10px 0 26px rgba(19,186,255,.34)}
+ .led-side.side-b.serving,.led-ribbon.swapped .led-side.side-b.serving{border-left:8px solid #ff4769;border-right:0;background:radial-gradient(ellipse at 12% 50%,rgba(255,71,105,.40) 0%,rgba(126,24,48,.28) 46%,#13090f 88%);box-shadow:inset 0 0 46px rgba(255,71,105,.28),inset 10px 0 26px rgba(255,71,105,.36)}
+ .serve-indicator,.serving .serve-indicator,.led-side.side-b .serve-indicator,.led-ribbon.swapped .led-side.side-a .serve-indicator,.led-ribbon.swapped .led-side.side-b .serve-indicator{position:static;margin-top:auto;flex-direction:row;gap:12px;padding:8px 0 2px}
+ .serve-lamp,.remote-mode .serve-lamp{width:clamp(28px,8vw,38px);height:clamp(28px,8vw,38px)}
+ .ctrl-action-row .btn{min-height:58px;font-size:14px;padding:12px 6px;min-width:0}
+}
+@media(max-width:360px){
+ .serve-lamp,.remote-mode .serve-lamp{width:26px;height:26px}
+ .ctrl-action-row .btn{min-height:52px;font-size:14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .led-side .led-info,.remote-mode .led-side .led-info{padding-bottom:clamp(34px,9vh,54px)}
+ .serve-indicator,.serving .serve-indicator{bottom:10px;left:14px;gap:10px}
+ .led-side.side-b .serve-indicator,.led-ribbon.swapped .led-side.side-a .serve-indicator{left:auto;right:14px}
+ .led-ribbon.swapped .led-side.side-b .serve-indicator{left:14px;right:auto}
+ .serve-lamp,.remote-mode .serve-lamp{width:clamp(24px,6.8vh,38px);height:clamp(24px,6.8vh,38px)}
+ .ctrl-action-row .btn{min-height:46px;font-size:14px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){.led-side,.serve-indicator{transition:none!important}}
 </style>
 </head>
 <body>
 <button class="restore-header-btn" onclick="toggleHeaderHidden(false)">☰ 工具列</button>
 <header><div class="room-badge"><span id="conn-dot" class="status-dot"></span><span>房號：<strong id="room-label">未進房</strong></span><button class="btn-room-tool" id="btn-share-header" onclick="shareRoomLink()">🔗 分享</button><strong id="mode-badge" style="color:var(--yellow)"></strong></div><div class="header-actions"><button id="btn-display" class="active" onclick="setViewMode('display')">LED 看板</button><button id="btn-remote" onclick="setViewMode('remote')">裁判遙控器</button><button onclick="toggleSwap()">⇄ 左右換邊</button><button onclick="toggleVoice()">🔊 語音:<span id="voice-status">關</span></button><button onclick="requestWakeLock()">💡 防休眠:<span id="wakelock-status">關</span></button><button id="btn-fullscreen" onclick="toggleFullscreenMode()">⛶ 全螢幕</button><button onclick="toggleHeaderHidden(true)">🙈 藏頂列</button><button onclick="openWatchModal()">⌚ Watch 捷徑</button><button onclick="openSetupModal()">⚙️ 開局設定</button><button id="btn-leave-room" class="danger" onclick="leaveCurrentRoom()">離開房間</button></div></header>
+<div id="court-switcher-bar" class="court-switcher-bar" role="tablist" aria-label="場地切換"></div>
 <div id="next-marquee-bar" class="next-marquee-bar"><span id="marquee-text" class="marquee-item"></span></div><div id="alert-banner" class="alert-banner"></div>
-<main class="led-stadium-wrap"><div class="led-top-strip"><div class="led-top-left"><div class="tour-tag"><span class="live-dot"></span>CHAMPIONSHIP COURT · LIVE LED</div><div id="set-history-list" class="set-history-list"><div class="set-chip current"><span>NOW</span>GAME 1</div></div></div><button id="btn-player-stats" class="btn-player-stats" onclick="openStatsModal()">📊 選手場數</button></div><div id="board" class="led-ribbon"><section id="panel-a" class="led-side side-a serving"><div class="led-info"><div class="team-tag-row"><span class="tag-dot-a"></span><span style="color:#7dd3fc">TEAM A</span></div><div id="name-a" class="led-players">藍隊</div><div class="serve-indicator"><span class="pickleball-icon"></span><span id="serve-num-a" class="serve-num">2</span><span id="serve-text-a" class="serve-label-text">SERVE</span></div></div><div class="led-score-box"><div id="score-a" class="led-score">0</div></div></section><div class="led-center-divider"></div><section id="panel-b" class="led-side side-b"><div class="led-info"><div class="team-tag-row"><span class="tag-dot-b"></span><span style="color:#fda4af">TEAM B</span></div><div id="name-b" class="led-players">紅隊</div><div class="serve-indicator"><span class="pickleball-icon"></span><span id="serve-num-b" class="serve-num">-</span><span id="serve-text-b" class="serve-label-text">RECEIVE</span></div></div><div class="led-score-box"><div id="score-b" class="led-score">0</div></div></section></div></main>
-<section id="remote-controls" class="remote-controls"><div id="control-grid" class="control-grid"><div id="ctrl-a" class="team-ctrl-box active-offense"><div id="ctrl-title-a" class="ctrl-header">藍隊進攻中</div><button class="btn btn-score-a" onclick="dispatchAction('SCORE')">＋ 藍隊得分</button><button class="btn btn-fault" onclick="dispatchAction('FAULT')">✕ 藍隊失誤（換發）</button></div><div id="ctrl-b" class="team-ctrl-box locked-defense"><div id="ctrl-title-b" class="ctrl-header">紅隊防守中</div><button class="btn btn-score-b" onclick="dispatchAction('SCORE')">＋ 紅隊得分</button><button class="btn btn-fault" onclick="dispatchAction('FAULT')">✕ 紅隊失誤（換發）</button></div></div><div class="util-row"><button class="btn-util" onclick="dispatchAction('UNDO')">↩️ 復原上一步</button><button class="btn-util" onclick="openRosterModal()">👥 選手名單</button><button class="btn-util" onclick="confirmReset()">🗑️ 重設本局</button></div></section><div class="creator-tag">Made by 성진우</div>
+<section id="overview-wrap" class="overview-wrap"><div id="overview-grid" class="overview-grid"></div></section>
+<main id="single-court-wrap" class="led-stadium-wrap"><div class="led-top-strip"><div class="led-top-left"><div class="tour-tag"><span class="live-dot"></span><span id="court-tour-tag">CHAMPIONSHIP COURT · LIVE LED</span></div><div id="set-history-list" class="set-history-list"><div class="set-chip current"><span>NOW</span>GAME 1</div></div></div><button id="btn-player-stats" class="btn-player-stats" onclick="openStatsModal()">📊 選手場數</button></div><div id="board" class="led-ribbon"><section id="panel-a" class="led-side side-a serving"><div class="led-info"><div class="team-tag-row"><span class="tag-dot-a"></span><span style="color:#7dd3fc">TEAM A</span></div><div id="name-a" class="led-players">藍隊</div><div id="serve-ind-a" class="serve-indicator" aria-label="第 2 發"><span id="serve-lamp-a1" class="serve-lamp lit" aria-hidden="true"></span><span id="serve-lamp-a2" class="serve-lamp lit" aria-hidden="true"></span></div></div><div class="led-score-box"><div id="score-a" class="led-score">0</div></div></section><div class="led-center-divider"></div><section id="panel-b" class="led-side side-b"><div class="led-info"><div class="team-tag-row"><span class="tag-dot-b"></span><span style="color:#fda4af">TEAM B</span></div><div id="name-b" class="led-players">紅隊</div><div id="serve-ind-b" class="serve-indicator" aria-label="接發球"><span id="serve-lamp-b1" class="serve-lamp" aria-hidden="true"></span><span id="serve-lamp-b2" class="serve-lamp" aria-hidden="true"></span></div></div><div class="led-score-box"><div id="score-b" class="led-score">0</div></div></section></div></main>
+<section id="remote-controls" class="remote-controls"><div id="ctrl-active-box" class="team-ctrl-box ctrl-active-box active-offense serving-a"><div id="ctrl-active-header" class="ctrl-header">🔵 藍隊進攻中 · 第 2 發</div><div class="ctrl-action-row"><button id="btn-active-score" class="btn btn-score-a" onclick="dispatchAction('SCORE')">＋ 藍隊得分</button><button id="btn-active-fault" class="btn btn-fault" onclick="dispatchAction('FAULT')">⇄ 失誤（交換發球權）</button></div></div><div class="util-row"><button id="btn-undo-remote" class="btn-util" onclick="dispatchAction('UNDO')">↩️ 復原上一步</button><button class="btn-util" onclick="openRosterModal()">👥 選手名單</button><button class="btn-util" onclick="confirmReset()">🗑️ 重設本局</button></div></section><div class="creator-tag">Made by 성진우</div>
 <div id="lobby-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">🏓 匹克球雲端記分板</h2><div class="lobby-section"><h3>✨ 開新房</h3><p>建立獨立房號並設定比賽模式及選手。</p><div class="new-room-preview"><strong id="lobby-new-room-code" class="new-room-code">pb-0000</strong><button class="btn-room-tool" onclick="refreshLobbyNewRoom()">🎲 換一組</button></div><button class="btn-primary" onclick="createAndEnterNewRoom()">建立新房並設定開局</button></div><div class="lobby-section"><h3>🤝 加入房號</h3><p>加入球友分享的房間，觀看或同步操作比分。</p><div class="join-row"><input id="lobby-join-input" type="text" placeholder="例如 pb-4829"><button class="btn-join" onclick="joinExistingRoom()">加入</button></div></div></div></div>
-<div id="setup-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">⚙️ 開局設定（<span id="setup-room-tag"></span>）</h2><div class="mode-option selected" data-mode="standard" onclick="selectModeCard('standard')"><h4>🏆 正規賽模式（11 分）</h4><p>11 分且領先 2 分獲勝，支援歷史比分與換邊提醒。</p></div><div class="mode-option" data-mode="casual_seq" onclick="selectModeCard('casual_seq')"><h4>🔄 休閒模式 — 依序輪替</h4><p>單場地多人輪替，每場替換一名球員。</p></div><div class="mode-option" data-mode="casual_rand" onclick="selectModeCard('casual_rand')"><h4>🎲 休閒模式 — 亂數補位</h4><p>智慧輪替：連打兩場優先休息、候場公平、跨組混合與下一場鎖定預告。</p></div><div id="standard-options" class="form-group"><label class="checkbox-label"><input id="opt-sidechange6" type="checkbox" checked> 決勝局 6 分換邊提醒</label></div><div id="casual-options" style="display:none"><div class="form-group"><label>勝出分數</label><input id="opt-target-score" type="number" min="1" max="30" value="7"></div><div class="form-group"><label class="checkbox-label"><input id="opt-casual-deuce" type="checkbox"> 需領先兩分獲勝</label></div><div class="form-group"><label>選手名單（逗號或換行分隔，至少四人）</label><textarea id="opt-players">阿凱, 小美, 小明, 小華, 阿傑, 雅婷, 建宏, 大維</textarea></div></div><button class="btn-primary" onclick="startNewMatchFromSetup()">🚀 開始比賽並同步</button><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeSetupModal()">取消</button></div></div>
+<div id="setup-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">⚙️ 開局設定（<span id="setup-room-tag"></span>）</h2><div class="mode-option selected" data-mode="standard" onclick="selectModeCard('standard')"><h4>🏆 正規賽模式（11 分）</h4><p>11 分且領先 2 分獲勝，支援歷史比分與換邊提醒。</p></div><div class="mode-option" data-mode="casual_seq" onclick="selectModeCard('casual_seq')"><h4>🔄 休閒模式 — 依序輪替</h4><p>單場地多人輪替，每場替換一名球員。</p></div><div class="mode-option" data-mode="casual_rand" onclick="selectModeCard('casual_rand')"><h4>🎲 休閒模式 — 亂數補位</h4><p>智慧輪替：少打優先、6 人以上絕不連打第 4 場、避開重複搭檔並依當次勝率平衡兩隊實力。</p></div><div id="standard-options" class="form-group"><label class="checkbox-label"><input id="opt-sidechange6" type="checkbox" checked> 決勝局 6 分換邊提醒</label></div><div id="casual-options" style="display:none"><div id="court-count-group" class="form-group"><label>場地數量（共用名單跨場地混打，中途也可動態增減）</label><div id="court-count-picker" class="court-count-picker"><button type="button" class="court-count-btn selected" data-courts="1" onclick="selectSetupCourtCount(1)">1 場<small>A 場 · 4+人</small></button><button type="button" class="court-count-btn" data-courts="2" onclick="selectSetupCourtCount(2)">2 場<small>A/B · 8+人</small></button><button type="button" class="court-count-btn" data-courts="3" onclick="selectSetupCourtCount(3)">3 場<small>A–C · 12+人</small></button><button type="button" class="court-count-btn" data-courts="4" onclick="selectSetupCourtCount(4)">4 場<small>A–D · 16+人</small></button></div></div><div class="form-group"><label>勝出分數</label><input id="opt-target-score" type="number" min="1" max="30" value="7"></div><div class="form-group"><label class="checkbox-label"><input id="opt-casual-deuce" type="checkbox"> 需領先兩分獲勝</label></div><div class="form-group"><label id="opt-players-label">選手名單（逗號或換行分隔，至少四人）</label><textarea id="opt-players">阿凱, 小美, 小明, 小華, 阿傑, 雅婷, 建宏, 大維</textarea></div></div><button class="btn-primary" onclick="startNewMatchFromSetup()">🚀 開始比賽並同步</button><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeSetupModal()">取消</button></div></div>
 <div id="watch-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">⌚ Apple Watch 捷徑</h2><p class="hint">iOS 捷徑可透過 HTTP PUT 傳送 JSON 至以下網址，內容格式為 {"action":"SCORE"}。</p><div id="watch-cmd-url" class="watch-code-box"></div><button class="btn-primary" onclick="copyWatchCommandUrl()">📋 複製指令網址</button><ul class="watch-step-list"><li>SCORE：發球方得分</li><li>FAULT：失誤／換發</li><li>UNDO：復原</li><li>NEXT_MATCH：進入下一場</li></ul><button class="btn-util" style="width:100%" onclick="closeWatchModal()">關閉</button></div></div>
-<div id="stats-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">📊 選手場數與勝率</h2><div class="stats-sort-bar"><button id="sort-order-btn" class="btn-sort active" onclick="setStatsSort('order')">依名單順序</button><button id="sort-winrate-btn" class="btn-sort" onclick="setStatsSort('winrate')">依勝率排序</button></div><div id="stats-table" class="stats-table"></div><button class="btn-primary" onclick="openRosterFromStats()">👥 調整選手名單</button><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeStatsModal()">關閉</button></div></div>
-<div id="roster-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">👥 選手名單管理</h2><div id="roster-not-casual-hint" class="hint hidden">正規賽模式不使用輪替名單。</div><div id="roster-casual-body"><div class="add-player-bar"><input id="new-player-name" type="text" placeholder="新增球員"><button class="btn-add-player" onclick="addLatePlayer()">＋ 加入</button></div><div id="sub-picker-box" class="sub-picker-box hidden"><strong id="sub-picker-title"></strong><p id="sub-picker-desc" class="hint"></p><div id="sub-picker-buttons" class="sub-picker-buttons"></div><button id="btn-leave-after-match" class="btn-mini warn" onclick="confirmLeaveAfterCurrentMatch()">本局打完再離場</button><button class="btn-mini" onclick="cancelPendingSub()">取消</button></div><div id="smart-next-panel" class="smart-next-panel hidden"><strong>🎯 指定下一場優先上場</strong><p class="hint">可指定 1～4 人，其餘名額智慧抽選。指定連打 3 場者會顯示提醒；儲存後立即更新雲端預告。</p><div id="smart-next-picks" class="smart-next-picks"></div><div id="smart-next-warning" class="hint"></div><button class="btn-mini" type="button" onclick="clearNextPicks()">清除指定</button><button class="btn-mini warn" type="button" onclick="rerollSmartNext()">🎲 重抽下一場</button><div id="smart-next-result" class="hint"></div></div><div id="roster-list" class="roster-list"></div><button class="btn-primary" onclick="saveRosterChanges()">💾 儲存並同步</button></div><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeRosterModal()">關閉</button></div></div>
-<div id="victory-overlay" class="victory-overlay hidden"><div class="trophy">🏆</div><div id="victory-title" class="victory-title">獲勝！</div><div id="victory-sub" class="victory-sub"></div><div class="victory-actions"><button id="btn-next-match" onclick="handleNextMatch()">▶️ 下一場</button><button onclick="openSetupModal()">⚙️ 開局設定</button></div></div><div id="rank-reveal" class="rank-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後排行榜名次變動"><div class="rank-shell"><button type="button" class="rank-skip" onclick="skipRankReveal()">跳過排行 ✕</button><header class="rank-header"><div class="rank-kicker">COURTSIDE · RACE FOR POSITION</div><div class="rank-title">POSITION BATTLE</div><div id="rank-subtitle" class="rank-subtitle">賽後名次更新</div></header><div id="rank-list" class="rank-list"></div><div class="rank-footer"><span id="rank-status">LIVE STANDINGS</span><span>PLAYER RANKINGS · COURTSIDE</span></div></div></div><div id="match-reveal" class="match-reveal hidden" role="dialog" aria-modal="true" aria-label="下一場對戰預告"><button class="match-reveal-skip" type="button" onclick="closeMatchReveal()">跳過預告 ✕</button><div class="match-reveal-inner"><div class="match-reveal-kicker">COURTSIDE · LIVE MATCH PRESENTATION</div><div class="match-reveal-heading">NEXT MATCH</div><div class="match-reveal-rule"></div><div class="match-reveal-grid"><section class="match-reveal-team team-a"><div class="match-reveal-team-label">TEAM A</div><div class="match-reveal-names" id="reveal-team-a"></div></section><div class="match-reveal-vs">VS</div><section class="match-reveal-team team-b"><div class="match-reveal-team-label">TEAM B</div><div class="match-reveal-names" id="reveal-team-b"></div></section></div><div class="match-reveal-footer">COURT READY · 準備迎接下一場對決</div></div></div><div id="draw-reveal" class="draw-reveal hidden" role="dialog" aria-modal="true" aria-label="隨機模式全員抽籤動畫"><div class="draw-shell"><div class="draw-top"><span>COURTSIDE · OFFICIAL PLAYER DRAW</span><button class="draw-skip" type="button" onclick="skipDrawReveal()">跳過抽籤 ✕</button></div><div class="draw-kicker">RANDOM MODE · OPENING CEREMONY</div><div class="draw-heading">OFFICIAL DRAW</div><div id="draw-status" class="draw-status" aria-live="polite">全員抽籤準備中</div><div class="draw-focus"><span id="draw-focus-number" class="draw-focus-number">#--</span><span id="draw-focus-name" class="draw-focus-name">PLAYER DRAW</span></div><div class="draw-grid"><section class="draw-team"><div class="draw-team-label">TEAM A · BLUE</div><div class="draw-slot" id="draw-slot-1"></div><div class="draw-slot" id="draw-slot-2"></div></section><div id="draw-vs" class="draw-vs">VS</div><section class="draw-team red"><div class="draw-team-label">TEAM B · RED</div><div class="draw-slot" id="draw-slot-3"></div><div class="draw-slot" id="draw-slot-4"></div></section></div><div id="draw-bench" class="draw-bench"></div><div class="draw-progress"><div id="draw-progress-fill"></div></div></div></div><div id="toast" class="toast"></div>
+<div id="stats-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">📊 選手場數與勝率</h2><div class="stats-sort-bar"><button id="sort-order-btn" class="btn-sort active" onclick="setStatsSort('order')">依名單順序</button><button id="sort-winrate-btn" class="btn-sort" onclick="setStatsSort('winrate')">依勝率排序</button></div><div id="stats-table" class="stats-table"></div><button id="btn-stats-podium" class="btn-stats-podium" onclick="requestGuardedPodium()">🏁 結算頒獎台（勝率前三名）</button><button class="btn-primary" onclick="openRosterFromStats()">👥 調整選手名單</button><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeStatsModal()">關閉</button></div></div>
+<div id="roster-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">👥 選手名單管理</h2><div id="roster-not-casual-hint" class="hint hidden">正規賽模式不使用輪替名單。</div><div id="roster-casual-body"><div id="court-mgr-panel" class="court-mgr-panel hidden"><div class="court-mgr-head"><strong>🏟️ 場地管理（<span id="court-mgr-count">1</span> / 4 場）</strong><button id="btn-add-court" class="btn-mini ok" type="button" onclick="addCourtMidSession()">＋ 臨時加開場地</button></div><div id="court-mgr-chips" class="court-mgr-chips"></div><p id="court-mgr-hint" class="hint" style="margin:6px 0 0"></p></div><div class="add-player-bar"><input id="new-player-name" type="text" placeholder="新增球員"><button class="btn-add-player" onclick="addLatePlayer()">＋ 加入</button></div><div id="sub-picker-box" class="sub-picker-box hidden"><strong id="sub-picker-title"></strong><p id="sub-picker-desc" class="hint"></p><div id="sub-picker-buttons" class="sub-picker-buttons"></div><button id="btn-leave-after-match" class="btn-mini warn" onclick="confirmLeaveAfterCurrentMatch()">本局打完再離場</button><button class="btn-mini" onclick="cancelPendingSub()">取消</button></div><div id="smart-next-panel" class="smart-next-panel hidden"><strong>🎯 指定下一場優先上場</strong><p class="hint">可指定 1～4 人，其餘名額智慧抽選。指定連打 3 場者會顯示提醒；儲存後立即更新雲端預告。</p><div id="smart-next-picks" class="smart-next-picks"></div><div id="smart-next-warning" class="hint"></div><button class="btn-mini" type="button" onclick="clearNextPicks()">清除指定</button><button class="btn-mini warn" type="button" onclick="rerollSmartNext()">🎲 重抽下一場</button><div id="smart-next-result" class="hint"></div></div><div id="roster-list" class="roster-list"></div><button class="btn-primary" onclick="saveRosterChanges()">💾 儲存並同步</button></div><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeRosterModal()">關閉</button></div></div>
+<div id="victory-overlay" class="victory-overlay hidden"><div class="trophy">🏆</div><div id="victory-title" class="victory-title">獲勝！</div><div id="victory-sub" class="victory-sub"></div><div class="victory-actions"><button id="btn-next-match" class="victory-primary-btn" onclick="handleNextMatch()">▶️ 下一場</button><div class="victory-secondary-row"><button id="btn-victory-podium" class="btn-victory-podium hidden" onclick="requestGuardedPodium()">🏁 結算頒獎台</button><button id="btn-undo-victory" class="btn-victory-undo" onclick="requestGuardedUndo()">↩️ 復原最後一分</button><button onclick="openSetupModal()">⚙️ 開局設定</button></div></div></div><div id="rank-reveal" class="rank-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後排行榜名次變動"><div class="rank-shell"><button type="button" class="rank-skip" onclick="skipRankReveal()">跳過排行 ✕</button><header class="rank-header"><div class="rank-kicker">COURTSIDE · RACE FOR POSITION</div><div class="rank-title">POSITION BATTLE</div><div id="rank-subtitle" class="rank-subtitle">賽後名次更新</div></header><div id="rank-list" class="rank-list"></div><div class="rank-footer"><span id="rank-status">LIVE STANDINGS</span><span>PLAYER RANKINGS · COURTSIDE</span></div></div></div><div id="match-reveal" class="match-reveal hidden" role="dialog" aria-modal="true" aria-label="下一場對戰預告"><button class="match-reveal-skip" type="button" onclick="closeMatchReveal()">跳過預告 ✕</button><div class="match-reveal-inner"><div class="match-reveal-kicker">COURTSIDE · LIVE MATCH PRESENTATION</div><div class="match-reveal-heading">NEXT MATCH</div><div class="match-reveal-rule"></div><div class="match-reveal-grid"><section class="match-reveal-team team-a"><div class="match-reveal-team-label">TEAM A</div><div class="match-reveal-names" id="reveal-team-a"></div></section><div class="match-reveal-vs">VS</div><section class="match-reveal-team team-b"><div class="match-reveal-team-label">TEAM B</div><div class="match-reveal-names" id="reveal-team-b"></div></section></div><div class="match-reveal-footer">COURT READY · 準備迎接下一場對決</div></div></div><div id="draw-reveal" class="draw-reveal hidden" role="dialog" aria-modal="true" aria-label="隨機模式全員抽籤動畫"><div class="draw-shell"><div class="draw-top"><span>COURTSIDE · OFFICIAL PLAYER DRAW</span><button class="draw-skip" type="button" onclick="skipDrawReveal()">跳過抽籤 ✕</button></div><div class="draw-kicker">RANDOM MODE · OPENING CEREMONY</div><div class="draw-heading">OFFICIAL DRAW</div><div id="draw-status" class="draw-status" aria-live="polite">全員抽籤準備中</div><div class="draw-focus"><span id="draw-focus-number" class="draw-focus-number">#--</span><span id="draw-focus-name" class="draw-focus-name">PLAYER DRAW</span></div><div id="draw-single-grid" class="draw-grid"><section class="draw-team"><div class="draw-team-label">TEAM A · BLUE</div><div class="draw-slot" id="draw-slot-1"></div><div class="draw-slot" id="draw-slot-2"></div></section><div id="draw-vs" class="draw-vs">VS</div><section class="draw-team red"><div class="draw-team-label">TEAM B · RED</div><div class="draw-slot" id="draw-slot-3"></div><div class="draw-slot" id="draw-slot-4"></div></section></div><div id="draw-multi-grid" class="draw-multi-grid hidden"></div><div id="draw-bench" class="draw-bench"></div><div class="draw-progress"><div id="draw-progress-fill"></div></div></div></div><div id="guard-confirm-modal" class="modal-overlay guard-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guard-title"><div class="modal-card guard-card"><h2 id="guard-title" class="modal-title">⚠️ 再次確認</h2><p id="guard-desc" class="guard-desc"></p><div class="guard-progress"><div id="guard-progress-fill" class="guard-progress-fill"></div></div><div class="guard-actions"><button class="btn-util" type="button" onclick="cancelGuardConfirm()">取消</button><button id="btn-guard-ok" class="guard-confirm-btn" type="button" disabled onclick="executeGuardConfirm()">請等待 5 秒</button></div></div></div><div id="podium-reveal" class="podium-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後勝率前三名頒獎台"><div class="podium-champ-beam" aria-hidden="true"></div><div class="podium-checkered-bar"></div><div class="podium-shell"><div class="podium-top"><div class="podium-header"><div class="podium-kicker">COURTSIDE GRAND PRIX · FINAL CLASSIFICATION</div><div class="podium-title">FINAL PODIUM</div><div id="podium-subtitle" class="podium-subtitle">本次活動勝率前三名揭曉</div></div><div class="podium-controls"><button id="btn-podium-skip" class="podium-btn" type="button" onclick="skipPodiumReveal()">立即顯示全部</button><button id="btn-podium-replay" class="podium-btn hidden" type="button" onclick="replayPodiumReveal()">↻ 重播</button><button class="podium-btn continue" type="button" onclick="continueFromPodium()">▶️ 繼續比賽</button><button class="podium-btn restart" type="button" onclick="requestGuardedRestartEvent()">🔄 重啟賽事</button></div></div><div class="podium-stage"><section id="podium-slot-2" class="podium-slot p2"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-silver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7fbff"/><stop offset="50%" stop-color="#bccddd"/><stop offset="100%" stop-color="#6e8398"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#3a6b96"/><path d="M56 4H44l-8 24h12z" fill="#6495bf"/><circle cx="40" cy="48" r="26" fill="url(#medal-silver)" stroke="#eef6ff" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#53687d" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#1b2a38">2</text></svg></div><div class="podium-badge">2ND PLACE</div><div id="podium-name-2" class="podium-name">—</div><div id="podium-rate-2" class="podium-rate">0%</div><div id="podium-rec-2" class="podium-rec">0勝 0敗</div></div><div class="podium-step"><div class="podium-pos-num">2</div><div class="podium-pos-tag">RUNNER-UP</div></div></section><section id="podium-slot-1" class="podium-slot p1"><div class="podium-sparks" aria-hidden="true"><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span></div><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="medal-gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff7bf"/><stop offset="45%" stop-color="#ffd54a"/><stop offset="100%" stop-color="#b57d14"/></linearGradient></defs><path d="M32 6h13l9 28H41z" fill="#b8243f"/><path d="M64 6H51l-9 28h13z" fill="#e8425e"/><path d="M36 22l5-10 7 6 7-6 5 10z" fill="#ffe47a" stroke="#9e6d0b" stroke-width="1.4"/><circle cx="48" cy="58" r="30" fill="url(#medal-gold)" stroke="#fff3b0" stroke-width="3"/><circle cx="48" cy="58" r="23" fill="none" stroke="#8a5b08" stroke-width="2" stroke-dasharray="4 2.5"/><text x="48" y="68" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="31" fill="#3a2400">1</text></svg></div><div class="podium-badge">CHAMPION · 1ST</div><div id="podium-name-1" class="podium-name">—</div><div id="podium-rate-1" class="podium-rate">0%</div><div id="podium-rec-1" class="podium-rec">0勝 0敗</div></div><div class="podium-step"><div class="podium-pos-num">1</div><div class="podium-pos-tag">CHAMPION</div></div></section><section id="podium-slot-3" class="podium-slot p3"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-bronze" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd7b8"/><stop offset="50%" stop-color="#d88952"/><stop offset="100%" stop-color="#7c421d"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#2d6352"/><path d="M56 4H44l-8 24h12z" fill="#469178"/><circle cx="40" cy="48" r="26" fill="url(#medal-bronze)" stroke="#ffdfca" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#613114" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#2c1406">3</text></svg></div><div class="podium-badge">3RD PLACE</div><div id="podium-name-3" class="podium-name">—</div><div id="podium-rate-3" class="podium-rate">0%</div><div id="podium-rec-3" class="podium-rec">0勝 0敗</div></div><div class="podium-step"><div class="podium-pos-num">3</div><div class="podium-pos-tag">THIRD PLACE</div></div></section></div><div id="podium-status" class="podium-status-line">PODIUM READY · 準備揭曉勝率前三名</div></div><div id="podium-ticker-wrap" class="podium-ticker-wrap hidden"><div class="podium-ticker-label">FULL STANDINGS · #4+</div><div class="podium-ticker-viewport"><div id="podium-ticker-track" class="podium-ticker-track"></div></div></div><div id="podium-footer-note" class="podium-footer-note hidden">COURTSIDE LED PRO · ALL QUALIFIED PLAYERS ON PODIUM</div></div><div id="toast" class="toast"></div>
 <script>
 'use strict';
 const FIREBASE_DB_URL='https://pickleball-score-8ec8a-default-rtdb.asia-southeast1.firebasedatabase.app';
-const STORAGE_ROOM_KEY='pb_last_room_id',STORAGE_LAST_CLEANUP_KEY='pb_last_cleanup_ts';
+const STORAGE_ROOM_KEY='pb_last_room_id',STORAGE_LAST_CLEANUP_KEY='pb_last_cleanup_ts',STORAGE_COURT_KEY='pb_last_court_view';
+const COURT_IDS=['A','B','C','D'];
 const ROOM_TTL_MS=86400000,CLEANUP_COOLDOWN_MS=600000;
 const $=id=>document.getElementById(id);
 const clone=v=>JSON.parse(JSON.stringify(v));
 const escapeHtml=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
 const createRandomRoomCode=()=>`pb-${Math.floor(1000+Math.random()*9000)}`;
 const sanitizeRoomId=raw=>String(raw||'').trim().replace(/[.#$\[\]\/]/g,'-').slice(0,64);
-function createEmptyState(){return{initialized:false,mode:'standard',targetScore:11,winByTwo:true,sideChangeAt6:true,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',setHistory:[],players:[],courtSlots:[],priorityQueue:[],seqPointer:0,nextPreviewText:'',recentLineups:[],nextForced:[],rotationVersion:2,winner:null,history:[],updatedAt:0}}
+const sanitizeCourtView=raw=>{const v=String(raw||'').trim().toUpperCase();return(v==='ALL'||COURT_IDS.includes(v))?v:'A'};
+function createEmptyCourt(id='A'){return{id,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',courtSlots:[],setHistory:[],winner:null,history:[],updatedAt:0}}
+function createEmptyState(){return{initialized:false,mode:'standard',targetScore:11,winByTwo:true,sideChangeAt6:true,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',setHistory:[],players:[],courtSlots:[],activeCourts:['A'],courts:{A:createEmptyCourt('A')},priorityQueue:[],seqPointer:0,nextPreviewText:'',recentLineups:[],nextForced:[],rotationVersion:2,winner:null,history:[],updatedAt:0}}
+function ensureCourts(s){
+ if(!s||typeof s!=='object')return s;
+ let ids=Array.isArray(s.activeCourts)?s.activeCourts.filter(c=>COURT_IDS.includes(c)):[];
+ if(!ids.length)ids=['A'];
+ ids=[...new Set(ids)].sort((a,b)=>COURT_IDS.indexOf(a)-COURT_IDS.indexOf(b));
+ s.activeCourts=ids;
+ s.courts=s.courts&&typeof s.courts==='object'?s.courts:{};
+ for(const cid of ids){
+  if(!s.courts[cid]||typeof s.courts[cid]!=='object'){
+   if(cid==='A'){
+    s.courts.A={id:'A',scoreA:s.scoreA||0,scoreB:s.scoreB||0,servingTeam:s.servingTeam||'A',serverNumber:s.serverNumber||2,teamAName:s.teamAName||'藍隊',teamBName:s.teamBName||'紅隊',courtSlots:Array.isArray(s.courtSlots)?[...s.courtSlots]:[],setHistory:Array.isArray(s.setHistory)?clone(s.setHistory):[],winner:s.winner||null,history:Array.isArray(s.history)?clone(s.history):[],updatedAt:s.updatedAt||0};
+   }else{
+    s.courts[cid]=createEmptyCourt(cid);
+   }
+  }else{
+   const c=s.courts[cid];
+   c.id=cid;
+   c.scoreA=Number(c.scoreA)||0;c.scoreB=Number(c.scoreB)||0;
+   c.servingTeam=c.servingTeam==='B'?'B':'A';
+   c.serverNumber=c.serverNumber===1?1:2;
+   c.courtSlots=Array.isArray(c.courtSlots)?c.courtSlots:[];
+   c.setHistory=Array.isArray(c.setHistory)?c.setHistory:[];
+   c.history=Array.isArray(c.history)?c.history:[];
+   if(!('winner'in c))c.winner=null;
+  }
+ }
+ return s;
+}
+function syncPrimaryCourtToTop(s){
+ ensureCourts(s);
+ const primary=s.courts[s.activeCourts[0]];
+ if(!primary)return s;
+ s.scoreA=primary.scoreA;s.scoreB=primary.scoreB;s.servingTeam=primary.servingTeam;s.serverNumber=primary.serverNumber;
+ s.teamAName=primary.teamAName;s.teamBName=primary.teamBName;s.courtSlots=[...primary.courtSlots];
+ s.setHistory=clone(primary.setHistory);s.winner=primary.winner;s.history=clone(primary.history);
+ return s;
+}
+function isMultiCourt(s){return !!(s?.initialized&&s.mode==='casual_rand'&&Array.isArray(s.activeCourts)&&s.activeCourts.length>1)}
+function getActiveSingleCourtId(s){
+ ensureCourts(s);
+ if(COURT_IDS.includes(selectedCourtView)&&s.activeCourts.includes(selectedCourtView))return selectedCourtView;
+ return s.activeCourts[0]||'A';
+}
+function getCourtObj(s,courtId){
+ ensureCourts(s);
+ const cid=courtId&&s.courts[courtId]?courtId:getActiveSingleCourtId(s);
+ return s.courts[cid]||s.courts[s.activeCourts[0]];
+}
+function allLiveCourtSlotGroups(s,excludeCourtId=null){
+ ensureCourts(s);
+ const out=[];
+ for(const cid of s.activeCourts){
+  if(cid===excludeCourtId)continue;
+  const slots=s.courts[cid]?.courtSlots;
+  if(Array.isArray(slots)&&slots.length===4&&slots.every(i=>Number.isInteger(i)&&s.players?.[i]))out.push({courtId:cid,slots});
+ }
+ return out;
+}
+function allBusyIds(s,excludeCourtId=null){
+ const set=new Set();
+ for(const g of allLiveCourtSlotGroups(s,excludeCourtId))g.slots.forEach(i=>set.add(i));
+ return set;
+}
+function findPlayerCourt(s,playerIdx){
+ ensureCourts(s);
+ for(const cid of s.activeCourts){
+  const slots=s.courts[cid]?.courtSlots||[];
+  const pos=slots.indexOf(playerIdx);
+  if(pos>=0)return{courtId:cid,pos};
+ }
+ return null;
+}
 let ROOM_ID=sanitizeRoomId(new URLSearchParams(location.search).get('room'));
-let currentState=createEmptyState(),selectedSetupMode='standard',voiceEnabled=false,wakeLock=null,isSwapped=false,sideChangeNotified=false,isActionBusy=false,isSyncing=false,syncTimer=null,statsSortMode='order';
-let draftPlayers=[],draftCourtSlots=[],draftPriorityQueue=[],draftNextForced=[],draftSmartReroll=false,pendingSubSlotPos=null,pendingSubMode=null;
+let currentState=createEmptyState(),selectedSetupMode='standard',selectedSetupCourtCount=1,selectedCourtView=sanitizeCourtView(new URLSearchParams(location.search).get('court')||localStorage.getItem(STORAGE_COURT_KEY)||'A'),voiceEnabled=false,wakeLock=null,isSwapped=false,sideChangeNotified=false,isActionBusy=false,isSyncing=false,syncTimer=null,statsSortMode='order';
+let draftPlayers=[],draftCourts={},draftActiveCourts=['A'],draftPriorityQueue=[],draftNextForced=[],draftSmartReroll=false,pendingSubCourtId=null,pendingSubSlotPos=null,pendingSubMode=null;
 
 // Draw results are generated once by the match creator and stored in the shared state.
 // The ceremony only reveals committed assignments; it never changes player IDs or rerolls.
@@ -154,15 +505,53 @@ function shuffledPlayerIndices(count){const order=Array.from({length:count},(_,i
 function stopDrawReveal(){drawRevealToken++;drawRevealTimers.forEach(clearTimeout);drawRevealTimers=[];$('draw-reveal').classList.add('hidden')}
 function skipDrawReveal(){stopDrawReveal()}
 function drawLater(fn,ms){drawRevealTimers.push(setTimeout(fn,ms))}
-function playDrawReveal(state){const event=state?.openingDraw;if(state?.mode!=='casual_rand'||!event?.order?.length||event.id===lastDrawEventShown)return;lastDrawEventShown=event.id;stopDrawReveal();stopRankReveal();closeMatchReveal();const token=drawRevealToken,order=event.order,players=state.players||[],focusNum=$('draw-focus-number'),focusName=$('draw-focus-name'),bench=$('draw-bench');for(let i=1;i<=4;i++){const slot=$('draw-slot-'+i);slot.textContent='';slot.classList.remove('visible')}$('draw-vs').classList.remove('visible');bench.textContent='';$('draw-status').textContent=`${order.length} 位選手 · 全員隨機抽籤`;$('draw-progress-fill').style.width='0%';focusNum.textContent='#--';focusName.textContent='DRAW IN PROGRESS';$('draw-reveal').classList.remove('hidden');
-// All IDs are already assigned in the saved state; show a fast, finite reveal.
-const total=order.length,format=i=>'#'+String(i+1).padStart(2,'0');const revealMs=Math.max(110,Math.min(270,2100/total));
-order.forEach((playerIndex,i)=>drawLater(()=>{if(token!==drawRevealToken)return;focusNum.textContent=format(i);focusName.textContent=players[playerIndex]?.name||'PLAYER';$('draw-status').textContent=`PLAYER ID ASSIGNMENT · ${i+1} / ${total}`;$('draw-progress-fill').style.width=`${Math.round((i+1)/total*42)}%`},650+i*revealMs));
-const teamsStart=650+total*revealMs+380;
-drawLater(()=>{if(token!==drawRevealToken)return;$('draw-status').textContent='OPENING MATCH · #01–#04';focusNum.textContent='01–04';focusName.textContent='FIRST FOUR DRAWN'},teamsStart);
-for(let i=0;i<4;i++)drawLater(()=>{if(token!==drawRevealToken)return;const idx=order[i],slot=$('draw-slot-'+(i+1));slot.replaceChildren();const small=document.createElement('small');small.textContent=format(i);slot.append(small,document.createTextNode(players[idx]?.name||'PLAYER'));slot.classList.add('visible');$('draw-progress-fill').style.width=`${50+(i+1)*10}%`},teamsStart+350+i*410);
-const finish=teamsStart+2300;drawLater(()=>{if(token!==drawRevealToken)return;$('draw-vs').classList.add('visible');$('draw-status').textContent='DRAW COMPLETE · MATCH 01 READY';const waiting=order.slice(4).map((idx,i)=>`${format(i+4)} ${players[idx]?.name||'PLAYER'}`);bench.replaceChildren();const strong=document.createElement('strong');strong.textContent='候場選手 · ';bench.append(strong,document.createTextNode(waiting.length?waiting.join('　/　'):'無候場選手'));$('draw-progress-fill').style.width='100%'},finish);
-drawLater(()=>{if(token!==drawRevealToken)return;stopDrawReveal()},finish+1900);
+function playDrawReveal(state){
+ const event=state?.openingDraw;
+ if(state?.mode!=='casual_rand'||!event?.order?.length||event.id===lastDrawEventShown)return;
+ lastDrawEventShown=event.id;stopDrawReveal();stopRankReveal();closeMatchReveal();
+ const token=drawRevealToken,order=event.order,players=state.players||[],focusNum=$('draw-focus-number'),focusName=$('draw-focus-name'),bench=$('draw-bench');
+ const courtIds=Array.isArray(event.activeCourts)&&event.activeCourts.length?event.activeCourts:['A'];
+ const multi=courtIds.length>1;
+ $('draw-single-grid').classList.toggle('hidden',multi);
+ $('draw-multi-grid').classList.toggle('hidden',!multi);
+ for(let i=1;i<=4;i++){const slot=$('draw-slot-'+i);slot.textContent='';slot.classList.remove('visible')}
+ $('draw-vs').classList.remove('visible');bench.textContent='';
+ $('draw-status').textContent=`${order.length} 位選手 · ${multi?courtIds.length+' 場地同步抽籤':'全員隨機抽籤'}`;
+ $('draw-progress-fill').style.width='0%';focusNum.textContent='#--';focusName.textContent='DRAW IN PROGRESS';
+ if(multi){
+  $('draw-multi-grid').innerHTML=courtIds.map(cid=>`<div class="draw-multi-card" id="draw-multi-${cid}"><div class="draw-multi-head">COURT ${cid} · ${cid} 場開局對戰</div><div class="draw-multi-match" id="draw-multi-match-${cid}">等待揭曉…</div></div>`).join('');
+ }
+ $('draw-reveal').classList.remove('hidden');
+ const total=order.length,format=i=>'#'+String(i+1).padStart(2,'0');
+ const revealMs=Math.max(95,Math.min(240,2000/total));
+ order.forEach((playerIndex,i)=>drawLater(()=>{
+  if(token!==drawRevealToken)return;
+  focusNum.textContent=format(i);focusName.textContent=players[playerIndex]?.name||'PLAYER';
+  $('draw-status').textContent=`PLAYER ID ASSIGNMENT · ${i+1} / ${total}`;
+  $('draw-progress-fill').style.width=`${Math.round((i+1)/total*42)}%`;
+ },600+i*revealMs));
+ const teamsStart=600+total*revealMs+350;
+ const starters=courtIds.length*4;
+ if(!multi){
+  drawLater(()=>{if(token!==drawRevealToken)return;$('draw-status').textContent='OPENING MATCH · #01–#04';focusNum.textContent='01–04';focusName.textContent='FIRST FOUR DRAWN'},teamsStart);
+  for(let i=0;i<4;i++)drawLater(()=>{if(token!==drawRevealToken)return;const idx=order[i],slot=$('draw-slot-'+(i+1));slot.replaceChildren();const small=document.createElement('small');small.textContent=format(i);slot.append(small,document.createTextNode(players[idx]?.name||'PLAYER'));slot.classList.add('visible');$('draw-progress-fill').style.width=`${50+(i+1)*10}%`},teamsStart+350+i*380);
+  const finish=teamsStart+2150;
+  drawLater(()=>{if(token!==drawRevealToken)return;$('draw-vs').classList.add('visible');$('draw-status').textContent='DRAW COMPLETE · MATCH 01 READY';const waiting=order.slice(4).map((idx,i)=>`${format(i+4)} ${players[idx]?.name||'PLAYER'}`);bench.replaceChildren();const strong=document.createElement('strong');strong.textContent='候場選手 · ';bench.append(strong,document.createTextNode(waiting.length?waiting.join('　/　'):'無候場選手'));$('draw-progress-fill').style.width='100%'},finish);
+  drawLater(()=>{if(token!==drawRevealToken)return;stopDrawReveal()},finish+1900);
+ }else{
+  drawLater(()=>{if(token!==drawRevealToken)return;$('draw-status').textContent=`OPENING COURTS · ${courtIds.join(' / ')} 場對戰`;focusNum.textContent=`01–${String(starters).padStart(2,'0')}`;focusName.textContent=`${courtIds.length} COURTS READY`},teamsStart);
+  courtIds.forEach((cid,ci)=>drawLater(()=>{
+   if(token!==drawRevealToken)return;
+   const slots=event.courtAssignments?.[cid]||order.slice(ci*4,ci*4+4);
+   const n=idx=>escapeHtml(players[idx]?.name||'PLAYER');
+   $('draw-multi-match-'+cid).innerHTML=`${n(slots[0])} / ${n(slots[1])}<span class="draw-multi-vs">VS</span>${n(slots[2])} / ${n(slots[3])}`;
+   $('draw-multi-'+cid).classList.add('visible');
+   $('draw-progress-fill').style.width=`${Math.round(50+((ci+1)/courtIds.length)*45)}%`;
+  },teamsStart+320+ci*460));
+  const finish=teamsStart+320+courtIds.length*460+320;
+  drawLater(()=>{if(token!==drawRevealToken)return;$('draw-status').textContent=`DRAW COMPLETE · ${courtIds.length} COURTS READY`;const waiting=order.slice(starters).map((idx,i)=>`${format(i+starters)} ${players[idx]?.name||'PLAYER'}`);bench.replaceChildren();const strong=document.createElement('strong');strong.textContent='公共候場選手 · ';bench.append(strong,document.createTextNode(waiting.length?waiting.join('　/　'):'全員上場（無候場）'));$('draw-progress-fill').style.width='100%'},finish);
+  drawLater(()=>{if(token!==drawRevealToken)return;stopDrawReveal()},finish+2200);
+ }
 }
 // The reveal consumes the already-committed next match; it never recalculates rotation.
 let matchRevealTimer=null,rankRevealTimers=[],rankSequenceToken=0,lastRankEventShown=null;
@@ -180,13 +569,266 @@ queueRankStep(()=>{if(token!==rankSequenceToken)return;overlay.classList.add('ra
 queueRankStep(()=>{if(token!==rankSequenceToken)return;stopRankReveal();showMatchReveal(next)},changes?5100:3300);
 }
 function closeMatchReveal(){clearTimeout(matchRevealTimer);matchRevealTimer=null;const e=$('match-reveal');e.classList.remove('is-playing');e.classList.add('hidden')}
-function showMatchReveal(next){if(!next?.initialized)return;closeMatchReveal();$('reveal-team-a').textContent=String(next.teamAName||'藍隊').split('&').map(x=>x.trim()).join(' / ');$('reveal-team-b').textContent=String(next.teamBName||'紅隊').split('&').map(x=>x.trim()).join(' / ');const e=$('match-reveal');e.classList.remove('hidden');void e.offsetWidth;e.classList.add('is-playing');matchRevealTimer=setTimeout(closeMatchReveal,5000)}
+function showMatchReveal(next,courtId=null){if(!next?.initialized)return;closeMatchReveal();const c=courtId?getCourtObj(next,courtId):(next.matchRevealEvent?.courtId?getCourtObj(next,next.matchRevealEvent.courtId):getCourtObj(next));const kicker=document.querySelector('.match-reveal-kicker');if(kicker)kicker.textContent=isMultiCourt(next)?`COURT ${c.id} · LIVE MATCH PRESENTATION`:'COURTSIDE · LIVE MATCH PRESENTATION';$('reveal-team-a').textContent=String(c.teamAName||'藍隊').split('&').map(x=>x.trim()).join(' / ');$('reveal-team-b').textContent=String(c.teamBName||'紅隊').split('&').map(x=>x.trim()).join(' / ');const e=$('match-reveal');e.classList.remove('hidden');void e.offsetWidth;e.classList.add('is-playing');matchRevealTimer=setTimeout(closeMatchReveal,5000)}
+// Motorsport Grand Prix Final Podium — non-destructive standings snapshot synced via Firebase.
+let podiumRevealTimers=[],podiumRevealToken=0,lastPodiumEventShown=null,activePodiumEvent=null;
+function computePodiumStandings(state){
+ ensureCourts(state);
+ const list=(state?.players||[]).map((p,idx)=>{
+  const rec=getPlayerRecord(p);
+  return{id:idx,name:p.name||'PLAYER',wins:rec.wins,losses:rec.losses,games:rec.actualGames};
+ });
+ // Include uncommitted finished matches across ALL active courts without mutating live players.
+ let pendingCount=0;
+ if(state?.mode!=='standard'){
+  for(const cid of state.activeCourts||['A']){
+   const c=state.courts?.[cid];
+   if(c?.winner&&Array.isArray(c.courtSlots)&&c.courtSlots.length===4){
+    pendingCount++;
+    c.courtSlots.forEach((idx,pos)=>{
+     const item=list[idx];if(!item)return;
+     item.games+=1;
+     if((c.winner==='A'&&pos<2)||(c.winner==='B'&&pos>=2))item.wins+=1;
+     else item.losses+=1;
+    });
+   }
+  }
+ }
+ const qualified=list.filter(p=>p.games>0).map(p=>({
+  ...p,
+  rate:p.wins/p.games,
+  rateText:Math.round(100*p.wins/p.games)+'%'
+ })).sort((a,b)=>b.rate-a.rate||b.wins-a.wins||a.losses-b.losses||a.id-b.id)
+  .map((p,i)=>({...p,rank:i+1}));
+ const totalPlayerGames=qualified.reduce((sum,p)=>sum+p.games,0);
+ const histSets=(state.activeCourts||['A']).reduce((sum,cid)=>sum+(state.courts?.[cid]?.setHistory?.length||0),0);
+ const totalMatches=Math.max(Math.round(totalPlayerGames/4),histSets+pendingCount);
+ return{totalMatches,qualifiedCount:qualified.length,top3:qualified.slice(0,3),rest:qualified.slice(3)};
+}
+function clearPodiumTimers(){podiumRevealToken++;podiumRevealTimers.forEach(clearTimeout);podiumRevealTimers=[]}
+function queuePodiumStep(fn,ms){podiumRevealTimers.push(setTimeout(fn,ms))}
+function closePodiumReveal(){clearPodiumTimers();const e=$('podium-reveal');e.classList.remove('is-playing','champ-lit');e.classList.add('hidden')}
+async function continueFromPodium(){
+ closePodiumReveal();
+ if(!ROOM_ID||!currentState?.podiumReveal)return;
+ const n=clone(currentState);
+ delete n.podiumReveal;
+ n.updatedAt=Date.now();
+ currentState=n;
+ await saveStateToFirebase(n);
+}
+async function restartEventClean(){
+ if(isActionBusy||!ROOM_ID)return;
+ setBusyLock(true);
+ try{
+  const latest=ensureCourts(await fetchLatestStateFromFirebase()||currentState);
+  const activeNames=(latest.players||[]).filter(p=>p&&!p.left).map(p=>p.name);
+  const desiredCourts=latest.mode==='casual_rand'?Math.min(4,Math.max(1,(latest.activeCourts||['A']).length)):1;
+  const maxCourtsByPlayers=Math.max(1,Math.min(desiredCourts,Math.floor(activeNames.length/4)));
+  if(latest.mode!=='standard'&&activeNames.length<4){
+   closePodiumReveal();
+   openSetupModal();
+   return showToast('在場選手不足 4 人，請重新調整名單');
+  }
+  const next=buildFreshEventState({
+   mode:latest.mode||'casual_rand',
+   targetScore:latest.targetScore||(latest.mode==='standard'?11:7),
+   winByTwo:!!latest.winByTwo,
+   sideChangeAt6:!!latest.sideChangeAt6,
+   playerNames:activeNames,
+   courtCount:maxCourtsByPlayers
+  });
+  closePodiumReveal();
+  hideModals();
+  lastPodiumEventShown=null;activePodiumEvent=null;
+  sideChangeNotified=false;
+  currentState=next;
+  render(next);
+  const saved=await saveStateToFirebase(next);
+  if(saved&&next.mode==='casual_rand')playDrawReveal(next);
+  if(saved)showToast('已清空所有紀錄並重新開賽');
+ }finally{setTimeout(()=>setBusyLock(false),350)}
+}
+function requestGuardedRestartEvent(){
+ openGuardConfirm({
+  title:'🔄 確認重啟賽事（清空所有紀錄）？',
+  desc:'按下確認後，將清空所有選手的場數、勝敗戰績與歷史比分，保留目前在場名單並立刻重新抽籤開打全新賽事。為避免誤觸，請等待 5 秒後再按下確認。',
+  confirmText:'✓ 確認清空並重啟賽事',
+  seconds:5,
+  onConfirm:()=>restartEventClean()
+ });
+}
+function renderPodiumTicker(rest){
+ const wrap=$('podium-ticker-wrap'),track=$('podium-ticker-track'),note=$('podium-footer-note');
+ if(!rest||!rest.length){wrap.classList.add('hidden');wrap.classList.remove('visible');note.classList.remove('hidden');return}
+ note.classList.add('hidden');wrap.classList.remove('hidden');
+ const buildGroup=()=>{
+  const g=document.createElement('div');g.className='podium-ticker-group';
+  rest.forEach((p,idx)=>{
+   const item=document.createElement('span');item.className='podium-ticker-item';
+   const rk=document.createElement('span');rk.className='podium-ticker-rank';rk.textContent=`P${p.rank}`;
+   const nm=document.createElement('span');nm.textContent=p.name;
+   const rt=document.createElement('span');rt.className='podium-ticker-rate';rt.textContent=p.rateText;
+   const rc=document.createElement('span');rc.className='podium-ticker-rec';rc.textContent=`(${p.wins}勝${p.losses}敗 · ${p.games}場)`;
+   item.append(rk,nm,rt,rc);
+   g.append(item);
+   if(idx<rest.length-1||rest.length>1){const sep=document.createElement('span');sep.className='podium-ticker-sep';sep.textContent='///';g.append(sep)}
+  });
+  return g;
+ };
+ track.replaceChildren(buildGroup(),buildGroup());
+ track.style.setProperty('--ticker-sec',`${Math.max(14,Math.round(rest.length*4.2))}s`);
+}
+function finishPodiumRevealInstant(){
+ clearPodiumTimers();
+ for(const pos of [1,2,3]){const el=$('podium-slot-'+pos);if(!el.classList.contains('empty'))el.classList.add('revealed')}
+ if(!$('podium-slot-1').classList.contains('empty'))$('podium-reveal').classList.add('champ-lit');
+ if(!$('podium-ticker-wrap').classList.contains('hidden'))$('podium-ticker-wrap').classList.add('visible');
+ $('podium-status').textContent='FINAL CLASSIFICATION · 頒獎台定格留念';
+ $('btn-podium-skip').classList.add('hidden');
+ $('btn-podium-replay').classList.remove('hidden');
+}
+function skipPodiumReveal(){finishPodiumRevealInstant()}
+function replayPodiumReveal(){if(activePodiumEvent)playPodiumReveal({podiumReveal:activePodiumEvent},true)}
+function playPodiumReveal(state,forceReplay=false){
+ const event=state?.podiumReveal;
+ if(!event?.top3?.length)return;
+ if(!forceReplay&&event.id===lastPodiumEventShown)return;
+ lastPodiumEventShown=event.id;activePodiumEvent=event;
+ stopDrawReveal();stopRankReveal();closeMatchReveal();clearPodiumTimers();
+ const token=podiumRevealToken,overlay=$('podium-reveal');
+ $('podium-subtitle').textContent=`共 ${event.totalMatches||0} 場賽事 · ${event.qualifiedCount||event.top3.length} 位選手完賽 · 勝率前三名榮耀揭曉`;
+ $('podium-status').textContent='PODIUM READY · 頒獎台就位，準備揭曉前三名';
+ $('btn-podium-skip').classList.remove('hidden');
+ $('btn-podium-replay').classList.add('hidden');
+ for(const pos of [1,2,3]){
+  const slot=$('podium-slot-'+pos),p=event.top3[pos-1];
+  slot.classList.remove('revealed','empty');
+  if(!p){slot.classList.add('empty');continue}
+  $('podium-name-'+pos).textContent=p.name;
+  $('podium-rate-'+pos).textContent=p.rateText;
+  $('podium-rec-'+pos).textContent=`${p.wins}勝 ${p.losses}敗（共 ${p.games} 場）`;
+ }
+ renderPodiumTicker(event.rest||[]);
+ $('podium-ticker-wrap').classList.remove('visible');
+ overlay.classList.remove('hidden','is-playing','champ-lit');
+ void overlay.offsetWidth;
+ overlay.classList.add('is-playing');
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+ if(reduced){finishPodiumRevealInstant();return}
+ const steps=[];
+ if(event.top3[2])steps.push({pos:3,label:'P3 · 季軍滑入揭曉',ms:700});
+ if(event.top3[1])steps.push({pos:2,label:'P2 · 亞軍滑入揭曉',ms:steps.length?1750:700});
+ if(event.top3[0])steps.push({pos:1,label:'🏆 CHAMPION · 本次勝率總冠軍登場！',ms:steps.length>=2?2950:steps.length===1?1750:700});
+ const lastStepMs=steps.length?steps[steps.length-1].ms:700;
+ steps.forEach(st=>queuePodiumStep(()=>{
+  if(token!==podiumRevealToken)return;
+  if(st.pos===1)overlay.classList.add('champ-lit');
+  $('podium-slot-'+st.pos).classList.add('revealed');
+  $('podium-status').textContent=st.label;
+ },st.ms));
+ queuePodiumStep(()=>{
+  if(token!==podiumRevealToken)return;
+  if(!$('podium-ticker-wrap').classList.contains('hidden'))$('podium-ticker-wrap').classList.add('visible');
+  $('podium-status').textContent='FINAL CLASSIFICATION · 頒獎台定格留念';
+  $('btn-podium-skip').classList.add('hidden');
+  $('btn-podium-replay').classList.remove('hidden');
+ },lastStepMs+850);
+}
+let guardTimer=null,guardAction=null;
+function cancelGuardConfirm(){
+ clearInterval(guardTimer);guardTimer=null;guardAction=null;
+ $('guard-confirm-modal')?.classList.add('hidden');
+}
+function openGuardConfirm({title,desc,confirmText,seconds=5,onConfirm}){
+ cancelGuardConfirm();
+ guardAction=onConfirm;
+ $('guard-title').textContent=title;
+ $('guard-desc').textContent=desc;
+ const btn=$('btn-guard-ok'),fill=$('guard-progress-fill');
+ const start=Date.now(),totalMs=seconds*1000;
+ const update=()=>{
+  const elapsed=Date.now()-start,remainMs=Math.max(0,totalMs-elapsed);
+  const remainSec=Math.ceil(remainMs/1000);
+  fill.style.width=`${Math.min(100,(elapsed/totalMs)*100)}%`;
+  if(remainMs<=0){
+   clearInterval(guardTimer);guardTimer=null;
+   btn.disabled=false;btn.textContent=confirmText||'✓ 確認執行';
+  }else{
+   btn.disabled=true;btn.textContent=`請等待 ${remainSec} 秒後確認`;
+  }
+ };
+ update();
+ $('guard-confirm-modal').classList.remove('hidden');
+ guardTimer=setInterval(update,150);
+}
+function executeGuardConfirm(){
+ const fn=guardAction;
+ if(!fn||$('btn-guard-ok').disabled)return;
+ cancelGuardConfirm();
+ fn();
+}
+function requestGuardedPodium(){
+ if(currentState.mode==='standard'||!currentState.players?.length)return showToast('僅休閒輪替模式支援勝率頒獎台');
+ const preview=computePodiumStandings(currentState);
+ if(!preview.top3.length)return showToast('尚無完賽紀錄，請先完成至少 1 場比賽再結算');
+ openGuardConfirm({
+  title:'🏁 確認啟動結算頒獎台？',
+  desc:'按下確認後，所有連線裝置（含場邊 LED 大螢幕）將同步播放本次勝率前三名頒獎台動畫。為避免誤觸，請等待 5 秒後再按下確認。',
+  confirmText:'✓ 確認啟動頒獎台',
+  seconds:5,
+  onConfirm:()=>triggerPodiumReveal()
+ });
+}
+function requestGuardedUndo(){
+ const c=getCourtObj(currentState);
+ if(!(Array.isArray(c?.history)&&c.history.length))return showToast('沒有可復原的紀錄');
+ openGuardConfirm({
+  title:`↩️ 確認復原${isMultiCourt(currentState)?` ${c.id} 場`:'本局'}最後一分？`,
+  desc:'按下確認後，將撤銷本局最後一分並關閉獲勝結算畫面，退回賽末點繼續比賽。為避免誤觸，請等待 5 秒後再按下確認。',
+  confirmText:'✓ 確認復原最後一分',
+  seconds:5,
+  onConfirm:()=>dispatchAction('UNDO',c.id)
+ });
+}
+async function triggerPodiumReveal(){
+ if(isActionBusy||!ROOM_ID)return;
+ if(currentState.mode==='standard'||!currentState.players?.length)return showToast('僅休閒輪替模式支援勝率頒獎台');
+ setBusyLock(true);
+ try{
+  const latest=await fetchLatestStateFromFirebase()||currentState;
+  const n=clone(latest);
+  const standings=computePodiumStandings(n);
+  if(!standings.top3.length)return showToast('尚無完賽紀錄，請先完成至少 1 場比賽再結算');
+  n.podiumReveal={id:Date.now(),...standings};
+  n.updatedAt=Date.now();
+  currentState=n;
+  closeStatsModal();
+  playPodiumReveal(n,true);
+  await saveStateToFirebase(n);
+ }finally{setTimeout(()=>setBusyLock(false),350)}
+}
 function showToast(msg){const e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(e._timer);e._timer=setTimeout(()=>e.classList.remove('show'),2600)}
 function setActiveRoom(id,syncUrl=true){ROOM_ID=id||'';$('room-label').textContent=ROOM_ID||'未進房';$('setup-room-tag').textContent=ROOM_ID;$('btn-leave-room').style.display=ROOM_ID?'':'none';$('btn-share-header').style.display=ROOM_ID?'':'none';if(ROOM_ID)localStorage.setItem(STORAGE_ROOM_KEY,ROOM_ID);if(syncUrl){const u=new URL(location.href);if(ROOM_ID)u.searchParams.set('room',ROOM_ID);else u.searchParams.delete('room');history.replaceState({},'',u)}}
 setActiveRoom(ROOM_ID,!!ROOM_ID);
 async function fetchWithTimeout(url,options={},ms=4500){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...options,cache:'no-store',signal:c.signal})}finally{clearTimeout(t)}}
 function setConnection(ok){$('conn-dot').classList.toggle('offline',!ok)}
-function getWatchCommandEndpoint(){return `${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID||'你的房號')}/command.json`}
+function getWatchCommandEndpoint(){
+ const cid=getActiveSingleCourtId(currentState);
+ if(isMultiCourt(currentState))return `${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID||'你的房號')}/commands/${cid}.json`;
+ return `${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID||'你的房號')}/command.json`;
+}
+function setCourtView(view,syncUrl=true){
+ selectedCourtView=sanitizeCourtView(view);
+ try{localStorage.setItem(STORAGE_COURT_KEY,selectedCourtView)}catch{}
+ if(syncUrl&&ROOM_ID){
+  const u=new URL(location.href);
+  if(isMultiCourt(currentState))u.searchParams.set('court',selectedCourtView);
+  else u.searchParams.delete('court');
+  history.replaceState({},'',u);
+ }
+ render(currentState);
+}
 function openWatchModal(){$('watch-cmd-url').textContent=getWatchCommandEndpoint();$('watch-modal').classList.remove('hidden')}
 function closeWatchModal(){$('watch-modal').classList.add('hidden')}
 async function copyWatchCommandUrl(){const s=getWatchCommandEndpoint();try{await navigator.clipboard.writeText(s);showToast('已複製 Watch 指令網址')}catch{prompt('複製網址',s)}}
@@ -203,72 +845,227 @@ function closeLobbyModal(){$('lobby-modal').classList.add('hidden')}
 function refreshLobbyNewRoom(){$('lobby-new-room-code').textContent=createRandomRoomCode()}
 function createAndEnterNewRoom(){currentState=createEmptyState();setActiveRoom($('lobby-new-room-code').textContent);render(currentState);closeLobbyModal();openSetupModal()}
 async function joinExistingRoom(){const id=sanitizeRoomId($('lobby-join-input').value);if(!id)return showToast('請輸入房號');currentState=createEmptyState();setActiveRoom(id);render(currentState);closeLobbyModal();showToast('正在加入房間…');await syncLoop(true)}
-function leaveCurrentRoom(){setActiveRoom('');currentState=createEmptyState();sideChangeNotified=false;render(currentState);openLobbyModal()}
+function leaveCurrentRoom(){setActiveRoom('');currentState=createEmptyState();sideChangeNotified=false;lastPodiumEventShown=null;activePodiumEvent=null;cancelGuardConfirm();closePodiumReveal();render(currentState);openLobbyModal()}
 function setViewMode(mode){document.body.classList.toggle('remote-mode',mode==='remote');$('btn-display').classList.toggle('active',mode==='display');$('btn-remote').classList.toggle('active',mode==='remote')}
-function toggleSwap(){isSwapped=!isSwapped;$('board').classList.toggle('swapped',isSwapped);$('control-grid').classList.toggle('swapped',isSwapped)}
+function toggleSwap(){isSwapped=!isSwapped;$('board').classList.toggle('swapped',isSwapped);$('control-grid')?.classList.toggle('swapped',isSwapped)}
 function toggleVoice(){voiceEnabled=!voiceEnabled;$('voice-status').textContent=voiceEnabled?'開':'關'}
 async function requestWakeLock(){try{if(wakeLock){await wakeLock.release();wakeLock=null}else if('wakeLock'in navigator){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;$('wakelock-status').textContent='關'})}else return showToast('瀏覽器不支援防休眠');$('wakelock-status').textContent=wakeLock?'開':'關'}catch{showToast('無法啟用防休眠')}}
-function openSetupModal(){if(!ROOM_ID)return openLobbyModal();hideModals();toggleHeaderHidden(false);$('setup-room-tag').textContent=ROOM_ID;if(currentState.players?.length)$('opt-players').value=currentState.players.map(p=>p.name).join(', ');$('setup-modal').classList.remove('hidden')}
+function openSetupModal(){if(!ROOM_ID)return openLobbyModal();hideModals();toggleHeaderHidden(false);$('setup-room-tag').textContent=ROOM_ID;if(currentState.players?.length)$('opt-players').value=currentState.players.map(p=>p.name).join(', ');selectModeCard(currentState.initialized?currentState.mode:selectedSetupMode);selectSetupCourtCount(currentState.mode==='casual_rand'?Math.min(4,Math.max(1,(currentState.activeCourts||['A']).length)):selectedSetupCourtCount);$('setup-modal').classList.remove('hidden')}
 function closeSetupModal(){$('setup-modal').classList.add('hidden')}
-function selectModeCard(mode){selectedSetupMode=mode;document.querySelectorAll('.mode-option').forEach(e=>e.classList.toggle('selected',e.dataset.mode===mode));$('standard-options').style.display=mode==='standard'?'block':'none';$('casual-options').style.display=mode==='standard'?'none':'block'}
-function parsePlayers(text){return text.split(/[,，\n]+/).map(s=>s.trim()).filter(Boolean).map(name=>({name,gamesPlayed:0,actualGames:0,wins:0,skipCount:0,left:false}))}
+function updatePlayersLabelHint(){const minP=selectedSetupMode==='casual_rand'?selectedSetupCourtCount*4:4;const lbl=$('opt-players-label');if(lbl)lbl.textContent=`選手名單（逗號或換行分隔，至少 ${minP} 人）`}
+function selectSetupCourtCount(n){selectedSetupCourtCount=Math.max(1,Math.min(4,Number(n)||1));document.querySelectorAll('.court-count-btn').forEach(b=>b.classList.toggle('selected',Number(b.dataset.courts)===selectedSetupCourtCount));updatePlayersLabelHint()}
+function selectModeCard(mode){selectedSetupMode=mode;document.querySelectorAll('.mode-option').forEach(e=>e.classList.toggle('selected',e.dataset.mode===mode));$('standard-options').style.display=mode==='standard'?'block':'none';$('casual-options').style.display=mode==='standard'?'none':'block';const cg=$('court-count-group');if(cg)cg.style.display=mode==='casual_rand'?'block':'none';updatePlayersLabelHint()}
+function parsePlayers(text){return text.split(/[,，\n]+/).map(s=>s.trim()).filter(Boolean).map(name=>({name,gamesPlayed:0,actualGames:0,wins:0,skipCount:0,left:false,consecGames:0,benchWait:0,lastCourt:null,courtCounts:{}}))}
 function getPlayerRecord(p){const games=typeof p.actualGames==='number'?p.actualGames:p.gamesPlayed||0,wins=p.wins||0;return{actualGames:games,wins,losses:Math.max(0,games-wins),rateNum:games?wins/games:-1,rateText:games?Math.round(100*wins/games)+'%':'-'}}
 function getNextPriorityCandidate(s,excluded){for(const i of s.priorityQueue||[]){const p=s.players[i];if(p&&!p.left&&!excluded.includes(i)&&!(p.skipCount>0))return i}return null}
 function pickRandomCandidate(players,excluded,consumeSkip=true){const eligible=players.map((p,idx)=>({...p,idx})).filter(p=>!p.left&&!excluded.includes(p.idx));if(!eligible.length)return null;let pool=eligible.filter(p=>!(p.skipCount>0));if(!pool.length){if(consumeSkip)eligible.forEach(p=>players[p.idx].skipCount=0);pool=eligible}const min=Math.min(...pool.map(p=>p.gamesPlayed||0)),low=pool.filter(p=>(p.gamesPlayed||0)===min),chosen=low[Math.floor(Math.random()*low.length)];if(consumeSkip)eligible.forEach(p=>{if(p.idx!==chosen.idx&&players[p.idx].skipCount>0)players[p.idx].skipCount--});return chosen.idx}
-// Smart Rotation 2.1: only random mode uses this planner. A locked plan is authoritative.
+// Smart Rotation 3.0: supports 1-4 simultaneous courts (A-D), cross-court mixing,
+// strict streak protection, games-played fairness, and smoothed win-rate team balance.
 function activeIds(s){return(s.players||[]).map((p,i)=>!p.left?i:null).filter(i=>i!==null)}
-function smartGames(p){return typeof p.actualGames==='number'?p.actualGames:(p.gamesPlayed||0)}
-function smartStreak(s,id){const h=s.recentLineups||[];let streak=0;for(let i=h.length-1;i>=0;i--){if(h[i].includes(id))streak++;else break}return streak}
-function smartWait(s,id){const h=s.recentLineups||[];let wait=0;for(let i=h.length-1;i>=0;i--){if(h[i].includes(id))break;wait++}return wait}
+function smartFairnessGames(p){if(typeof p.gamesPlayed==='number')return p.gamesPlayed;return typeof p.actualGames==='number'?p.actualGames:0}
+function smartGames(p){return smartFairnessGames(p)}
+function pairKey(a,b){return a<b?`${a}-${b}`:`${b}-${a}`}
+function hasLiveCourt(s){return allLiveCourtSlotGroups(s).length>0}
+function projectedHistory(s){
+ const h=Array.isArray(s.recentLineups)?[...s.recentLineups]:[];
+ for(const g of allLiveCourtSlotGroups(s))h.push(g.slots);
+ return h;
+}
+function projectedTeamHistory(s){
+ const h=Array.isArray(s.teamHistory)?[...s.teamHistory]:[];
+ for(const g of allLiveCourtSlotGroups(s))h.push([pairKey(g.slots[0],g.slots[1]),pairKey(g.slots[2],g.slots[3])]);
+ return h;
+}
+function projectedGames(s,id){
+ const p=s.players?.[id];if(!p)return 0;
+ return smartFairnessGames(p)+(allBusyIds(s).has(id)?1:0);
+}
+function smartStreak(s,id){
+ const p=s.players?.[id];
+ const busy=allBusyIds(s).has(id);
+ if(p&&typeof p.consecGames==='number')return p.consecGames+(busy?1:0);
+ // Fallback for legacy rooms without consecGames
+ const h=projectedHistory(s);let streak=0;
+ for(let i=h.length-1;i>=0;i--){if(h[i].includes(id))streak++;else break}
+ return streak;
+}
+function smartWait(s,id){
+ const p=s.players?.[id];
+ const busy=allBusyIds(s).has(id);
+ if(busy)return 0;
+ if(p&&typeof p.benchWait==='number')return p.benchWait;
+ const h=projectedHistory(s);let wait=0;
+ for(let i=h.length-1;i>=0;i--){if(h[i].includes(id))break;wait++}
+ return wait;
+}
+function playerStrength(p){const rec=getPlayerRecord(p||{});return(rec.wins+1)/(rec.actualGames+2)}
 function fourKey(ids){return [...ids].sort((a,b)=>a-b).join(',')}
-function chooseTeamOrder(s,ids){const hist=s.teamHistory||[];const options=[[ids[0],ids[1],ids[2],ids[3]],[ids[0],ids[2],ids[1],ids[3]],[ids[0],ids[3],ids[1],ids[2]]];const pair=(a,b)=>a<b?`${a}-${b}`:`${b}-${a}`;const scored=options.map(order=>{const k1=pair(order[0],order[1]),k2=pair(order[2],order[3]);let penalty=0;hist.slice(-24).forEach((h,i)=>{const weight=.25+.75*(i+1)/Math.min(hist.length,24);if(h.includes(k1))penalty+=weight;if(h.includes(k2))penalty+=weight});return{order,score:penalty+Math.random()*.3}});scored.sort((a,b)=>a.score-b.score);return scored[0].order}
-function smartPlan(s,forced=[],avoidKey=''){
- const active=activeIds(s),history=s.recentLineups||[],previous=s.courtSlots||[];
+function scoreTeamSplit(s,order,teamHist){
+ const k1=pairKey(order[0],order[1]),k2=pairKey(order[2],order[3]);
+ let repeatPenalty=0;
+ const recent=teamHist.slice(-24),len=recent.length;
+ recent.forEach((h,i)=>{
+  const dist=len-1-i;
+  const weight=dist===0?6.0:dist===1?2.6:dist===2?1.35:(.25+.65*(i+1)/Math.max(len,1));
+  if(h.includes(k1))repeatPenalty+=weight;
+  if(h.includes(k2))repeatPenalty+=weight;
+ });
+ const strA=playerStrength(s.players[order[0]])+playerStrength(s.players[order[1]]);
+ const strB=playerStrength(s.players[order[2]])+playerStrength(s.players[order[3]]);
+ const balanceDiff=Math.abs(strA-strB);
+ return{order,repeatPenalty,balanceDiff,score:repeatPenalty+balanceDiff*4.5};
+}
+function teamSplitOptions(ids){return[[ids[0],ids[1],ids[2],ids[3]],[ids[0],ids[2],ids[1],ids[3]],[ids[0],ids[3],ids[1],ids[2]]]}
+function chooseTeamOrder(s,ids){
+ const teamHist=projectedTeamHistory(s);
+ const scored=teamSplitOptions(ids).map(order=>{
+  const r=scoreTeamSplit(s,order,teamHist);
+  return{...r,total:r.score+Math.random()*.15};
+ });
+ scored.sort((a,b)=>a.total-b.total);
+ return scored[0].order;
+}
+function bestBalancePenalty(s,ids,teamHist){
+ let best=Infinity;
+ for(const order of teamSplitOptions(ids)){
+  const r=scoreTeamSplit(s,order,teamHist);
+  if(r.score<best)best=r.score;
+ }
+ return best;
+}
+function smartPlan(s,forced=[],avoidKey='',opts={}){
+ ensureCourts(s);
+ const excludeSet=opts.excludeIds instanceof Set?opts.excludeIds:new Set(opts.excludeIds||[]);
+ const active=activeIds(s).filter(i=>!excludeSet.has(i));
  if(active.length<4)return null;
+ const history=projectedHistory(s),teamHist=projectedTeamHistory(s);
+ const targetCourtId=opts.targetCourtId||null;
+ const multi=(s.activeCourts||['A']).length>1;
+ const previous=targetCourtId&&s.courts?.[targetCourtId]?.courtSlots?.length===4?s.courts[targetCourtId].courtSlots:(history[history.length-1]||[]);
  const mandatory=[...new Set(forced)].filter(i=>active.includes(i));if(mandatory.length>4)return null;
- // With 6+ players a 3-match streak is a hard limit whenever a legal lineup exists.
- const eligible=active.filter(i=>smartStreak(s,i)<3||mandatory.includes(i));
- const candidates=eligible.length>=4?eligible:active;
- const pool=candidates.length>18?[...candidates].sort((a,b)=>smartWait(s,b)-smartWait(s,a)||smartGames(s.players[a])-smartGames(s.players[b])).slice(0,18):candidates;
- const choices=[];
+ const prioritySet=new Set((s.priorityQueue||[]).filter(i=>active.includes(i)&&!(s.players[i]?.skipCount>0)));
+ const streakMap=new Map(active.map(i=>[i,smartStreak(s,i)]));
+ const waitMap=new Map(active.map(i=>[i,smartWait(s,i)]));
+ const gamesMap=new Map(active.map(i=>[i,projectedGames(s,i)]));
+ // With 6+ available players a 3-match streak is a hard limit (never allow a 4th consecutive game) whenever legal.
+ const notSkipped=active.filter(i=>!(s.players[i]?.skipCount>0)||mandatory.includes(i));
+ const skipFiltered=notSkipped.length>=4?notSkipped:active;
+ const streakSafe=skipFiltered.filter(i=>streakMap.get(i)<3||mandatory.includes(i));
+ const candidates=streakSafe.length>=4?streakSafe:(active.filter(i=>streakMap.get(i)<3||mandatory.includes(i)).length>=4?active.filter(i=>streakMap.get(i)<3||mandatory.includes(i)):active);
+ const pool=candidates.length>18?[...candidates].sort((a,b)=>{
+  const ma=mandatory.includes(a)?1:0,mb=mandatory.includes(b)?1:0;if(ma!==mb)return mb-ma;
+  const pa=prioritySet.has(a)?1:0,pb=prioritySet.has(b)?1:0;if(pa!==pb)return pb-pa;
+  return gamesMap.get(a)-gamesMap.get(b)||waitMap.get(b)-waitMap.get(a)||streakMap.get(a)-streakMap.get(b);
+ }).slice(0,18):candidates;
+ const maxGames=Math.max(...active.map(i=>gamesMap.get(i)));
+ const openCourtIds=s.activeCourts||['A'];
+ const choices=[],safeChoices=[];
  for(let a=0;a<pool.length-3;a++)for(let b=a+1;b<pool.length-2;b++)for(let c=b+1;c<pool.length-1;c++)for(let d=c+1;d<pool.length;d++){
    const ids=[pool[a],pool[b],pool[c],pool[d]];if(mandatory.some(i=>!ids.includes(i)))continue;
-   const maxGames=Math.max(...active.map(i=>smartGames(s.players[i])));
    let score=0;
-   for(const id of ids){const p=s.players[id],streak=smartStreak(s,id),wait=smartWait(s,id);score+=Math.min(wait,5)*5+(maxGames-smartGames(p))*3.5;score-=streak===2?24:streak===1?3:0;if(streak>=3)score-=110;if(p.skipCount>0)score-=90}
-   // A four-player group repeating within the last six games is heavily penalized.
-   const key=fourKey(ids);history.slice(-6).forEach((h,j)=>{if(fourKey(h)===key)score-=55+6*j;const overlap=ids.filter(i=>h.includes(i)).length;if(overlap===3)score-=4+1.5*j});
-   if(key===avoidKey)score-=130;
-   // Reward new pairings over the full event, weighted toward recent games.
-   history.slice(-30).forEach((h,j)=>{const overlap=ids.filter(i=>h.includes(i)).length;score-=overlap*(overlap-1)/2*(.10+.35*(j+1)/Math.min(history.length,30))});
-   if(previous.length===4&&key===fourKey(previous))score-=150;
-   // One-step lookahead: avoid leaving more than 4 players at a 3-game streak next round.
-   if(active.length>=6){const nextBlocked=active.filter(i=>ids.includes(i)?smartStreak(s,i)>=2:false).length;if(active.length-nextBlocked<4)score-=180}
-   choices.push({ids,score:score+Math.random()*2});
+   for(const id of ids){
+    const p=s.players[id],streak=streakMap.get(id),wait=waitMap.get(id),g=gamesMap.get(id);
+    // 1) Games fairness + wait fairness (highest priority: keep everyone's game count within 0-1)
+    score+=(maxGames-g)*55+Math.min(wait,6)*8;
+    if(prioritySet.has(id))score+=36;
+    // 2) Streak protection: strongly prefer stopping at 2 consecutive games; hard-block 4th above
+    score-=streak>=3?(360+(streak-3)*120):streak===2?75:streak===1?5:0;
+    if(p.skipCount>0&&!mandatory.includes(id))score-=240;
+    // 2.5) Multi-court cross-court circulation: avoid sticking to the same court repeatedly
+    if(multi&&targetCourtId){
+     if(p.lastCourt===targetCourtId)score-=14;
+     const cc=p.courtCounts||{};
+     const minC=Math.min(...openCourtIds.map(cid=>cc[cid]||0));
+     const curC=cc[targetCourtId]||0;
+     if(curC>minC)score-=Math.min(curC-minC,3)*7;
+    }
+   }
+   // When forming a shared bench Next-Up group across multiple courts, reward blending players from different previous courts
+   if(multi&&!targetCourtId){
+    const distinctPrev=new Set(ids.map(i=>s.players[i]?.lastCourt).filter(Boolean)).size;
+    if(distinctPrev>=2)score+=distinctPrev*6;
+   }
+   // 3) Avoid repeating recent 4-player groups and heavy overlap
+   const key=fourKey(ids);
+   const podBase=multi&&targetCourtId?62:24;
+   history.slice(-6).forEach((h,j)=>{if(fourKey(h)===key)score-=podBase+4*j;const overlap=ids.filter(i=>h.includes(i)).length;if(overlap===3)score-=3+1.2*j});
+   if(key===avoidKey)score-=140;
+   history.slice(-30).forEach((h,j)=>{const overlap=ids.filter(i=>h.includes(i)).length;score-=overlap*(overlap-1)/2*(.08+.25*(j+1)/Math.min(history.length,30))});
+   if(previous.length===4&&key===fourKey(previous))score-=180;
+   // 4) Last condition: team strength balance + teammate freshness (never overrides games/streak fairness)
+   score-=Math.min(bestBalancePenalty(s,ids,teamHist),6)*1.5;
+   // Lookahead: for 6+ available players, ensure next round still has >= 4 players with streak < 3
+   let lookaheadSafe=true;
+   if(active.length>=6){
+    const nextBlocked=active.filter(i=>ids.includes(i)?streakMap.get(i)>=2:false).length;
+    if(active.length-nextBlocked<4){lookaheadSafe=false;score-=500}
+    if(active.length===6){
+     const nextAtTwoOrMore=active.filter(i=>ids.includes(i)?streakMap.get(i)>=1:false).length;
+     if(nextAtTwoOrMore>=4)score-=35;
+    }
+   }
+   const entry={ids,score:score+Math.random()*.5};
+   choices.push(entry);
+   if(lookaheadSafe)safeChoices.push(entry);
  }
- if(!choices.length)return null;
- choices.sort((a,b)=>b.score-a.score);
- // Sample among near-optimal choices rather than deterministically taking the winner.
- const best=choices[0].score,shortlist=choices.filter(c=>c.score>=best-5).slice(0,12);
+ const finalPool=safeChoices.length?safeChoices:choices;
+ if(!finalPool.length)return null;
+ finalPool.sort((a,b)=>b.score-a.score);
+ const best=finalPool[0].score,shortlist=finalPool.filter(c=>c.score>=best-1.5).slice(0,6);
  const chosen=shortlist[Math.floor(Math.random()*shortlist.length)];
  return{slots:chooseTeamOrder(s,chosen.ids),key:fourKey(chosen.ids)};
 }
 function lockSmartNext(s,forced=s.nextForced||[],reroll=false){
  if(s.mode!=='casual_rand')return;
+ ensureCourts(s);
+ const multi=(s.activeCourts||['A']).length>1;
+ if(multi){
+  const busy=allBusyIds(s);
+  const bench=activeIds(s).filter(i=>!busy.has(i));
+  const cleanForced=[...new Set(forced)].filter(i=>bench.includes(i));
+  // Pre-lock a 4-player bench group only when >= 5 players are waiting (or 4 explicitly forced),
+  // so exact 4-bench setups (e.g. 12p/2c, 20p/4c) mix with finishing courts instead of forming rigid 4-player pods.
+  if(bench.length<5&&cleanForced.length<4){
+   s.nextForced=cleanForced;s.nextLineup=null;delete s.nextIncomingIdx;return;
+  }
+  const valid=Array.isArray(s.nextLineup)&&s.nextLineup.length===4&&new Set(s.nextLineup).size===4&&s.nextLineup.every(i=>bench.includes(i));
+  if(valid&&!reroll&&fourKey(cleanForced)===fourKey(s.nextForced||[]))return;
+  const previousKey=reroll&&valid?fourKey(s.nextLineup):'';
+  const plan=smartPlan(s,cleanForced,previousKey,{excludeIds:busy,targetCourtId:null});
+  s.nextForced=cleanForced;s.nextLineup=plan?.slots||null;
+  delete s.nextIncomingIdx;
+  return;
+ }
  const valid=Array.isArray(s.nextLineup)&&s.nextLineup.length===4&&new Set(s.nextLineup).size===4&&s.nextLineup.every(i=>s.players[i]&&!s.players[i].left);
  if(valid&&!reroll&&fourKey(forced)===fourKey(s.nextForced||[]))return;
  const previousKey=reroll&&valid?fourKey(s.nextLineup):'';
- const plan=smartPlan(s,forced,previousKey);
+ const plan=smartPlan(s,forced,previousKey,{targetCourtId:s.activeCourts[0]||'A'});
  s.nextForced=[...forced];s.nextLineup=plan?.slots||null;
  delete s.nextIncomingIdx;
 }
-function recordSmartMatch(s){
- const current=[...(s.courtSlots||[])];if(current.length!==4)return;
- s.recentLineups=s.recentLineups||[];s.recentLineups.push(current);if(s.recentLineups.length>60)s.recentLineups.shift();
- s.teamHistory=s.teamHistory||[];const pair=(a,b)=>a<b?`${a}-${b}`:`${b}-${a}`;
- s.teamHistory.push([pair(current[0],current[1]),pair(current[2],current[3])]);if(s.teamHistory.length>100)s.teamHistory.shift();
+function recordSmartMatch(s,slots){
+ const current=Array.isArray(slots)?[...slots]:[...(s.courtSlots||[])];if(current.length!==4)return;
+ s.recentLineups=s.recentLineups||[];s.recentLineups.push(current);if(s.recentLineups.length>80)s.recentLineups.shift();
+ s.teamHistory=s.teamHistory||[];
+ s.teamHistory.push([pairKey(current[0],current[1]),pairKey(current[2],current[3])]);if(s.teamHistory.length>120)s.teamHistory.shift();
 }
-function smartNextText(s){const c=s.nextLineup,p=s.players||[];if(!Array.isArray(c)||c.length!==4||c.some(i=>!p[i]||p[i].left))return'下一場預告：名單重新確認中';return`下一場預告：${p[c[0]].name} & ${p[c[1]].name} vs ${p[c[2]].name} & ${p[c[3]].name}`}
+function smartNextText(s){
+ ensureCourts(s);
+ const p=s.players||[],c=s.nextLineup;
+ const multi=(s.activeCourts||['A']).length>1;
+ if(Array.isArray(c)&&c.length===4&&c.every(i=>p[i]&&!p[i].left)&&(!multi||c.every(i=>!allBusyIds(s).has(i)))){
+  const prefix=multi?'下一組待命（任一場打完接棒）：':'下一場預告：';
+  return`${prefix}${p[c[0]].name} & ${p[c[1]].name} vs ${p[c[2]].name} & ${p[c[3]].name}`;
+ }
+ if(multi){
+  const busy=allBusyIds(s);
+  const bench=activeIds(s).filter(i=>!busy.has(i));
+  if(!bench.length)return`多場同步中（${s.activeCourts.join(' / ')} 場）· 目前全員上場中`;
+  const names=bench.map(i=>p[i].name).join('、');
+  return`場下優先待命（${bench.length} 人）：${names}（任一場打完優先上場補位）`;
+ }
+ return'下一場預告：名單重新確認中';
+}
 // 亂數模式：只抽一次下一場補位，保存於房間狀態。預告與正式輪替共用結果。
 function lockNextIncoming(s){
   if(s.mode!=='casual_rand'){delete s.nextIncomingIdx;return}
@@ -282,12 +1079,13 @@ function lockNextIncoming(s){
   else s.nextIncomingIdx=incoming;
 }
 function computeNextPreview(s){
-  if(s.mode==='standard'||s.players.length<4||s.courtSlots.length<4)return'';
+  ensureCourts(s);
+  if(s.mode==='standard'||s.players.length<4)return'';
   if(s.mode==='casual_rand'&&s.rotationVersion===2)return smartNextText(s);
+  if(s.courtSlots.length<4)return'';
   const p=s.players,c=s.courtSlots,stay=c.slice(0,3);
   let incoming=null;
   if(s.mode==='casual_rand'){
-    // 不在 render / 同步輪詢中重新抽籤，僅讀取已鎖定結果。
     const i=s.nextIncomingIdx;
     if(Number.isInteger(i)&&p[i]&&!p[i].left&&!stay.includes(i))incoming=i;
   }else{
@@ -300,63 +1098,580 @@ function computeNextPreview(s){
   if(incoming===null)return'下一場預告：補位名單更新中';
   return`下一場預告：${p[incoming].name} & ${p[c[0]].name} vs ${p[c[1]].name} & ${p[c[2]].name}（${p[c[3]].name} 下場）`;
 }
-async function startNewMatchFromSetup(){if(!ROOM_ID)setActiveRoom(createRandomRoomCode());const casual=selectedSetupMode!=='standard',players=casual?parsePlayers($('opt-players').value):[];if(casual&&players.length<4)return showToast('休閒模式至少需要四名球員');const target=casual?Math.max(1,Math.min(30,parseInt($('opt-target-score').value,10)||7)):11;const randomMode=selectedSetupMode==='casual_rand';const drawOrder=randomMode?shuffledPlayerIndices(players.length):null;if(randomMode)drawOrder.forEach((idx,i)=>{players[idx].drawNumber=i+1});const firstFour=casual?(randomMode?drawOrder.slice(0,4):[0,1,2,3]):[];const next={...createEmptyState(),initialized:true,mode:selectedSetupMode,targetScore:target,winByTwo:casual?$('opt-casual-deuce').checked:true,sideChangeAt6:!casual&&$('opt-sidechange6').checked,players,courtSlots:firstFour,updatedAt:Date.now()};if(randomMode)next.openingDraw={id:next.updatedAt,order:drawOrder};if(casual){next.teamAName=`${players[firstFour[0]].name} & ${players[firstFour[1]].name}`;next.teamBName=`${players[firstFour[2]].name} & ${players[firstFour[3]].name}`;lockNextIncoming(next);next.nextPreviewText=computeNextPreview(next)}currentState=next;sideChangeNotified=false;closeSetupModal();render(next);const saved=await saveStateToFirebase(next);if(saved&&randomMode)playDrawReveal(next);if(saved)showToast('賽局已建立並同步')}
-function checkWinner(s){const target=s.targetScore||11;if(s.scoreA>=target&&(!s.winByTwo||s.scoreA-s.scoreB>=2))return'A';if(s.scoreB>=target&&(!s.winByTwo||s.scoreB-s.scoreA>=2))return'B';return null}
-function processLogic(state,action){const n=clone(state);n.history=n.history||[];if(action==='RESET'){Object.assign(n,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,winner:null,history:[]});return n}if(action==='UNDO'){const p=n.history.pop();if(p){Object.assign(n,p,{winner:null})}return n}if(n.winner)return n;if(!['SCORE','FAULT'].includes(action))return n;n.history.push({scoreA:n.scoreA,scoreB:n.scoreB,servingTeam:n.servingTeam,serverNumber:n.serverNumber});if(n.history.length>30)n.history.shift();if(action==='SCORE'){n[n.servingTeam==='A'?'scoreA':'scoreB']++;n.winner=checkWinner(n)}else if(n.serverNumber===1)n.serverNumber=2;else{n.servingTeam=n.servingTeam==='A'?'B':'A';n.serverNumber=1}return n}
+function buildFreshEventState({mode,targetScore,winByTwo,sideChangeAt6,playerNames,courtCount=1}){
+ const casual=mode!=='standard',randomMode=mode==='casual_rand';
+ const count=randomMode?Math.max(1,Math.min(4,Number(courtCount)||1)):1;
+ const players=casual?playerNames.map(name=>({name,gamesPlayed:0,actualGames:0,wins:0,skipCount:0,left:false,consecGames:0,benchWait:0,lastCourt:null,courtCounts:{}})):[];
+ const drawOrder=randomMode?shuffledPlayerIndices(players.length):null;
+ if(randomMode)drawOrder.forEach((idx,i)=>{players[idx].drawNumber=i+1});
+ const activeCourts=COURT_IDS.slice(0,count);
+ const courts={},courtAssignments={};
+ const now=Date.now();
+ activeCourts.forEach((cid,ci)=>{
+  const c=createEmptyCourt(cid);
+  c.updatedAt=now;
+  if(casual){
+   const slots=randomMode?drawOrder.slice(ci*4,ci*4+4):[0,1,2,3];
+   c.courtSlots=slots;
+   c.teamAName=`${players[slots[0]].name} & ${players[slots[1]].name}`;
+   c.teamBName=`${players[slots[2]].name} & ${players[slots[3]].name}`;
+   courtAssignments[cid]=slots;
+  }
+  courts[cid]=c;
+ });
+ // Initial bench players start with benchWait=1 so they get prioritized first
+ if(casual){
+  const busy=new Set(Object.values(courtAssignments).flat());
+  players.forEach((p,idx)=>{if(!busy.has(idx))p.benchWait=1});
+ }
+ const next={...createEmptyState(),initialized:true,mode,targetScore,winByTwo,sideChangeAt6,players,activeCourts,courts,updatedAt:now};
+ syncPrimaryCourtToTop(next);
+ if(randomMode)next.openingDraw={id:now,order:drawOrder,activeCourts,courtAssignments};
+ if(casual){lockNextIncoming(next);next.nextPreviewText=computeNextPreview(next)}
+ return next;
+}
+async function startNewMatchFromSetup(){
+ if(!ROOM_ID)setActiveRoom(createRandomRoomCode());
+ const casual=selectedSetupMode!=='standard';
+ const randomMode=selectedSetupMode==='casual_rand';
+ const courtCount=randomMode?selectedSetupCourtCount:1;
+ const minPlayers=casual?courtCount*4:0;
+ const parsed=casual?parsePlayers($('opt-players').value):[];
+ if(casual&&parsed.length<minPlayers)return showToast(`${courtCount>1?courtCount+' 個場地':'休閒模式'}至少需要 ${minPlayers} 名球員（目前 ${parsed.length} 人）`);
+ const target=casual?Math.max(1,Math.min(30,parseInt($('opt-target-score').value,10)||7)):11;
+ const next=buildFreshEventState({
+  mode:selectedSetupMode,
+  targetScore:target,
+  winByTwo:casual?$('opt-casual-deuce').checked:true,
+  sideChangeAt6:!casual&&$('opt-sidechange6').checked,
+  playerNames:parsed.map(p=>p.name),
+  courtCount
+ });
+ if(courtCount===1)selectedCourtView='A';
+ else if(selectedCourtView!=='ALL'&&!next.activeCourts.includes(selectedCourtView))selectedCourtView='A';
+ currentState=next;sideChangeNotified=false;closeSetupModal();render(next);
+ const saved=await saveStateToFirebase(next);
+ if(saved&&randomMode)playDrawReveal(next);
+ if(saved)showToast(courtCount>1?`已建立 ${courtCount} 場地混打賽局並同步`:'賽局已建立並同步');
+}
+function checkWinner(c,target=11,winByTwo=true){if(c.scoreA>=target&&(!winByTwo||c.scoreA-c.scoreB>=2))return'A';if(c.scoreB>=target&&(!winByTwo||c.scoreB-c.scoreA>=2))return'B';return null}
+function processCourtLogic(court,action,targetScore=11,winByTwo=true){
+ const n=clone(court);n.history=n.history||[];
+ if(action==='RESET'){Object.assign(n,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,winner:null,history:[]});return n}
+ if(action==='UNDO'){const p=n.history.pop();if(p){Object.assign(n,p,{winner:null})}return n}
+ if(n.winner)return n;
+ if(!['SCORE','FAULT'].includes(action))return n;
+ n.history.push({scoreA:n.scoreA,scoreB:n.scoreB,servingTeam:n.servingTeam,serverNumber:n.serverNumber});
+ if(n.history.length>30)n.history.shift();
+ if(action==='SCORE'){n[n.servingTeam==='A'?'scoreA':'scoreB']++;n.winner=checkWinner(n,targetScore,winByTwo)}
+ else if(n.serverNumber===1)n.serverNumber=2;
+ else{n.servingTeam=n.servingTeam==='A'?'B':'A';n.serverNumber=1}
+ return n;
+}
+function processLogic(state,action,courtId=null){
+ const n=ensureCourts(clone(state));
+ const cid=courtId&&n.courts[courtId]?courtId:getActiveSingleCourtId(n);
+ n.courts[cid]=processCourtLogic(n.courts[cid],action,n.targetScore||11,!!n.winByTwo);
+ n.courts[cid].updatedAt=Date.now();
+ syncPrimaryCourtToTop(n);
+ return n;
+}
 function formatLedTeamHtml(name,fallback){const parts=String(name||fallback).split('&');return parts.map(p=>escapeHtml(p.trim())).join('<span class="slash">/</span>')}
-function render(s,speak=false){$('mode-badge').textContent=s.initialized?({standard:'正規賽 (11分)',casual_seq:`休閒依序 (${s.targetScore}分)`,casual_rand:`休閒亂數 (${s.targetScore}分)`}[s.mode]||''):'';$('name-a').innerHTML=formatLedTeamHtml(s.teamAName,'藍隊');$('name-b').innerHTML=formatLedTeamHtml(s.teamBName,'紅隊');for(const k of ['A','B']){const e=$('score-'+k.toLowerCase()),v=s['score'+k];if(e.textContent!==String(v)){e.textContent=v;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}const sets=Array.isArray(s.setHistory)?s.setHistory:[];$('set-history-list').innerHTML=sets.map((g,i)=>`<div class="set-chip"><span>G${i+1}</span>${g.scoreA}-${g.scoreB}</div>`).join('')+`<div class="set-chip current"><span>NOW</span>GAME ${sets.length+1}</div>`;const casual=s.initialized&&s.mode!=='standard'&&s.players?.length;$('btn-player-stats').classList.toggle('visible',!!casual);$('next-marquee-bar').classList.toggle('visible',!!(casual&&s.nextPreviewText));$('marquee-text').textContent='📣 '+(s.nextPreviewText||'');for(const k of ['A','B']){const active=s.servingTeam===k,low=k.toLowerCase();$('panel-'+low).classList.toggle('serving',active);$('serve-num-'+low).textContent=active?s.serverNumber:'-';$('serve-text-'+low).textContent=active?'SERVE':'RECEIVE';$('ctrl-'+low).classList.toggle('active-offense',active);$('ctrl-'+low).classList.toggle('locked-defense',!active);$('ctrl-title-'+low).textContent=active?`${k==='A'?'藍':'紅'}隊進攻中（第 ${s.serverNumber} 發）`:`${s.servingTeam==='A'?'藍':'紅'}隊發球中（已鎖定）`;}const deuce=s.initialized&&s.winByTwo&&s.scoreA>=s.targetScore-1&&s.scoreB>=s.targetScore-1&&!s.winner,side=s.initialized&&s.mode==='standard'&&s.sideChangeAt6&&(s.scoreA===6||s.scoreB===6)&&!sideChangeNotified&&!s.winner;$('alert-banner').classList.toggle('visible',!!(deuce||side));$('alert-banner').textContent=deuce?'⚡ DEUCE！需領先對手 2 分獲勝':side?'🔄 已達 6 分！若為決勝局請交換場地':'';if(s.initialized&&s.winner){$('victory-title').textContent=`🎉 ${s.winner==='A'?s.teamAName:s.teamBName} 獲勝！`;$('victory-sub').textContent=`最終比數 ${s.scoreA} : ${s.scoreB}`;$('btn-next-match').textContent=s.mode==='standard'?'▶️ 進入下一局':'▶️ 下一場並輪替';$('victory-overlay').classList.remove('hidden')}else $('victory-overlay').classList.add('hidden');if(speak&&voiceEnabled&&'speechSynthesis'in window){speechSynthesis.cancel();const msg=s.winner?`比賽結束，恭喜${s.winner==='A'?s.teamAName:s.teamBName}獲勝，${s.scoreA}比${s.scoreB}`:`${s.servingTeam==='A'?s.scoreA:s.scoreB}比${s.servingTeam==='A'?s.scoreB:s.scoreA}，第${s.serverNumber}發`;const u=new SpeechSynthesisUtterance(msg);u.lang='zh-TW';speechSynthesis.speak(u)}}
+function renderCourtSwitcher(s){
+ const bar=$('court-switcher-bar');if(!bar)return;
+ const multi=isMultiCourt(s);
+ bar.classList.toggle('visible',multi);
+ if(!multi)return;
+ if(selectedCourtView!=='ALL'&&!s.activeCourts.includes(selectedCourtView))selectedCourtView=s.activeCourts[0]||'A';
+ const tabs=s.activeCourts.map(cid=>{
+  const c=s.courts[cid],winDot=c?.winner?'<span class="court-tab-win" title="本局已分勝負"></span>':'';
+  return`<button type="button" class="court-tab-btn ${selectedCourtView===cid?'active':''}" onclick="setCourtView('${cid}')">${cid} 場${winDot}</button>`;
+ }).join('');
+ const allBtn=`<button type="button" class="court-tab-btn ${selectedCourtView==='ALL'?'active':''}" onclick="setCourtView('ALL')">🏟️ 全部總覽（${s.activeCourts.length}場）</button>`;
+ bar.innerHTML=tabs+allBtn;
+}
+function renderOverviewGrid(s){
+ const grid=$('overview-grid');if(!grid)return;
+ const active=s.activeCourts||['A'];
+ grid.classList.toggle('courts-2',active.length<=2);
+ grid.innerHTML=active.map(cid=>{
+  const c=s.courts[cid]||createEmptyCourt(cid);
+  const setsLen=(c.setHistory||[]).length+1;
+  const aServ=c.servingTeam==='A',bServ=!aServ;
+  const lamps=(activeFlag)=>`<div class="ov-lamps"><span class="ov-lamp ${activeFlag?'lit':''}"></span><span class="ov-lamp ${activeFlag&&c.serverNumber>=2?'lit':''}"></span></div>`;
+  return`<article class="ov-card ${c.winner?'has-winner':''}" onclick="setCourtView('${cid}')">
+   <div class="ov-head">
+    <div class="ov-title"><span>COURT ${cid} · ${cid} 場</span><span class="ov-badge ${c.winner?'win':''}">${c.winner?'🏆 已分勝負':'GAME '+setsLen}</span></div>
+    <div class="ov-head-actions">${c.winner?`<button type="button" class="ov-btn primary" onclick="event.stopPropagation();handleNextMatch('${cid}')">▶️ 下一場輪替</button>`:''}<button type="button" class="ov-btn" onclick="event.stopPropagation();setCourtView('${cid}')">進入操作 →</button></div>
+   </div>
+   <div class="ov-body">
+    <div class="ov-side side-a ${aServ?'serving':''}"><div class="ov-info"><div class="ov-team-tag"><span class="tag-dot-a"></span><span style="color:#7dd3fc">TEAM A</span></div><div class="ov-names">${formatLedTeamHtml(c.teamAName,'藍隊')}</div></div><div class="ov-score-box"><div class="ov-score">${c.scoreA}</div></div>${lamps(aServ)}</div>
+    <div class="ov-divider"></div>
+    <div class="ov-side side-b ${bServ?'serving':''}"><div class="ov-info"><div class="ov-team-tag"><span class="tag-dot-b"></span><span style="color:#fda4af">TEAM B</span></div><div class="ov-names">${formatLedTeamHtml(c.teamBName,'紅隊')}</div></div><div class="ov-score-box"><div class="ov-score">${c.scoreB}</div></div>${lamps(bServ)}</div>
+   </div>
+  </article>`;
+ }).join('');
+}
+function render(s,speak=false){
+ ensureCourts(s);
+ const multi=isMultiCourt(s);
+ if(!multi&&selectedCourtView==='ALL')selectedCourtView='A';
+ renderCourtSwitcher(s);
+ const showOverview=multi&&selectedCourtView==='ALL';
+ $('overview-wrap').classList.toggle('visible',showOverview);
+ $('single-court-wrap').classList.toggle('hidden',showOverview);
+ $('remote-controls').classList.toggle('hidden',showOverview);
+ $('mode-badge').textContent=s.initialized?({standard:'正規賽 (11分)',casual_seq:`休閒依序 (${s.targetScore}分)`,casual_rand:`休閒亂數 (${s.targetScore}分${multi?' · '+s.activeCourts.length+'場':''})`}[s.mode]||''):'';
+ const casual=s.initialized&&s.mode!=='standard'&&s.players?.length;
+ $('btn-player-stats').classList.toggle('visible',!!casual);
+ $('next-marquee-bar').classList.toggle('visible',!!(casual&&s.nextPreviewText));
+ $('marquee-text').textContent='📣 '+(s.nextPreviewText||'');
+ if(showOverview){
+  renderOverviewGrid(s);
+  $('alert-banner').classList.remove('visible');
+  $('victory-overlay').classList.add('hidden');
+  return;
+ }
+ const c=getCourtObj(s);
+ $('court-tour-tag').textContent=multi?`COURT ${c.id}（${c.id} 場） · LIVE LED`:'CHAMPIONSHIP COURT · LIVE LED';
+ $('name-a').innerHTML=formatLedTeamHtml(c.teamAName,'藍隊');$('name-b').innerHTML=formatLedTeamHtml(c.teamBName,'紅隊');
+ for(const k of ['A','B']){const e=$('score-'+k.toLowerCase()),v=c['score'+k];if(e.textContent!==String(v)){e.textContent=v;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
+ const sets=Array.isArray(c.setHistory)?c.setHistory:[];
+ $('set-history-list').innerHTML=sets.map((g,i)=>`<div class="set-chip"><span>G${i+1}</span>${g.scoreA}-${g.scoreB}</div>`).join('')+`<div class="set-chip current"><span>NOW</span>GAME ${sets.length+1}</div>`;
+ for(const k of ['A','B']){const active=c.servingTeam===k,low=k.toLowerCase();$('panel-'+low).classList.toggle('serving',active);$('serve-ind-'+low).setAttribute('aria-label',active?`第 ${c.serverNumber} 發`:'接發球');$('serve-lamp-'+low+'1').classList.toggle('lit',active);$('serve-lamp-'+low+'2').classList.toggle('lit',active&&c.serverNumber>=2);}
+ const isA=c.servingTeam==='A',offName=isA?(c.teamAName||'藍隊'):(c.teamBName||'紅隊'),hasHistory=Array.isArray(c.history)&&c.history.length>0;
+ $('ctrl-active-box').classList.toggle('serving-a',isA);$('ctrl-active-box').classList.toggle('serving-b',!isA);
+ $('ctrl-active-header').textContent=`${multi?`[${c.id} 場] `:''}${isA?'🔵 藍隊':'🔴 紅隊'}進攻中 · 第 ${c.serverNumber} 發（${offName}）`;
+ const scoreBtn=$('btn-active-score');scoreBtn.classList.toggle('btn-score-a',isA);scoreBtn.classList.toggle('btn-score-b',!isA);scoreBtn.textContent=`＋ ${isA?'藍隊':'紅隊'}得分`;
+ $('btn-active-fault').textContent=c.serverNumber===1?'⇄ 失誤（換第 2 發）':'⇄ 失誤（交換發球權）';
+ $('btn-undo-remote').disabled=!hasHistory;
+ const deuce=s.initialized&&s.winByTwo&&c.scoreA>=s.targetScore-1&&c.scoreB>=s.targetScore-1&&!c.winner,side=s.initialized&&s.mode==='standard'&&s.sideChangeAt6&&(c.scoreA===6||c.scoreB===6)&&!sideChangeNotified&&!c.winner;
+ $('alert-banner').classList.toggle('visible',!!(deuce||side));
+ $('alert-banner').textContent=deuce?'⚡ DEUCE！需領先對手 2 分獲勝':side?'🔄 已達 6 分！若為決勝局請交換場地':'';
+ if(s.initialized&&c.winner){
+  $('victory-title').textContent=`🎉 ${multi?`${c.id} 場 · `:''}${c.winner==='A'?c.teamAName:c.teamBName} 獲勝！`;
+  $('victory-sub').textContent=`最終比數 ${c.scoreA} : ${c.scoreB}`;
+  $('btn-next-match').textContent=s.mode==='standard'?'▶️ 進入下一局':(multi?`▶️ ${c.id} 場下一局並輪替`:'▶️ 下一場並輪替');
+  $('btn-victory-podium').classList.toggle('hidden',!casual);
+  $('btn-undo-victory').classList.toggle('hidden',!hasHistory);
+  $('victory-overlay').classList.remove('hidden');
+ }else $('victory-overlay').classList.add('hidden');
+ if(speak&&voiceEnabled&&'speechSynthesis'in window){speechSynthesis.cancel();const msg=c.winner?`比賽結束，恭喜${c.winner==='A'?c.teamAName:c.teamBName}獲勝，${c.scoreA}比${c.scoreB}`:`${c.servingTeam==='A'?c.scoreA:c.scoreB}比${c.servingTeam==='A'?c.scoreB:c.scoreA}，第${c.serverNumber}發`;const u=new SpeechSynthesisUtterance(msg);u.lang='zh-TW';speechSynthesis.speak(u)}
+}
 function setBusyLock(b){isActionBusy=b;$('remote-controls').classList.toggle('busy',b)}
 async function fetchLatestStateFromFirebase(){if(!ROOM_ID)return null;try{const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/state.json`);if(!r.ok)throw Error('HTTP '+r.status);setConnection(true);return await r.json()}catch(e){setConnection(false);return null}}
-async function saveStateToFirebase(s){if(!ROOM_ID)return false;try{const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/state.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...s,updatedAt:Date.now()})});if(!r.ok)throw Error('HTTP '+r.status);setConnection(true);return true}catch(e){setConnection(false);showToast('⚠️ 雲端儲存失敗，請檢查連線');return false}}
-async function dispatchAction(action){if(isActionBusy||!ROOM_ID)return;setBusyLock(true);try{let a=String(action||'').trim().toUpperCase();if(['POINT_A','POINT_B'].includes(a))a='SCORE';if(a==='SIDE_OUT')a='FAULT';const latest=await fetchLatestStateFromFirebase();const base=latest?.initialized?latest:currentState;if(!base.initialized)return showToast('請先開局');const next=processLogic(base,a);next.updatedAt=Date.now();currentState=next;render(next,true);await saveStateToFirebase(next)}finally{setTimeout(()=>setBusyLock(false),350)}}
-function confirmReset(){if(confirm('確定要將本局比分歸零重新開始嗎？'))dispatchAction('RESET')}
-async function handleNextMatch(){if(isActionBusy||!ROOM_ID)return;setBusyLock(true);try{const latest=await fetchLatestStateFromFirebase()||currentState,n=clone(latest);n.priorityQueue=n.priorityQueue||[];n.setHistory=n.setHistory||[];const rankingBefore=n.mode!=='standard'?rankingSnapshot(n):null;const winner=n.winner||(n.scoreA>n.scoreB?'A':n.scoreB>n.scoreA?'B':null);const winnerIds=winner&&Array.isArray(n.courtSlots)?n.courtSlots.slice(winner==='A'?0:2,winner==='A'?2:4).filter(i=>Number.isInteger(i)):[];if(n.winner||n.scoreA||n.scoreB){n.setHistory.push({scoreA:n.scoreA,scoreB:n.scoreB});if(n.setHistory.length>6)n.setHistory.shift()}if(n.mode!=='standard'&&n.players?.length>=4){n.courtSlots.forEach((idx,pos)=>{const p=n.players[idx];if(!p)return;p.gamesPlayed=(p.gamesPlayed||0)+1;p.actualGames=(typeof p.actualGames==='number'?p.actualGames:p.gamesPlayed-1)+1;if(winner==='A'&&pos<2||winner==='B'&&pos>=2)p.wins=(p.wins||0)+1})}if(n.mode==='casual_rand'&&n.rotationVersion===2)recordSmartMatch(n);
-Object.assign(n,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,winner:null,history:[]});sideChangeNotified=false;
-if(n.mode==='casual_rand'&&n.rotationVersion===2){
- const valid=Array.isArray(n.nextLineup)&&n.nextLineup.length===4&&new Set(n.nextLineup).size===4&&n.nextLineup.every(i=>n.players[i]&&!n.players[i].left);
- if(!valid)lockSmartNext(n,n.nextForced||[],true);
- if(!Array.isArray(n.nextLineup)||n.nextLineup.length!==4)return showToast('下一場人數不足');
- n.courtSlots=[...n.nextLineup];n.nextForced=[];n.nextLineup=null;
- n.teamAName=`${n.players[n.courtSlots[0]].name} & ${n.players[n.courtSlots[1]].name}`;
- n.teamBName=`${n.players[n.courtSlots[2]].name} & ${n.players[n.courtSlots[3]].name}`;
- lockSmartNext(n,[],true);n.nextPreviewText=computeNextPreview(n);
-}else if(n.mode!=='standard'&&n.players?.length>=4){const [s0,s1,s2]=n.courtSlots,stay=[s0,s1,s2];let incoming=getNextPriorityCandidate(n,stay);if(incoming!==null)n.priorityQueue=n.priorityQueue.filter(i=>i!==incoming);else if(n.mode==='casual_seq'){for(let step=1;step<=n.players.length;step++){const i=(n.seqPointer-step+n.players.length)%n.players.length;if(!n.players[i].left&&!stay.includes(i)){incoming=i;n.seqPointer=i;break}}}else {
-  // 使用本局開始時已預告並鎖定的選手，不在輪替時重新抽籤。
-  const locked=n.nextIncomingIdx;
-  const eligible=Number.isInteger(locked)&&n.players[locked]&&!n.players[locked].left&&!stay.includes(locked);
-  if(eligible){
-    incoming=locked;
-    // 延續原本 pickRandomCandidate 的 skipCount 消耗規則。
-    const pool=n.players.map((p,i)=>({...p,idx:i})).filter(p=>!p.left&&!stay.includes(p.idx));
-    if(!pool.some(p=>!(p.skipCount>0)))pool.forEach(p=>{n.players[p.idx].skipCount=0});
-    pool.forEach(p=>{if(p.idx!==incoming&&n.players[p.idx].skipCount>0)n.players[p.idx].skipCount--});
-  }else incoming=pickRandomCandidate(n.players,stay,true);
-}if(incoming===null)return showToast('沒有可用的輪替球員');n.courtSlots=[incoming,s0,s1,s2];n.teamAName=`${n.players[incoming].name} & ${n.players[s0].name}`;n.teamBName=`${n.players[s1].name} & ${n.players[s2].name}`;lockNextIncoming(n);n.nextPreviewText=computeNextPreview(n)}n.updatedAt=Date.now();if(rankingBefore&&winner){n.rankingReveal={id:n.updatedAt,winnerIds,before:rankingBefore,after:rankingSnapshot(n)}}else delete n.rankingReveal;currentState=n;render(n);const saved=await saveStateToFirebase(n);if(saved)playPostMatchSequence(n)}finally{setTimeout(()=>setBusyLock(false),400)}}
+async function fetchLatestCourtFromFirebase(courtId){if(!ROOM_ID)return null;try{const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/state/courts/${encodeURIComponent(courtId)}.json`);if(!r.ok)throw Error('HTTP '+r.status);setConnection(true);return await r.json()}catch(e){setConnection(false);return null}}
+async function saveStateToFirebase(s){if(!ROOM_ID)return false;try{syncPrimaryCourtToTop(s);const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/state.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...s,updatedAt:Date.now()})});if(!r.ok)throw Error('HTTP '+r.status);setConnection(true);return true}catch(e){setConnection(false);showToast('⚠️ 雲端儲存失敗，請檢查連線');return false}}
+async function saveCourtToFirebase(courtId,courtObj){
+ if(!ROOM_ID)return false;
+ if(!isMultiCourt(currentState))return saveStateToFirebase(currentState);
+ try{
+  const payload={...courtObj,updatedAt:Date.now()};
+  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/state/courts/${encodeURIComponent(courtId)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  setConnection(true);return true;
+ }catch(e){setConnection(false);showToast('⚠️ 雲端儲存失敗，請檢查連線');return false}
+}
+async function dispatchAction(action,targetCourtId=null){
+ if(isActionBusy||!ROOM_ID)return;setBusyLock(true);
+ try{
+  let a=String(action||'').trim().toUpperCase();
+  if(['POINT_A','POINT_B'].includes(a))a='SCORE';if(a==='SIDE_OUT')a='FAULT';
+  const cid=targetCourtId||getActiveSingleCourtId(currentState);
+  if(isMultiCourt(currentState)){
+   const remoteCourt=await fetchLatestCourtFromFirebase(cid);
+   const baseCourt=remoteCourt||getCourtObj(currentState,cid);
+   if(!currentState.initialized)return showToast('請先開局');
+   const nextCourt=processCourtLogic(baseCourt,a,currentState.targetScore||7,!!currentState.winByTwo);
+   nextCourt.updatedAt=Date.now();
+   const next=clone(currentState);
+   next.courts[cid]=nextCourt;
+   syncPrimaryCourtToTop(next);
+   currentState=next;
+   render(next,true);
+   await saveCourtToFirebase(cid,nextCourt);
+  }else{
+   const latest=await fetchLatestStateFromFirebase();
+   const base=ensureCourts(latest?.initialized?latest:currentState);
+   if(!base.initialized)return showToast('請先開局');
+   const next=processLogic(base,a,cid);
+   next.updatedAt=Date.now();
+   currentState=next;
+   render(next,true);
+   await saveStateToFirebase(next);
+  }
+ }finally{setTimeout(()=>setBusyLock(false),350)}
+}
+function confirmReset(){const c=getCourtObj(currentState);if(confirm(`確定要將${isMultiCourt(currentState)?` ${c.id} 場`:'本局'}比分歸零重新開始嗎？`))dispatchAction('RESET',c.id)}
+async function handleNextMatch(targetCourtId=null){
+ if(isActionBusy||!ROOM_ID)return;setBusyLock(true);
+ try{
+  const latest=ensureCourts(await fetchLatestStateFromFirebase()||currentState),n=clone(latest);
+  const cid=targetCourtId&&n.courts[targetCourtId]?targetCourtId:getActiveSingleCourtId(n);
+  const court=n.courts[cid];
+  n.priorityQueue=n.priorityQueue||[];court.setHistory=court.setHistory||[];
+  const rankingBefore=n.mode!=='standard'?rankingSnapshot(n):null;
+  const winner=court.winner||(court.scoreA>court.scoreB?'A':court.scoreB>court.scoreA?'B':null);
+  const finishedSlots=Array.isArray(court.courtSlots)?[...court.courtSlots]:[];
+  const winnerIds=winner&&finishedSlots.length===4?finishedSlots.slice(winner==='A'?0:2,winner==='A'?2:4).filter(i=>Number.isInteger(i)):[];
+  if(court.winner||court.scoreA||court.scoreB){court.setHistory.push({scoreA:court.scoreA,scoreB:court.scoreB});if(court.setHistory.length>6)court.setHistory.shift()}
+  if(n.mode!=='standard'&&n.players?.length>=4&&finishedSlots.length===4){
+   finishedSlots.forEach((idx,pos)=>{
+    const p=n.players[idx];if(!p)return;
+    p.gamesPlayed=(p.gamesPlayed||0)+1;
+    p.actualGames=(typeof p.actualGames==='number'?p.actualGames:p.gamesPlayed-1)+1;
+    if((winner==='A'&&pos<2)||(winner==='B'&&pos>=2))p.wins=(p.wins||0)+1;
+    p.consecGames=(p.consecGames||0)+1;
+    p.benchWait=0;
+    p.lastCourt=cid;
+    p.courtCounts=p.courtCounts||{};
+    p.courtCounts[cid]=(p.courtCounts[cid]||0)+1;
+   });
+  }
+  if(n.mode==='casual_rand'&&n.rotationVersion===2)recordSmartMatch(n,finishedSlots);
+  Object.assign(court,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,winner:null,history:[]});
+  delete n.podiumReveal;sideChangeNotified=false;
+  if(n.mode==='casual_rand'&&n.rotationVersion===2){
+   court.courtSlots=[];
+   const otherBusy=allBusyIds(n,cid);
+   const lockedValid=Array.isArray(n.nextLineup)&&n.nextLineup.length===4&&new Set(n.nextLineup).size===4&&n.nextLineup.every(i=>n.players[i]&&!n.players[i].left&&!otherBusy.has(i));
+   let nextSlots=null;
+   if(lockedValid){
+    nextSlots=[...n.nextLineup];
+    n.nextForced=[];n.nextLineup=null;
+   }else{
+    const plan=smartPlan(n,n.nextForced||[],finishedSlots.length===4?fourKey(finishedSlots):'',{excludeIds:otherBusy,targetCourtId:cid});
+    if(!plan?.slots)return showToast('下一場人數不足');
+    nextSlots=plan.slots;
+    n.nextForced=[];n.nextLineup=null;
+   }
+   court.courtSlots=nextSlots;
+   court.teamAName=`${n.players[nextSlots[0]].name} & ${n.players[nextSlots[1]].name}`;
+   court.teamBName=`${n.players[nextSlots[2]].name} & ${n.players[nextSlots[3]].name}`;
+   // Update bench/streak/skip/priority cleanly for everyone NOT busy on other courts
+   n.priorityQueue=(n.priorityQueue||[]).filter(i=>!nextSlots.includes(i));
+   n.players.forEach((p,idx)=>{
+    if(!p||p.left||otherBusy.has(idx))return;
+    if(nextSlots.includes(idx)){p.skipCount=0;p.benchWait=0}
+    else{p.consecGames=0;p.benchWait=(p.benchWait||0)+1;if(p.skipCount>0)p.skipCount--}
+   });
+   lockSmartNext(n,[],true);
+   n.nextPreviewText=computeNextPreview(n);
+  }else if(n.mode!=='standard'&&n.players?.length>=4){
+   const [s0,s1,s2]=finishedSlots,stay=[s0,s1,s2];
+   let incoming=getNextPriorityCandidate(n,stay);
+   if(incoming!==null)n.priorityQueue=n.priorityQueue.filter(i=>i!==incoming);
+   else if(n.mode==='casual_seq'){for(let step=1;step<=n.players.length;step++){const i=(n.seqPointer-step+n.players.length)%n.players.length;if(!n.players[i].left&&!stay.includes(i)){incoming=i;n.seqPointer=i;break}}}
+   else{
+    const locked=n.nextIncomingIdx;
+    const eligible=Number.isInteger(locked)&&n.players[locked]&&!n.players[locked].left&&!stay.includes(locked);
+    if(eligible){
+     incoming=locked;
+     const pool=n.players.map((p,i)=>({...p,idx:i})).filter(p=>!p.left&&!stay.includes(p.idx));
+     if(!pool.some(p=>!(p.skipCount>0)))pool.forEach(p=>{n.players[p.idx].skipCount=0});
+     pool.forEach(p=>{if(p.idx!==incoming&&n.players[p.idx].skipCount>0)n.players[p.idx].skipCount--});
+    }else incoming=pickRandomCandidate(n.players,stay,true);
+   }
+   if(incoming===null)return showToast('沒有可用的輪替球員');
+   court.courtSlots=[incoming,s0,s1,s2];
+   court.teamAName=`${n.players[incoming].name} & ${n.players[s0].name}`;
+   court.teamBName=`${n.players[s1].name} & ${n.players[s2].name}`;
+   syncPrimaryCourtToTop(n);
+   lockNextIncoming(n);n.nextPreviewText=computeNextPreview(n);
+  }
+  const now=Date.now();
+  court.updatedAt=now;n.updatedAt=now;
+  syncPrimaryCourtToTop(n);
+  n.matchRevealEvent={id:now,courtId:cid,teamAName:court.teamAName,teamBName:court.teamBName};
+  if(rankingBefore&&winner){n.rankingReveal={id:now,courtId:cid,winnerIds,before:rankingBefore,after:rankingSnapshot(n)}}else delete n.rankingReveal;
+  currentState=n;render(n);
+  const saved=await saveStateToFirebase(n);
+  if(saved&&(selectedCourtView===cid||!isMultiCourt(n)))playPostMatchSequence(n);
+ }finally{setTimeout(()=>setBusyLock(false),400)}
+}
 function openStatsModal(){if(currentState.mode==='standard'||!currentState.players?.length)return;hideModals();renderStatsTable();$('stats-modal').classList.remove('hidden')}
 function closeStatsModal(){$('stats-modal').classList.add('hidden')}
 function setStatsSort(mode){statsSortMode=mode;$('sort-order-btn').classList.toggle('active',mode==='order');$('sort-winrate-btn').classList.toggle('active',mode==='winrate');renderStatsTable()}
-function renderStatsTable(){let list=(currentState.players||[]).map((p,idx)=>({p,idx,rec:getPlayerRecord(p)}));if(statsSortMode==='winrate')list.sort((a,b)=>b.rec.rateNum-a.rec.rateNum||b.rec.wins-a.rec.wins||a.idx-b.idx);$('stats-table').innerHTML=list.map(({p,idx,rec},rank)=>{const pos=currentState.courtSlots.indexOf(idx),pq=currentState.priorityQueue||[];const badge=p.left?'badge-left':pos>=0?'badge-on':pq.includes(idx)?'badge-priority':p.skipCount?'badge-skip':'badge-bench',label=p.left?'已離場':pos>=0?`上場中 ${pos+1}/4`:pq.includes(idx)?'下場優先':p.skipCount?'跳過 1 次':'場下候選';return`<div class="stats-row"><div><strong class="stats-name">${statsSortMode==='winrate'?'#'+(rank+1)+' ':''}${p.drawNumber?'#'+String(p.drawNumber).padStart(2,'0')+' ':''}${escapeHtml(p.name)}</strong> <span class="${badge}">${label}</span></div><div class="roster-meta">${rec.wins}勝 ${rec.losses}敗（${rec.actualGames}場） <span class="stats-rate">${rec.rateText}</span></div></div>`}).join('')}
+function renderStatsTable(){
+ ensureCourts(currentState);
+ const multi=isMultiCourt(currentState);
+ let list=(currentState.players||[]).map((p,idx)=>({p,idx,rec:getPlayerRecord(p)}));
+ if(statsSortMode==='winrate')list.sort((a,b)=>b.rec.rateNum-a.rec.rateNum||b.rec.wins-a.rec.wins||a.idx-b.idx);
+ $('stats-table').innerHTML=list.map(({p,idx,rec},rank)=>{
+  const loc=findPlayerCourt(currentState,idx),pq=currentState.priorityQueue||[];
+  const badge=p.left?'badge-left':loc?'badge-on':pq.includes(idx)?'badge-priority':p.skipCount?'badge-skip':'badge-bench';
+  const label=p.left?'已離場':loc?(multi?`${loc.courtId} 場上場中`:`上場中 ${loc.pos+1}/4`):pq.includes(idx)?'下場優先':p.skipCount?'跳過 1 次':'場下候選';
+  return`<div class="stats-row"><div><strong class="stats-name">${statsSortMode==='winrate'?'#'+(rank+1)+' ':''}${p.drawNumber?'#'+String(p.drawNumber).padStart(2,'0')+' ':''}${escapeHtml(p.name)}</strong> <span class="${badge}">${label}</span></div><div class="roster-meta">${rec.wins}勝 ${rec.losses}敗（${rec.actualGames}場） <span class="stats-rate">${rec.rateText}</span></div></div>`;
+ }).join('');
+}
 function openRosterFromStats(){closeStatsModal();openRosterModal()}
-function openRosterModal(){if(!ROOM_ID)return openLobbyModal();hideModals();cancelPendingSub();const casual=currentState.initialized&&currentState.mode!=='standard';$('roster-not-casual-hint').classList.toggle('hidden',casual);$('roster-casual-body').classList.toggle('hidden',!casual);if(casual){draftPlayers=clone(currentState.players||[]).map(p=>({...p,actualGames:typeof p.actualGames==='number'?p.actualGames:p.gamesPlayed||0,wins:p.wins||0,skipCount:p.skipCount||0,left:!!p.left}));draftCourtSlots=[...(currentState.courtSlots||[])];draftPriorityQueue=[...(currentState.priorityQueue||[])];draftNextForced=[...(currentState.nextForced||[])];draftSmartReroll=false;renderRosterList()}$('roster-modal').classList.remove('hidden')}
+function draftBusySet(){
+ const set=new Set();
+ for(const cid of draftActiveCourts){(draftCourts[cid]?.courtSlots||[]).forEach(i=>set.add(i))}
+ return set;
+}
+function findDraftPlayerCourt(idx){
+ for(const cid of draftActiveCourts){
+  const pos=(draftCourts[cid]?.courtSlots||[]).indexOf(idx);
+  if(pos>=0)return{courtId:cid,pos};
+ }
+ return null;
+}
+function renderCourtManager(){
+ const panel=$('court-mgr-panel');if(!panel)return;
+ const show=currentState.mode==='casual_rand'&&currentState.rotationVersion===2;
+ panel.classList.toggle('hidden',!show);
+ if(!show)return;
+ const busy=draftBusySet();
+ const freeBench=draftPlayers.filter((p,i)=>!p.left&&!busy.has(i)).length;
+ $('court-mgr-count').textContent=String(draftActiveCourts.length);
+ const addBtn=$('btn-add-court');
+ const canAdd=draftActiveCourts.length<4&&freeBench>=4;
+ addBtn.disabled=!canAdd;
+ const nextCid=COURT_IDS.find(c=>!draftActiveCourts.includes(c));
+ addBtn.textContent=draftActiveCourts.length>=4?'已達上限 (4場)':`＋ 臨時加開 ${nextCid} 場`;
+ $('court-mgr-chips').innerHTML=draftActiveCourts.map(cid=>{
+  const closeBtn=draftActiveCourts.length>1?`<button type="button" class="btn-mini danger" style="padding:3px 7px;font-size:11px" onclick="closeCourtMidSession('${cid}')">關場</button>`:'';
+  return`<span class="court-mgr-chip">🏟️ ${cid} 場 ${closeBtn}</span>`;
+ }).join('');
+ $('court-mgr-hint').textContent=draftActiveCourts.length>=4?'目前已開啟全部 4 個場地（A～D 場），所有選手共用名單跨場混打。':(freeBench>=4?`目前場下可用人數 ${freeBench} 人，可直接臨時加開 ${nextCid} 場（立即抽出 4 人開打）。`:`目前場下可用人數 ${freeBench} 人，至少需要 4 位場下選手才可臨時加開 ${nextCid} 場。`);
+}
+async function addCourtMidSession(){
+ syncDraftInputsToNames();
+ if(draftActiveCourts.length>=4)return showToast('最多開啟 4 個場地');
+ const nextCid=COURT_IDS.find(c=>!draftActiveCourts.includes(c));
+ if(!nextCid)return;
+ const busy=draftBusySet();
+ const freeBench=draftPlayers.map((p,i)=>!p.left&&!busy.has(i)?i:null).filter(i=>i!==null);
+ if(freeBench.length<4)return showToast(`場下可用人數不足 4 人（目前僅 ${freeBench.length} 人），請先新增球員`);
+ const n=ensureCourts(clone(currentState));
+ n.players=clone(draftPlayers);
+ n.activeCourts=[...draftActiveCourts];
+ n.courts=clone(draftCourts);
+ n.priorityQueue=draftPriorityQueue.filter(i=>n.players[i]&&!n.players[i].left&&!busy.has(i));
+ const plan=smartPlan(n,[],'',{excludeIds:busy,targetCourtId:nextCid});
+ if(!plan?.slots)return showToast('無法安排新場地對戰');
+ const c=createEmptyCourt(nextCid);
+ c.courtSlots=plan.slots;
+ c.teamAName=`${n.players[plan.slots[0]].name} & ${n.players[plan.slots[1]].name}`;
+ c.teamBName=`${n.players[plan.slots[2]].name} & ${n.players[plan.slots[3]].name}`;
+ c.updatedAt=Date.now();
+ n.courts[nextCid]=c;
+ n.activeCourts=[...n.activeCourts,nextCid].sort((a,b)=>COURT_IDS.indexOf(a)-COURT_IDS.indexOf(b));
+ plan.slots.forEach(idx=>{if(n.players[idx]){n.players[idx].benchWait=0;n.players[idx].skipCount=0}});
+ n.priorityQueue=n.priorityQueue.filter(i=>!plan.slots.includes(i));
+ lockSmartNext(n,draftNextForced,true);
+ n.nextPreviewText=computeNextPreview(n);
+ n.updatedAt=Date.now();
+ currentState=n;
+ draftPlayers=clone(n.players);draftActiveCourts=[...n.activeCourts];draftCourts=clone(n.courts);draftPriorityQueue=[...(n.priorityQueue||[])];draftNextForced=[...(n.nextForced||[])];
+ renderRosterList();render(n);
+ await saveStateToFirebase(n);
+ showToast(`✅ 已臨時加開 ${nextCid} 場：${c.teamAName} vs ${c.teamBName}`);
+}
+async function closeCourtMidSession(cid){
+ if(draftActiveCourts.length<=1)return showToast('至少須保留 1 個場地');
+ const c=draftCourts[cid];
+ const inProgress=c&&((c.scoreA||c.scoreB)&&!c.winner);
+ const msg=inProgress?`${cid} 場目前比分 ${c.scoreA}:${c.scoreB} 尚未結束，確定要關閉 ${cid} 場嗎？該場 4 位選手將回到公共候場區，原有已完賽戰績全部保留。`:`確定要關閉 ${cid} 場嗎？該場 4 位選手將併回公共候場區參與其他場地混打，戰績全部保留。`;
+ if(!confirm(msg))return;
+ syncDraftInputsToNames();
+ const n=ensureCourts(clone(currentState));
+ n.players=clone(draftPlayers);
+ n.activeCourts=draftActiveCourts.filter(x=>x!==cid);
+ n.courts=clone(draftCourts);
+ const freed=n.courts[cid]?.courtSlots||[];
+ delete n.courts[cid];
+ freed.forEach(idx=>{if(n.players[idx]&&!n.players[idx].left)n.players[idx].benchWait=Math.max(1,n.players[idx].benchWait||0)});
+ if(selectedCourtView===cid)selectedCourtView=n.activeCourts[0]||'A';
+ syncPrimaryCourtToTop(n);
+ lockSmartNext(n,draftNextForced,true);
+ n.nextPreviewText=computeNextPreview(n);
+ n.updatedAt=Date.now();
+ currentState=n;
+ draftPlayers=clone(n.players);draftActiveCourts=[...n.activeCourts];draftCourts=clone(n.courts);draftPriorityQueue=[...(n.priorityQueue||[])];draftNextForced=[...(n.nextForced||[])];
+ cancelPendingSub();
+ renderRosterList();render(n);
+ await saveStateToFirebase(n);
+ showToast(`已關閉 ${cid} 場，選手已併回公共候場區`);
+}
+function openRosterModal(){
+ if(!ROOM_ID)return openLobbyModal();
+ hideModals();cancelPendingSub();ensureCourts(currentState);
+ const casual=currentState.initialized&&currentState.mode!=='standard';
+ $('roster-not-casual-hint').classList.toggle('hidden',casual);
+ $('roster-casual-body').classList.toggle('hidden',!casual);
+ if(casual){
+  draftPlayers=clone(currentState.players||[]).map(p=>({...p,actualGames:typeof p.actualGames==='number'?p.actualGames:p.gamesPlayed||0,wins:p.wins||0,skipCount:p.skipCount||0,left:!!p.left,consecGames:typeof p.consecGames==='number'?p.consecGames:0,benchWait:typeof p.benchWait==='number'?p.benchWait:0,lastCourt:p.lastCourt||null,courtCounts:p.courtCounts||{}}));
+  draftActiveCourts=[...(currentState.activeCourts||['A'])];
+  draftCourts=clone(currentState.courts||{A:createEmptyCourt('A')});
+  draftPriorityQueue=[...(currentState.priorityQueue||[])];
+  draftNextForced=[...(currentState.nextForced||[])];
+  draftSmartReroll=false;
+  renderRosterList();
+ }
+ $('roster-modal').classList.remove('hidden');
+}
 function closeRosterModal(){cancelPendingSub();$('roster-modal').classList.add('hidden')}
 function syncDraftInputsToNames(){document.querySelectorAll('.roster-name-input').forEach(el=>{const idx=+el.dataset.idx;if(draftPlayers[idx]&&el.value.trim())draftPlayers[idx].name=el.value.trim()})}
-function addLatePlayer(){syncDraftInputsToNames();const input=$('new-player-name'),name=input.value.trim();if(!name)return showToast('請輸入姓名');const bench=draftPlayers.filter((p,i)=>!p.left&&!draftCourtSlots.includes(i)),base=bench.length?Math.min(...bench.map(p=>p.gamesPlayed||0)):0;draftPlayers.push({name,gamesPlayed:base,actualGames:0,wins:0,skipCount:0,left:false});input.value='';renderRosterList()}
+function addLatePlayer(){
+ syncDraftInputsToNames();
+ const input=$('new-player-name'),name=input.value.trim();if(!name)return showToast('請輸入姓名');
+ const busy=draftBusySet();
+ const bench=draftPlayers.filter((p,i)=>!p.left&&!busy.has(i));
+ const activeAll=draftPlayers.filter(p=>!p.left);
+ const base=bench.length?Math.min(...bench.map(p=>p.gamesPlayed||0)):(activeAll.length?Math.min(...activeAll.map(p=>p.gamesPlayed||0)):0);
+ draftPlayers.push({name,gamesPlayed:base,actualGames:0,wins:0,skipCount:0,left:false,consecGames:0,benchWait:1,lastCourt:null,courtCounts:{}});
+ input.value='';renderRosterList();
+}
 function toggleSkipOnce(i){syncDraftInputsToNames();const p=draftPlayers[i];if(!p)return;p.skipCount=p.skipCount?0:1;renderRosterList()}
-function showSubPicker(idx,mode){syncDraftInputsToNames();const pos=draftCourtSlots.indexOf(idx);if(pos<0)return;const p=draftPlayers[idx];if(mode==='skip_once'&&(currentState.scoreA||currentState.scoreB)&&!currentState.winner&&!confirm(`本局已開打，確定將「${p.name}」換下？`))return;const available=draftPlayers.map((p,i)=>({...p,idx:i})).filter(p=>!p.left&&!draftCourtSlots.includes(p.idx)).sort((a,b)=>(a.gamesPlayed||0)-(b.gamesPlayed||0));if(!available.length)return showToast('沒有場下替補球員');pendingSubSlotPos=pos;pendingSubMode=mode;$('sub-picker-title').textContent=`🔄 ${p.name} 準備${mode==='leave'?'離場':'臨時換下'}，請選替補`;$('sub-picker-desc').textContent='選擇場下球員立即替換，原有本局比分不變。';$('btn-leave-after-match').style.display=mode==='leave'?'':'none';$('sub-picker-buttons').innerHTML=available.map(sub=>`<button class="btn-mini ok" onclick="confirmSubReplacement(${sub.idx})">${escapeHtml(sub.name)}（${getPlayerRecord(sub).rateText}）</button>`).join('');$('sub-picker-box').classList.remove('hidden')}
+function showSubPicker(idx,mode){
+ syncDraftInputsToNames();
+ const loc=findDraftPlayerCourt(idx);if(!loc)return;
+ const p=draftPlayers[idx],c=draftCourts[loc.courtId];
+ if(mode==='skip_once'&&(c.scoreA||c.scoreB)&&!c.winner&&!confirm(`${draftActiveCourts.length>1?`${loc.courtId} 場`:'本局'}已開打，確定將「${p.name}」換下？`))return;
+ const busy=draftBusySet();
+ const available=draftPlayers.map((p,i)=>({...p,idx:i})).filter(p=>!p.left&&!busy.has(p.idx)).sort((a,b)=>(a.gamesPlayed||0)-(b.gamesPlayed||0));
+ if(!available.length)return showToast('沒有場下替補球員');
+ pendingSubCourtId=loc.courtId;pendingSubSlotPos=loc.pos;pendingSubMode=mode;
+ $('sub-picker-title').textContent=`🔄 ${draftActiveCourts.length>1?`[${loc.courtId} 場] `:''}${p.name} 準備${mode==='leave'?'離場':'臨時換下'}，請選替補`;
+ $('sub-picker-desc').textContent='選擇場下球員立即替換，原有本局比分不變。';
+ $('btn-leave-after-match').style.display=mode==='leave'?'':'none';
+ $('sub-picker-buttons').innerHTML=available.map(sub=>`<button class="btn-mini ok" onclick="confirmSubReplacement(${sub.idx})">${escapeHtml(sub.name)}（${getPlayerRecord(sub).rateText}）</button>`).join('');
+ $('sub-picker-box').classList.remove('hidden');
+}
 function handleSkipOnCourt(i){showSubPicker(i,'skip_once')}
-function handleToggleLeave(i){syncDraftInputsToNames();const p=draftPlayers[i];if(!p)return;if(p.left){p.left=false;p.skipCount=0;renderRosterList();return}draftPriorityQueue=draftPriorityQueue.filter(x=>x!==i);if(draftCourtSlots.includes(i)){const available=draftPlayers.some((p,j)=>!p.left&&!draftCourtSlots.includes(j));if(available){showSubPicker(i,'leave');return}}p.left=true;p.skipCount=0;renderRosterList()}
-function confirmSubReplacement(i){if(pendingSubSlotPos===null||draftCourtSlots.includes(i)||!draftPlayers[i]||draftPlayers[i].left)return;const out=draftCourtSlots[pendingSubSlotPos];if(pendingSubMode==='leave'){draftPlayers[out].left=true;draftPriorityQueue=draftPriorityQueue.filter(x=>x!==out)}else{draftPriorityQueue=draftPriorityQueue.filter(x=>x!==out);draftPriorityQueue.unshift(out)}draftPlayers[out].skipCount=0;draftPlayers[i].skipCount=0;draftPriorityQueue=draftPriorityQueue.filter(x=>x!==i);draftCourtSlots[pendingSubSlotPos]=i;cancelPendingSub();renderRosterList()}
-function confirmLeaveAfterCurrentMatch(){if(pendingSubSlotPos===null)return;const i=draftCourtSlots[pendingSubSlotPos];draftPlayers[i].left=true;draftPlayers[i].skipCount=0;draftPriorityQueue=draftPriorityQueue.filter(x=>x!==i);cancelPendingSub();renderRosterList();showToast('已標記本局後離場')}
-function cancelPendingSub(){pendingSubSlotPos=null;pendingSubMode=null;$('sub-picker-box')?.classList.add('hidden')}
+function handleToggleLeave(i){
+ syncDraftInputsToNames();const p=draftPlayers[i];if(!p)return;
+ if(p.left){p.left=false;p.skipCount=0;renderRosterList();return}
+ draftPriorityQueue=draftPriorityQueue.filter(x=>x!==i);
+ const loc=findDraftPlayerCourt(i);
+ if(loc){
+  const busy=draftBusySet();
+  const available=draftPlayers.some((pl,j)=>!pl.left&&!busy.has(j));
+  if(available){showSubPicker(i,'leave');return}
+ }
+ p.left=true;p.skipCount=0;renderRosterList();
+}
+function confirmSubReplacement(i){
+ const busy=draftBusySet();
+ if(!pendingSubCourtId||pendingSubSlotPos===null||busy.has(i)||!draftPlayers[i]||draftPlayers[i].left)return;
+ const slots=draftCourts[pendingSubCourtId].courtSlots;
+ const out=slots[pendingSubSlotPos];
+ if(pendingSubMode==='leave'){draftPlayers[out].left=true;draftPriorityQueue=draftPriorityQueue.filter(x=>x!==out)}
+ else{draftPriorityQueue=draftPriorityQueue.filter(x=>x!==out);draftPriorityQueue.unshift(out)}
+ draftPlayers[out].skipCount=0;draftPlayers[i].skipCount=0;draftPriorityQueue=draftPriorityQueue.filter(x=>x!==i);
+ slots[pendingSubSlotPos]=i;
+ cancelPendingSub();renderRosterList();
+}
+function confirmLeaveAfterCurrentMatch(){
+ if(!pendingSubCourtId||pendingSubSlotPos===null)return;
+ const i=draftCourts[pendingSubCourtId].courtSlots[pendingSubSlotPos];
+ draftPlayers[i].left=true;draftPlayers[i].skipCount=0;draftPriorityQueue=draftPriorityQueue.filter(x=>x!==i);
+ cancelPendingSub();renderRosterList();showToast('已標記本局後離場');
+}
+function cancelPendingSub(){pendingSubCourtId=null;pendingSubSlotPos=null;pendingSubMode=null;$('sub-picker-box')?.classList.add('hidden')}
 function toggleNextPick(i){syncDraftInputsToNames();if(draftNextForced.includes(i))draftNextForced=draftNextForced.filter(x=>x!==i);else if(draftNextForced.length<4)draftNextForced.push(i);else return showToast('最多指定四位');draftSmartReroll=true;renderSmartPicks()}
 function clearNextPicks(){draftNextForced=[];draftSmartReroll=true;renderSmartPicks()}
 function rerollSmartNext(){draftSmartReroll=true;renderSmartPicks();showToast('儲存名單後會重新抽選並同步')}
-function renderSmartPicks(){const box=$('smart-next-panel');if(!box)return;const enabled=currentState.mode==='casual_rand'&&currentState.rotationVersion===2;box.classList.toggle('hidden',!enabled);if(!enabled)return;const picks=$('smart-next-picks');picks.innerHTML=draftPlayers.map((p,i)=>p.left?'':`<button type="button" class="${draftNextForced.includes(i)?'selected':''}" onclick="toggleNextPick(${i})">${draftNextForced.includes(i)?'✓ ':''}${escapeHtml(p.name)}${smartStreak(currentState,i)>=3?' · 連打3場':''}</button>`).join('');$('smart-next-warning').textContent=draftNextForced.some(i=>smartStreak(currentState,i)>=3)?'⚠️ 指定名單包含連打三場的選手，這會覆蓋體力保護。建議改選其他人。':'';const current=currentState.nextLineup||[];$('smart-next-result').textContent='目前鎖定：'+(current.length===4?current.map(i=>currentState.players[i]?.name||'?').join('、'):'尚未鎖定')+(draftSmartReroll?' · 儲存後重新抽選':'')}
-function renderRosterList(){renderSmartPicks();$('roster-list').innerHTML=draftPlayers.map((p,i)=>{const on=draftCourtSlots.includes(i),pq=draftPriorityQueue.includes(i),r=getPlayerRecord(p),badge=p.left?'badge-left':on?'badge-on':pq?'badge-priority':p.skipCount?'badge-skip':'badge-bench',label=p.left?'已離場':on?'上場中':pq?'下場優先':p.skipCount?'跳過 1 次':'場下候選';return`<div class="roster-item"><div class="roster-main"><input class="roster-name-input" type="text" data-idx="${i}" value="${escapeHtml(p.name)}" aria-label="球員姓名"><span class="${badge}">${label}</span><span class="roster-meta">${r.wins}勝${r.losses}敗（${r.rateText}）</span></div><div class="roster-actions">${p.left?`<button class="btn-mini ok" onclick="handleToggleLeave(${i})">重新加入</button>`:on?`<button class="btn-mini warn" onclick="handleSkipOnCourt(${i})">臨時換下</button><button class="btn-mini danger" onclick="handleToggleLeave(${i})">離場</button>`:`<button class="btn-mini warn" onclick="toggleSkipOnce(${i})">${p.skipCount?'取消跳過':'跳過 1 次'}</button><button class="btn-mini danger" onclick="handleToggleLeave(${i})">離場</button>`}</div></div>`}).join('')}
-async function saveRosterChanges(){syncDraftInputsToNames();if(currentState.mode==='casual_rand'&&draftNextForced.some(i=>smartStreak(currentState,i)>=3)&&!confirm('指定名單包含已連打三場的球友，確定仍要安排下一場上場嗎？'))return;if(draftPlayers.filter(p=>!p.left).length<4)return showToast('至少保留四位球員');const n=clone(currentState);n.players=clone(draftPlayers);n.priorityQueue=draftPriorityQueue.filter(i=>n.players[i]&&!n.players[i].left&&!draftCourtSlots.includes(i));for(let pos=0;pos<draftCourtSlots.length;pos++){const i=draftCourtSlots[pos];if(!n.players[i]||n.players[i].left){const excluded=draftCourtSlots.filter((_,p)=>p!==pos);const replacement=pickRandomCandidate(n.players,excluded,false);if(replacement===null)return showToast('沒有足夠替補球員');draftCourtSlots[pos]=replacement}}n.courtSlots=[...draftCourtSlots];const c=n.courtSlots;n.teamAName=`${n.players[c[0]].name} & ${n.players[c[1]].name}`;n.teamBName=`${n.players[c[2]].name} & ${n.players[c[3]].name}`;if(n.mode==='casual_rand'&&n.rotationVersion===2)lockSmartNext(n,draftNextForced,true);else lockNextIncoming(n);n.nextPreviewText=computeNextPreview(n);n.updatedAt=Date.now();currentState=n;closeRosterModal();render(n);await saveStateToFirebase(n);showToast('名單已更新')}
+function renderSmartPicks(){
+ const box=$('smart-next-panel');if(!box)return;
+ const enabled=currentState.mode==='casual_rand'&&currentState.rotationVersion===2;
+ box.classList.toggle('hidden',!enabled);if(!enabled)return;
+ const multi=draftActiveCourts.length>1,busy=draftBusySet();
+ const picks=$('smart-next-picks');
+ picks.innerHTML=draftPlayers.map((p,i)=>{
+  if(p.left)return'';
+  const onOther=multi&&busy.has(i);
+  return`<button type="button" class="${draftNextForced.includes(i)?'selected':''}" ${onOther?'disabled title="正在場上比賽中"':''} onclick="toggleNextPick(${i})">${draftNextForced.includes(i)?'✓ ':''}${escapeHtml(p.name)}${smartStreak(currentState,i)>=3?' · 已連打3場':''}</button>`;
+ }).join('');
+ $('smart-next-warning').textContent=draftNextForced.some(i=>smartStreak(currentState,i)>=3)?'⚠️ 指定名單包含已連打三場的選手，下一場將會連打第 4 場。建議改選其他人。':'';
+ const current=currentState.nextLineup||[];
+ $('smart-next-result').textContent='目前鎖定：'+(current.length===4?current.map(i=>currentState.players[i]?.name||'?').join('、'):(multi?'待任一場打完自動補位':'尚未鎖定'))+(draftSmartReroll?' · 儲存後重新抽選':'');
+}
+function renderRosterList(){
+ renderCourtManager();renderSmartPicks();
+ const multi=draftActiveCourts.length>1;
+ $('roster-list').innerHTML=draftPlayers.map((p,i)=>{
+  const loc=findDraftPlayerCourt(i),pq=draftPriorityQueue.includes(i),r=getPlayerRecord(p);
+  const badge=p.left?'badge-left':loc?'badge-on':pq?'badge-priority':p.skipCount?'badge-skip':'badge-bench';
+  const label=p.left?'已離場':loc?(multi?`${loc.courtId} 場上場中`:'上場中'):pq?'下場優先':p.skipCount?'跳過 1 次':'場下候選';
+  return`<div class="roster-item"><div class="roster-main"><input class="roster-name-input" type="text" data-idx="${i}" value="${escapeHtml(p.name)}" aria-label="球員姓名"><span class="${badge}">${label}</span><span class="roster-meta">${r.wins}勝${r.losses}敗（${r.rateText}）</span></div><div class="roster-actions">${p.left?`<button class="btn-mini ok" onclick="handleToggleLeave(${i})">重新加入</button>`:loc?`<button class="btn-mini warn" onclick="handleSkipOnCourt(${i})">臨時換下</button><button class="btn-mini danger" onclick="handleToggleLeave(${i})">離場</button>`:`<button class="btn-mini warn" onclick="toggleSkipOnce(${i})">${p.skipCount?'取消跳過':'跳過 1 次'}</button><button class="btn-mini danger" onclick="handleToggleLeave(${i})">離場</button>`}</div></div>`;
+ }).join('');
+}
+async function saveRosterChanges(){
+ syncDraftInputsToNames();
+ if(currentState.mode==='casual_rand'&&draftNextForced.some(i=>smartStreak(currentState,i)>=3)&&!confirm('指定名單包含已連打三場的球友，下一場將會連打第 4 場，確定仍要安排上場嗎？'))return;
+ const minNeed=draftActiveCourts.length*4;
+ if(draftPlayers.filter(p=>!p.left).length<minNeed)return showToast(`目前開啟 ${draftActiveCourts.length} 個場地，至少須保留 ${minNeed} 位球員（或先關閉多餘場地）`);
+ const n=ensureCourts(clone(currentState));
+ n.players=clone(draftPlayers);
+ n.activeCourts=[...draftActiveCourts];
+ n.courts=clone(draftCourts);
+ // Replace any left player still sitting in a court slot
+ const used=new Set();
+ for(const cid of n.activeCourts){
+  const c=n.courts[cid];
+  for(let pos=0;pos<c.courtSlots.length;pos++){
+   const i=c.courtSlots[pos];
+   if(n.players[i]&&!n.players[i].left&&!used.has(i)){used.add(i);continue}
+   const excluded=[...used,...c.courtSlots.filter((_,p)=>p!==pos)];
+   const replacement=pickRandomCandidate(n.players,excluded,false);
+   if(replacement===null)return showToast('沒有足夠替補球員');
+   c.courtSlots[pos]=replacement;used.add(replacement);
+  }
+  const s=c.courtSlots;
+  c.teamAName=`${n.players[s[0]].name} & ${n.players[s[1]].name}`;
+  c.teamBName=`${n.players[s[2]].name} & ${n.players[s[3]].name}`;
+ }
+ const busy=allBusyIds(n);
+ n.priorityQueue=draftPriorityQueue.filter(i=>n.players[i]&&!n.players[i].left&&!busy.has(i));
+ syncPrimaryCourtToTop(n);
+ if(n.mode==='casual_rand'&&n.rotationVersion===2)lockSmartNext(n,draftNextForced,true);
+ else lockNextIncoming(n);
+ n.nextPreviewText=computeNextPreview(n);
+ n.updatedAt=Date.now();currentState=n;closeRosterModal();render(n);
+ await saveStateToFirebase(n);showToast('名單已更新');
+}
 async function cleanupExpiredRooms(force=false){const now=Date.now(),last=+(localStorage.getItem(STORAGE_LAST_CLEANUP_KEY)||0);if(!force&&now-last<CLEANUP_COOLDOWN_MS)return;localStorage.setItem(STORAGE_LAST_CLEANUP_KEY,String(now));try{const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms.json`,{},4000);if(!r.ok)return;const rooms=await r.json();if(!rooms||typeof rooms!=='object')return;const tasks=Object.entries(rooms).filter(([id,v])=>id!==ROOM_ID&&(!v?.state?.updatedAt||now-v.state.updatedAt>ROOM_TTL_MS)).map(([id])=>fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(id)}.json`,{method:'DELETE'},3000));await Promise.allSettled(tasks)}catch{}}
 function scheduleNextSync(ms=800){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncLoop(false),ms)}
-async function syncLoop(explicitJoin=false){if(isSyncing)return;if(isActionBusy){scheduleNextSync(500);return}if(!ROOM_ID){if($('lobby-modal').classList.contains('hidden'))openLobbyModal();scheduleNextSync(1000);return}isSyncing=true;try{const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/command.json`);if(!r.ok)throw Error('command read');const cmd=await r.json();if(cmd?.action){const action=String(cmd.action).trim().toUpperCase();const del=await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/command.json`,{method:'DELETE'});if(!del.ok)throw Error('command delete');isSyncing=false;if(action==='NEXT_MATCH')await handleNextMatch();else await dispatchAction(action);scheduleNextSync();return}const remote=await fetchLatestStateFromFirebase();if(!remote?.initialized){if(explicitJoin||$('setup-modal').classList.contains('hidden'))openSetupModal();return}if(JSON.stringify(remote)!==JSON.stringify(currentState)){const changed=remote.scoreA!==currentState.scoreA||remote.scoreB!==currentState.scoreB||remote.serverNumber!==currentState.serverNumber||remote.servingTeam!==currentState.servingTeam;const previous=currentState;currentState=remote;closeLobbyModal();closeSetupModal();render(remote,changed);if(remote.mode==='casual_rand'&&remote.openingDraw?.id&&remote.openingDraw.id!==previous.openingDraw?.id&&remote.scoreA===0&&remote.scoreB===0&&!remote.winner)playDrawReveal(remote);if(previous.initialized&&previous.winner&&!remote.winner&&remote.scoreA===0&&remote.scoreB===0)playPostMatchSequence(remote);if(!$('stats-modal').classList.contains('hidden'))renderStatsTable()}}catch(e){setConnection(false)}finally{isSyncing=false;scheduleNextSync()}}
+async function syncLoop(explicitJoin=false){
+ if(isSyncing)return;if(isActionBusy){scheduleNextSync(500);return}
+ if(!ROOM_ID){if($('lobby-modal').classList.contains('hidden'))openLobbyModal();scheduleNextSync(1000);return}
+ isSyncing=true;
+ try{
+  const activeCid=getActiveSingleCourtId(currentState);
+  const cmdUrl=isMultiCourt(currentState)?`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/commands/${activeCid}.json`:`${FIREBASE_DB_URL}/rooms/${encodeURIComponent(ROOM_ID)}/command.json`;
+  const r=await fetchWithTimeout(cmdUrl);if(!r.ok)throw Error('command read');
+  const cmd=await r.json();
+  if(cmd?.action){
+   const action=String(cmd.action).trim().toUpperCase();
+   const del=await fetchWithTimeout(cmdUrl,{method:'DELETE'});if(!del.ok)throw Error('command delete');
+   isSyncing=false;
+   if(action==='NEXT_MATCH')await handleNextMatch(activeCid);else await dispatchAction(action,activeCid);
+   scheduleNextSync();return;
+  }
+  const remoteRaw=await fetchLatestStateFromFirebase();
+  if(!remoteRaw?.initialized){if(explicitJoin||$('setup-modal').classList.contains('hidden'))openSetupModal();return}
+  const remote=ensureCourts(remoteRaw);
+  if(JSON.stringify(remote)!==JSON.stringify(currentState)){
+   const prevCourt=getCourtObj(currentState),nextCourt=getCourtObj(remote);
+   const changed=nextCourt.scoreA!==prevCourt.scoreA||nextCourt.scoreB!==prevCourt.scoreB||nextCourt.serverNumber!==prevCourt.serverNumber||nextCourt.servingTeam!==prevCourt.servingTeam;
+   const previous=currentState;
+   currentState=remote;closeLobbyModal();closeSetupModal();render(remote,changed);
+   const allZero=(remote.activeCourts||['A']).every(cid=>{const c=remote.courts[cid];return c&&c.scoreA===0&&c.scoreB===0&&!c.winner});
+   if(remote.mode==='casual_rand'&&remote.openingDraw?.id&&remote.openingDraw.id!==previous.openingDraw?.id&&allZero)playDrawReveal(remote);
+   if(remote.podiumReveal?.id&&remote.podiumReveal.id!==lastPodiumEventShown)playPodiumReveal(remote);
+   else if(!remote.podiumReveal&&!$('podium-reveal').classList.contains('hidden'))closePodiumReveal();
+   const rCid=remote.rankingReveal?.courtId||remote.activeCourts[0];
+   const prevRC=previous.courts?.[rCid];
+   const nextRC=remote.courts?.[rCid];
+   const shouldShowPost=previous.initialized&&prevRC?.winner&&nextRC&&!nextRC.winner&&nextRC.scoreA===0&&nextRC.scoreB===0&&(!isMultiCourt(remote)||selectedCourtView===rCid);
+   if(shouldShowPost)playPostMatchSequence(remote);
+   if(!$('stats-modal').classList.contains('hidden'))renderStatsTable();
+  }
+ }catch(e){setConnection(false)}finally{isSyncing=false;scheduleNextSync()}
+}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ROOM_ID)syncLoop(false)});
 render(currentState);if(!ROOM_ID){openLobbyModal();scheduleNextSync(1000)}else syncLoop(false);
 // 注意：此清理流程沿用原始設計，正式部署前應將跨房間清理移至可信任後端。
