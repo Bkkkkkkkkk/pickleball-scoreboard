@@ -540,12 +540,15 @@ header{background:#0d141b;border-bottom-color:#27323c;box-shadow:inset 0 -1px #f
    ===================================================== */
 .events-modal{z-index:286}
 .events-card-wide{width:min(100%,720px)}
-.ev-card-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid #223242}
-.ev-card-act{border:1px solid #3c5368;border-radius:7px;padding:8px 10px;font-size:12px;font-weight:900;text-align:center;transition:filter .15s}
+.ev-card-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #223242}
+.ev-card-actions.two-col{grid-template-columns:1.25fr 1fr}
+.ev-card-act{border:1px solid #3c5368;border-radius:7px;padding:8px 6px;font-size:12px;font-weight:900;text-align:center;transition:filter .15s;white-space:nowrap}
 .ev-card-act:hover{filter:brightness(1.08)}
+.ev-card-act.act-view{background:linear-gradient(180deg,#182c40,#101f2e);color:#cde8ff;border-color:#3c6991}
 .ev-card-act.act-player{background:linear-gradient(180deg,#d8f44a,#b5d925);color:#111900;border-color:#d8f44a}
 .ev-card-act.act-host{background:linear-gradient(180deg,#2c2512,#1d180d);color:#ffe494;border-color:#b88e35}
 .ev-mode-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:900;background:#1b2e19;border:1px solid #7ea632;color:#dcff82}
+.ev-mode-tag.view{background:#122538;border-color:#3f75a6;color:#bde2ff}
 .ev-mode-tag.host{background:#2d230d;border-color:#c9a13b;color:#ffe699}
 .ev-top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .ev-filter-tabs{display:inline-flex;gap:6px}
@@ -3448,7 +3451,7 @@ function setEventsModalPane(pane){
 function openEventsModal(evId=null,role='player'){
  hideModals();
  expandedAdjSignupId=null;lastEventSignupFeedback=null;pendingEventMemberIds.clear();
- eventsRole=role==='host'?'host':'player';
+ eventsRole=['host','view'].includes(role)?role:'player';
  if(evId&&eventsMap[evId]){
   activeEventId=evId;
   setEventsModalPane('detail');
@@ -3496,13 +3499,23 @@ function renderEventsList(){
   const isClosed=m.status==='closed';
   const isFull=!isClosed&&sp.confirmedCount>=m.maxPlayers;
   const pillCls=isClosed?'closed':isFull?'full':'open';
-  const pillTxt=isClosed?'已結團':isFull?`已額滿（候補 ${sp.waitlistCount}）`:`開放報名中`;
+  const pillTxt=isClosed?'已結團':isFull?(sp.waitlistCount?`已額滿（候補 ${sp.waitlistCount}）`:'已額滿'):`開放報名中`;
   const when=[m.date,m.timeRange].filter(Boolean).join(' ')||'時間待定';
   const estFull=computeFullCapEstimate(ev);
   const feeStr=sp.totalFee>0?(isClosed?`💰 結算已收 $${sp.totalPaid}/$${sp.totalDue} (${sp.paidCount}/${sp.confirmedCount}人)`:`💰 總計 $${sp.totalFee}（滿額約 $${estFull}/人 · 打完結算）`):'費用待主揪設定';
   const pod=m.podiumSummary?.top3?.length?`<div class="session-podium-line" style="margin-top:6px">🏆 ${m.podiumSummary.top3.map((p,i)=>`${['🥇','🥈','🥉'][i]||''}${escapeHtml(p.name)}`).join(' · ')}（共 ${m.podiumSummary.totalMatches||0} 場）</div>`:'';
   const mapBtn=m.mapUrl?`<a class="ev-map-link" href="${escapeHtml(m.mapUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🗺️ 地圖</a>`:'';
-  return`<div class="ev-card ${isClosed?'closed':''}" style="cursor:default">
+  const actionsHtml=isClosed
+   ?`<div class="ev-card-actions two-col">
+     <button type="button" class="ev-card-act act-view" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','view')">👀 查看名單與費用</button>
+     <button type="button" class="ev-card-act act-host" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','host')">👑 我是主揪</button>
+    </div>`
+   :`<div class="ev-card-actions">
+     <button type="button" class="ev-card-act act-view" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','view')">👀 查看狀況</button>
+     <button type="button" class="ev-card-act act-player" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','player')">🙋 我要報名</button>
+     <button type="button" class="ev-card-act act-host" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','host')">👑 我是主揪</button>
+    </div>`;
+  return`<div class="ev-card ${isClosed?'closed':''}" onclick="openEventDetail('${escapeHtml(m.id)}','view')">
    <div class="ev-card-top">
     <div class="ev-card-title">${escapeHtml(m.title)}</div>
     <span class="ev-pill ${pillCls}">${pillTxt}</span>
@@ -3510,17 +3523,14 @@ function renderEventsList(){
    <div class="ev-card-meta">📅 ${escapeHtml(when)} · ${formatHoursLabel(m.durationHours)}${m.location?` · 📍 ${escapeHtml(m.location)}`:''}${mapBtn} · ${m.courtCount} 場地</div>
    <div class="ev-card-meta">👥 正取 <strong>${sp.confirmedCount}/${m.maxPlayers}</strong> 人${sp.waitlistCount?`（候補 ${sp.waitlistCount}）`:''} · ${feeStr}</div>
    ${pod}
-   <div class="ev-card-actions">
-    <button type="button" class="ev-card-act act-player" onclick="openEventDetail('${escapeHtml(m.id)}','player')">${isClosed?'👀 查看名單與費用':'🙋 我要報名'}</button>
-    <button type="button" class="ev-card-act act-host" onclick="openEventDetail('${escapeHtml(m.id)}','host')">👑 我是主揪</button>
-   </div>
+   ${actionsHtml}
   </div>`;
  }).join('');
 }
 function openEventDetail(evId,role='player'){
  if(!eventsMap[evId])return;
  activeEventId=evId;
- eventsRole=role==='host'?'host':'player';
+ eventsRole=['host','view'].includes(role)?role:'player';
  expandedAdjSignupId=null;lastEventSignupFeedback=null;pendingEventMemberIds.clear();
  setEventsModalPane('detail');
  renderEventDetail();
@@ -3601,10 +3611,12 @@ function renderEventDetail(){
  const m=ev.meta,sp=computeEventCostSplit(ev);
  const isClosed=m.status==='closed';
  const isHost=eventsRole==='host';
+ const isView=eventsRole==='view';
  const modeTag=$('ev-detail-mode-tag');
  if(modeTag){
-  modeTag.textContent=isHost?'👑 主揪管理模式':'🙋 我要報名模式';
+  modeTag.textContent=isHost?'👑 主揪管理模式':isView?'👀 查看揪團狀況':'🙋 我要報名模式';
   modeTag.classList.toggle('host',isHost);
+  modeTag.classList.toggle('view',isView);
  }
  const showSettlement=isHost&&sp.totalFee>0;
  const estFull=computeFullCapEstimate(ev);
@@ -3644,9 +3656,11 @@ function renderEventDetail(){
  }
  const stagedNames=[...pendingEventMemberIds].filter(id=>clubData?.members?.[id]&&!signedMemberMap.has(id)).map(id=>clubData.members[id].name);
  const submitLabel=stagedNames.length?`✓ 確認送出報名（已選 ${stagedNames.slice(0,3).join('、')}${stagedNames.length>3?` 等 ${stagedNames.length} 人`:''}）`:'✓ 確認送出報名';
- const signupSection=isClosed
-  ?`<div class="lobby-section" style="padding:10px 12px"><p style="margin:0;color:#9eb3c6">🔒 此揪團已結團${isHost?'（可於下方點「🔓 重新開放報名」補報名，或直接進行收款對帳）':'（報名已截止，下方可查看結算費用與名單）'}。</p></div>`
-  :`<div class="lobby-section">
+ const signupSection=isView
+  ?''
+  :isClosed
+   ?`<div class="lobby-section" style="padding:10px 12px"><p style="margin:0;color:#9eb3c6">🔒 此揪團已結團${isHost?'（可於下方點「🔓 重新開放報名」補報名，或直接進行收款對帳）':'（報名已截止，下方可查看結算費用與名單）'}。</p></div>`
+   :`<div class="lobby-section">
    <h3 style="font-size:14px">${isHost?'✋ 代球友報名（先點選或輸入，再按確認送出）':'✋ 我要報名（點選自己名字或填訪客，再按確認送出）'}</h3>
    <div class="regular-pick-box" style="margin-bottom:8px">
     <div class="regular-pick-head"><span>⭐ 常用成員（綠＝已報名｜藍＝本次選取）</span>${stagedNames.length?`<button type="button" class="btn-mini" onclick="clearPendingEventMembers()">清除選取 (${stagedNames.length})</button>`:''}</div>
@@ -3695,6 +3709,8 @@ function renderEventDetail(){
   }else if(isClosed){
    const payBadge=sp.totalFee>0?`<span class="ev-amt-tag">$${s.due}</span><span class="ev-pill ${s.paid?'open':'closed'}">${s.paid?'✅ 已繳':'待繳費'}</span>`:'';
    rightHtml=payBadge;
+  }else if(isView){
+   rightHtml=sp.totalFee>0?`<span class="ev-amt-est">試算 ~$${s.due}</span>`:'';
   }else{
    const estChip=sp.totalFee>0?`<span class="ev-amt-est">試算 ~$${s.due}</span>`:'';
    rightHtml=`${estChip}
@@ -3716,7 +3732,7 @@ function renderEventDetail(){
 
  const waitlistHtml=sp.waitlist.length?`<div class="lobby-section" style="margin-top:8px">
   <h3 style="font-size:14px">⏳ 候補名單（${sp.waitlist.length} 人 · 正取取消將自動依序遞補）</h3>
-  ${sp.waitlist.map(s=>`<div class="ev-signup-row waitlist"><div class="ev-signup-main"><div class="ev-signup-left"><span class="ev-signup-num">候${s.waitNum}</span><span class="ev-signup-name">${escapeHtml(s.name)}</span>${s.invitedBy?`<span class="ev-pill guest">${escapeHtml(s.invitedBy)} 帶入</span>`:(s.isGuest?'<span class="ev-pill guest">訪客</span>':'')}<span class="ev-pill">${formatHoursLabel(s.hours)}</span></div><div class="ev-signup-right"><span class="roster-meta">候補不計費</span>${(!isClosed||isHost)?`<button type="button" class="btn-mini danger" onclick="cancelEventSignup('${escapeHtml(m.id)}','${escapeHtml(s.id)}')">取消</button>`:''}</div></div></div>`).join('')}
+  ${sp.waitlist.map(s=>`<div class="ev-signup-row waitlist"><div class="ev-signup-main"><div class="ev-signup-left"><span class="ev-signup-num">候${s.waitNum}</span><span class="ev-signup-name">${escapeHtml(s.name)}</span>${s.invitedBy?`<span class="ev-pill guest">${escapeHtml(s.invitedBy)} 帶入</span>`:(s.isGuest?'<span class="ev-pill guest">訪客</span>':'')}<span class="ev-pill">${formatHoursLabel(s.hours)}</span></div><div class="ev-signup-right"><span class="roster-meta">候補不計費</span>${(!isView&&(!isClosed||isHost))?`<button type="button" class="btn-mini danger" onclick="cancelEventSignup('${escapeHtml(m.id)}','${escapeHtml(s.id)}')">取消</button>`:''}</div></div></div>`).join('')}
  </div>`:'';
 
  const summaryTiles=(isHost||isClosed)
