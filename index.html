@@ -2580,7 +2580,7 @@ async function saveClubToFirebase(club){
  const cid=sanitizeClubId(club?.id||CLUB_ID)||DEFAULT_CLUB_ID;
  try{
   const payload={...normalizeClubData(club,cid),updatedAt:Date.now()};
-  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/clubs/${encodeURIComponent(cid)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/clubs/${encodeURIComponent(cid)}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   if(!r.ok)throw Error('HTTP '+r.status);
   clubData=payload;
   return true;
@@ -3267,9 +3267,10 @@ function buildEventLineSummary(ev){
  lines.push(`🔗 報名連結：${getEventShareUrl(m.id)}`);
  return lines.join('\n');
 }
+function getEventsBaseUrl(){const cid=sanitizeClubId(CLUB_ID)||DEFAULT_CLUB_ID;return`${FIREBASE_DB_URL}/clubs/${encodeURIComponent(cid)}/events`}
 async function fetchEventsFromFirebase(){
  try{
-  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/events.json`);
+  const r=await fetchWithTimeout(`${getEventsBaseUrl()}.json`);
   if(!r.ok)throw Error('HTTP '+r.status);
   const raw=await r.json();
   return normalizeEventsMap(raw||{});
@@ -3280,7 +3281,7 @@ async function saveEventMetaToFirebase(meta){
  eventsFetchSeq++;
  const clean={...meta,id:eid,updatedAt:Date.now()};
  try{
-  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/events/${encodeURIComponent(eid)}/meta.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(clean)});
+  const r=await fetchWithTimeout(`${getEventsBaseUrl()}/${encodeURIComponent(eid)}/meta.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(clean)});
   if(!r.ok)throw Error('HTTP '+r.status);
   if(!eventsMap[eid])eventsMap[eid]={id:eid,meta:clean,signups:{}};
   else eventsMap[eid].meta=clean;
@@ -3293,7 +3294,7 @@ async function saveEventSignupToFirebase(evId,signup){
  eventsFetchSeq++;
  const clean={...signup,updatedAt:Date.now()};
  try{
-  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/events/${encodeURIComponent(eid)}/signups/${encodeURIComponent(clean.id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(clean)});
+  const r=await fetchWithTimeout(`${getEventsBaseUrl()}/${encodeURIComponent(eid)}/signups/${encodeURIComponent(clean.id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(clean)});
   if(!r.ok)throw Error('HTTP '+r.status);
   if(eventsMap[eid])eventsMap[eid].signups[clean.id]=clean;
   updateEventEntryButtons();
@@ -3304,7 +3305,7 @@ async function deleteEventSignupFromFirebase(evId,signupId){
  const eid=sanitizeEventId(evId);if(!eid||!signupId)return false;
  eventsFetchSeq++;
  try{
-  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/events/${encodeURIComponent(eid)}/signups/${encodeURIComponent(signupId)}.json`,{method:'DELETE'});
+  const r=await fetchWithTimeout(`${getEventsBaseUrl()}/${encodeURIComponent(eid)}/signups/${encodeURIComponent(signupId)}.json`,{method:'DELETE'});
   if(!r.ok)throw Error('HTTP '+r.status);
   if(eventsMap[eid]?.signups)delete eventsMap[eid].signups[signupId];
   updateEventEntryButtons();
@@ -3315,7 +3316,7 @@ async function deleteEventFromFirebase(evId){
  const eid=sanitizeEventId(evId);if(!eid)return false;
  eventsFetchSeq++;
  try{
-  const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/events/${encodeURIComponent(eid)}.json`,{method:'DELETE'});
+  const r=await fetchWithTimeout(`${getEventsBaseUrl()}/${encodeURIComponent(eid)}.json`,{method:'DELETE'});
   if(!r.ok)throw Error('HTTP '+r.status);
   delete eventsMap[eid];
   updateEventEntryButtons();
