@@ -271,21 +271,28 @@ header{background:#0d141b;border-bottom-color:#27323c;box-shadow:inset 0 -1px #f
 .challenge-badge.bonus5,.challenge-badge.upset,.challenge-badge.elite{background:rgba(229,187,75,.14);border:1px solid rgba(229,187,75,.68);color:#f6db88}
 .challenge-badge.bonus10,.challenge-badge.double{background:rgba(229,187,75,.24);border:1px solid #ffd559;color:#fff0b3;box-shadow:0 0 12px rgba(229,187,75,.25)}
 .challenge-badge.even{background:rgba(104,204,255,.12);border:1px solid rgba(114,212,255,.55);color:#b7e5ff}
-.forecast-strip{display:inline-flex;align-items:center;gap:9px;padding:3px 10px;border-radius:5px;background:#091018;border:1px solid #304152;max-width:100%}
+.forecast-strip{display:flex;align-items:center;gap:12px;padding:6px 16px;border-radius:8px;background:linear-gradient(180deg,#0c1622,#070d15);border:1.5px solid #384e64;box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.42);flex:1 1 320px;max-width:720px;margin-inline:auto}
 .forecast-strip.hidden{display:none!important}
-.forecast-tag{font-size:11px;font-weight:800;letter-spacing:.7px;color:#9eb2c4;padding-right:8px;border-right:1px solid #2b3b4b;white-space:nowrap}
+.forecast-tag{font-size:clamp(13px,1.3vw,16px);font-weight:900;letter-spacing:.8px;color:#b2c7da;padding-right:12px;border-right:1.5px solid #2e4256;white-space:nowrap}
 .forecast-tag.even{color:#92dbff}
-.forecast-tag.live{color:#d8f86a}
-.forecast-meter{display:inline-flex;align-items:center;gap:7px}
+.forecast-tag.live{color:#d8f86a;text-shadow:0 0 12px rgba(210,255,22,.28)}
+.forecast-meter{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .forecast-meter.swapped,.forecast-meter.swapped .forecast-bar{flex-direction:row-reverse}
-.forecast-pct{font:800 13px 'Barlow Condensed','Noto Sans TC',sans-serif;letter-spacing:.3px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.forecast-pct.pct-a{color:#7dd3fc}.forecast-pct.pct-a.fav{color:#dbf5ff;text-shadow:0 0 10px rgba(36,181,231,.45)}
-.forecast-pct.pct-b{color:#fda4af}.forecast-pct.pct-b.fav{color:#ffe2e7;text-shadow:0 0 10px rgba(238,82,106,.45)}
-.forecast-bar{position:relative;display:flex;width:clamp(76px,11vw,146px);height:7px;border-radius:2px;overflow:hidden;background:#1a2430;flex-shrink:0}
-.forecast-bar::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.55);transform:translateX(-.5px)}
-.forecast-fill-a{background:linear-gradient(90deg,#1295c8,#36c6f5);transition:width .42s cubic-bezier(.22,1,.36,1)}
-.forecast-fill-b{background:linear-gradient(90deg,#f5627b,#c9314c);transition:width .42s cubic-bezier(.22,1,.36,1)}
-.ov-forecast{padding:2px 7px;gap:6px}.ov-forecast .forecast-tag{font-size:10px;padding-right:6px}.ov-forecast .forecast-pct{font-size:11px}.ov-forecast .forecast-bar{width:58px;height:5px}
+.forecast-pct{font:900 clamp(17px,1.85vw,24px)/1 'Barlow Condensed','Noto Sans TC',sans-serif;letter-spacing:.4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.forecast-pct.pct-a{color:#7dd3fc}.forecast-pct.pct-a.fav{color:#e6f8ff;text-shadow:0 0 14px rgba(36,181,231,.62)}
+.forecast-pct.pct-b{color:#fda4af}.forecast-pct.pct-b.fav{color:#ffe6eb;text-shadow:0 0 14px rgba(238,82,106,.62)}
+.forecast-bar{position:relative;display:flex;align-items:stretch;flex:1;min-width:96px;height:clamp(11px,1.3dvh,15px);border-radius:999px;overflow:hidden;background:#141e29;box-shadow:inset 0 1px 3px rgba(0,0,0,.65)}
+.forecast-fill-a{background:linear-gradient(90deg,#0f88bc,#38cdfa);transition:width .42s cubic-bezier(.22,1,.36,1);flex-shrink:0}
+.forecast-junction{width:2.5px;background:#fff;box-shadow:0 0 8px #fff;flex-shrink:0;z-index:1}
+.forecast-junction.hidden{display:none}
+.forecast-fill-b{flex:1;min-width:0;background:linear-gradient(90deg,#f7637d,#c52c48)}
+.forecast-meter.swapped .forecast-fill-a{background:linear-gradient(270deg,#0f88bc,#38cdfa)}
+.forecast-meter.swapped .forecast-fill-b{background:linear-gradient(270deg,#f7637d,#c52c48)}
+.ov-forecast{display:inline-flex;flex:0 0 auto;max-width:none;margin-inline:0;padding:2px 8px;gap:6px;border-radius:5px;border-width:1px}.ov-forecast .forecast-tag{font-size:10px;padding-right:6px}.ov-forecast .forecast-meter{flex:0 0 auto;gap:6px}.ov-forecast .forecast-pct{font-size:12px}.ov-forecast .forecast-bar{flex:0 0 64px;width:64px;min-width:64px;height:6px}.ov-forecast .forecast-junction{width:1.5px}
+@media(max-width:760px){
+ .led-top-strip .forecast-strip{order:3;flex:1 1 100%;max-width:100%;padding:6px 12px;gap:9px}
+ .forecast-pct{font-size:17px}
+}
 .ov-team-tag .challenge-badge{font-size:10px;padding:1px 6px;letter-spacing:.3px}
 .bonus-tag{display:inline-flex;align-items:center;margin-left:5px;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:900;background:#2f2410;border:1px solid #d8ad3c;color:#ffe694}
 .bonus-tag.close{background:#182b3b;border-color:#5ba4d6;color:#bfe6ff}
@@ -794,15 +801,71 @@ header{background:#0d141b;border-bottom-color:#27323c;box-shadow:inset 0 -1px #f
 .led-ribbon.is-notched .led-side:not(.serving) .notch-glow-group{display:none}
 .led-ribbon.is-notched .led-side.serving .notch-idle-rim{display:none}
 @media(min-width:820px) and (min-height:560px){
- body:not(.remote-mode){--bay-w:clamp(296px,25.5vw,424px);--bay-h:clamp(124px,18.5dvh,174px);--bay-gap:11px;--cut-h:calc(var(--bay-h) + var(--bay-gap))}
- body:not(.remote-mode) .led-stadium-wrap{padding-bottom:8px}
- body:not(.remote-mode) .bottom-deck{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:8;pointer-events:none}
- body:not(.remote-mode) .live-pos-dock{padding:0;background:transparent;border:0;box-shadow:none;pointer-events:auto}
- body:not(.remote-mode) .live-pos-mini-card{width:var(--bay-w);height:var(--bay-h);border-radius:10px;border:1.5px solid #415b76;box-shadow:0 12px 30px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.08)}
- body:not(.remote-mode) .led-score-box{padding-bottom:calc(var(--cut-h) + 8px)}
- body:not(.remote-mode) .led-score{font-size:clamp(104px,min(23.5vw,38dvh),336px)}
- body:not(.remote-mode) .serve-indicator{max-width:calc(100% - (var(--bay-w) * .5) - 38px)}
- body:not(.remote-mode) .creator-tag{padding:1px 12px}
+ body:not(.remote-mode):not(.stage3d-mode){--bay-w:clamp(296px,25.5vw,424px);--bay-h:clamp(124px,18.5dvh,174px);--bay-gap:11px;--cut-h:calc(var(--bay-h) + var(--bay-gap))}
+ body:not(.remote-mode):not(.stage3d-mode) .led-stadium-wrap{padding-bottom:8px}
+ body:not(.remote-mode):not(.stage3d-mode) .bottom-deck{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:8;pointer-events:none}
+ body:not(.remote-mode):not(.stage3d-mode) .live-pos-dock{padding:0;background:transparent;border:0;box-shadow:none;pointer-events:auto}
+ body:not(.remote-mode):not(.stage3d-mode) .live-pos-mini-card{width:var(--bay-w);height:var(--bay-h);border-radius:10px;border:1.5px solid #415b76;box-shadow:0 12px 30px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.08)}
+ body:not(.remote-mode):not(.stage3d-mode) .led-score-box{padding-bottom:calc(var(--cut-h) + 8px)}
+ body:not(.remote-mode):not(.stage3d-mode) .led-score{font-size:clamp(104px,min(23.5vw,38dvh),336px)}
+ body:not(.remote-mode):not(.stage3d-mode) .serve-indicator{max-width:calc(100% - (var(--bay-w) * .5) - 38px)}
+ body:not(.remote-mode):not(.stage3d-mode) .creator-tag{padding:1px 12px}
+}
+/* =====================================================
+   3D ARENA STAGE MODE (🏟️ 3D 舞台 — Full Lower-Half 3D Court + Floating Holographic HUD)
+   ===================================================== */
+.stage3d-arena-host,.stage3d-bottom-hud{display:none}
+@keyframes stageHudFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes stagePedestalPulse{from{opacity:.68;transform:translateX(-50%) scaleX(.94)}to{opacity:1;transform:translateX(-50%) scaleX(1.05)}}
+body.stage3d-mode .bottom-deck{display:none!important}
+body.stage3d-mode .led-stadium-wrap{padding-bottom:8px}
+body.stage3d-mode .led-ribbon{position:relative;border:1px solid #30455a;border-top-color:#4b647d;border-radius:0 0 12px 12px;background:radial-gradient(ellipse 84% 58% at 50% 76%,rgba(14,34,56,.62) 0%,rgba(6,13,22,.92) 56%,#03060b 100%)!important;box-shadow:0 20px 48px rgba(0,0,0,.85),inset 0 0 60px rgba(0,0,0,.75)!important;overflow:hidden!important}
+body.stage3d-mode .led-ribbon::after{opacity:.14}
+body.stage3d-mode .stage3d-arena-host{display:block;position:absolute;inset:0;z-index:1}
+body.stage3d-mode .stage3d-arena-host .l3d-tag{padding:4px 10px;border-radius:6px;font-size:clamp(11px,1.25vw,15px);background:rgba(5,11,19,.92)}
+body.stage3d-mode .stage3d-arena-host .l3d-role{font-size:10px;padding:1px 5px;margin-left:4px}
+body.stage3d-mode .stage3d-arena-host .l3d-zone{display:block;font-size:9.5px;color:#8fb4d4}
+body.stage3d-mode .led-center-divider{position:relative;z-index:2;align-self:flex-start;height:36%;width:1px;background:linear-gradient(180deg,rgba(130,170,205,.45) 0%,rgba(130,170,205,.18) 65%,transparent 100%)}
+body.stage3d-mode .led-side,body.stage3d-mode .led-side.serving,body.stage3d-mode .led-side:not(.serving){position:relative;z-index:4;background:transparent!important;border:0!important;box-shadow:none!important;animation:none!important;align-items:flex-start;padding-top:clamp(12px,2.2dvh,26px);padding-inline:clamp(18px,2.5vw,38px);pointer-events:none}
+body.stage3d-mode .led-side::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s ease;background:none}
+body.stage3d-mode .led-side.side-a.serving::before{opacity:1;background:radial-gradient(ellipse 78% 48% at 54% 18%,rgba(24,196,255,.30) 0%,rgba(14,112,175,.11) 52%,transparent 80%)}
+body.stage3d-mode .led-side.side-b.serving::before{opacity:1;background:radial-gradient(ellipse 78% 48% at 46% 18%,rgba(255,71,105,.32) 0%,rgba(165,24,62,.12) 52%,transparent 80%)}
+body.stage3d-mode .led-side .led-info{padding-bottom:0!important;max-width:56%;gap:clamp(5px,1dvh,11px)}
+body.stage3d-mode .led-side.serving .led-players{color:#fff;text-shadow:0 4px 20px #000,0 1px 4px #000,0 0 26px rgba(255,255,255,.22)}
+body.stage3d-mode .led-side:not(.serving) .led-players{color:rgba(138,156,175,.48);text-shadow:0 3px 12px rgba(0,0,0,.85)}
+body.stage3d-mode .led-score-box{position:relative;padding-bottom:0!important;align-items:flex-start;min-width:40%}
+body.stage3d-mode .led-score{font-size:clamp(94px,min(19.5vw,29dvh),282px)!important;line-height:.86}
+body.stage3d-mode .led-side.side-a.serving .led-score{color:#fff;text-shadow:0 12px 28px rgba(0,0,0,.92),0 0 8px #fff,0 0 38px rgba(24,196,255,.95),0 0 84px rgba(24,196,255,.52);animation:stageHudFloat 2.8s ease-in-out infinite alternate}
+body.stage3d-mode .led-side.side-b.serving .led-score{color:#fff;text-shadow:0 12px 28px rgba(0,0,0,.92),0 0 8px #fff,0 0 38px rgba(255,71,105,.95),0 0 84px rgba(255,71,105,.52);animation:stageHudFloat 2.8s ease-in-out infinite alternate}
+body.stage3d-mode .led-side:not(.serving) .led-score{color:rgba(125,144,164,.30);text-shadow:0 8px 22px rgba(0,0,0,.72)}
+/* Holographic levitation light ring beneath the serving floating score */
+body.stage3d-mode .led-side.serving .led-score-box::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:clamp(96px,13vw,185px);height:20px;border-radius:50%;pointer-events:none;filter:blur(4px);animation:stagePedestalPulse 2.8s ease-in-out infinite alternate}
+body.stage3d-mode .led-side.side-a.serving .led-score-box::after{background:radial-gradient(ellipse,rgba(64,218,255,.68) 0%,rgba(24,172,240,.22) 55%,transparent 78%)}
+body.stage3d-mode .led-side.side-b.serving .led-score-box::after{background:radial-gradient(ellipse,rgba(255,88,122,.70) 0%,rgba(225,42,82,.24) 55%,transparent 78%)}
+/* Floating Holographic Serve Capsules in Near Outer Corners */
+body.stage3d-mode .serve-indicator{bottom:clamp(14px,2.2dvh,24px);max-width:none!important;padding:8px 15px;border-radius:999px;transition:opacity .28s,transform .28s}
+body.stage3d-mode .led-side.serving .serve-indicator{background:rgba(9,19,14,.78);backdrop-filter:blur(8px);border:1px solid rgba(210,255,22,.52);box-shadow:0 12px 28px rgba(0,0,0,.85),0 0 24px rgba(210,255,22,.20)}
+body.stage3d-mode .led-side:not(.serving) .serve-indicator{opacity:.14;background:transparent;border:0}
+body.stage3d-mode .serve-lamp{width:clamp(32px,min(4.2vw,6.4dvh),54px);height:clamp(32px,min(4.2vw,6.4dvh),54px)}
+body.stage3d-mode .serve-seq-label{font-size:clamp(13px,1.55vw,20px)}
+/* Bottom-center floating tactical matchup & calibration pill */
+body.stage3d-mode .stage3d-bottom-hud{display:flex;align-items:center;gap:8px;position:absolute;left:50%;bottom:clamp(10px,1.8dvh,18px);transform:translateX(-50%);z-index:6;padding:5px 8px 5px 13px;border-radius:999px;background:rgba(6,13,22,.86);backdrop-filter:blur(8px);border:1px solid #35506b;box-shadow:0 10px 24px rgba(0,0,0,.78)}
+.stage3d-call-pill{font:900 clamp(11px,1.2vw,13px) 'Barlow Condensed','Noto Sans TC',sans-serif;letter-spacing:.05em;color:#e6ff8f;white-space:nowrap}
+.stage3d-cal-btn{border:1px solid #456380;background:#132436;color:#d6e9fb;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+.stage3d-cal-btn:hover{border-color:#c9ef36;color:#f2ffad;background:#1b3147}
+@media(max-width:768px) and (orientation:portrait){
+ body.stage3d-mode .led-stadium-wrap{flex:1;min-height:480px}
+ body.stage3d-mode .led-ribbon{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:460px}
+ body.stage3d-mode .led-ribbon.swapped .led-side.side-a{order:2}
+ body.stage3d-mode .led-ribbon.swapped .led-side.side-b{order:1}
+ body.stage3d-mode .led-center-divider{display:none}
+ body.stage3d-mode .led-side,body.stage3d-mode .led-side.side-b{flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:10px 12px;min-height:0}
+ body.stage3d-mode .led-side.side-b,body.stage3d-mode .led-ribbon.swapped .led-side.side-a{align-items:flex-end;text-align:right}
+ body.stage3d-mode .led-side .led-info{max-width:100%;flex:0 0 auto}
+ body.stage3d-mode .led-score-box{min-width:0;margin-top:4px}
+ body.stage3d-mode .led-score{font-size:clamp(68px,19vw,108px)!important}
+ body.stage3d-mode .serve-indicator{position:fixed;display:none}
+ body.stage3d-mode .stage3d-arena-host .l3d-zone{display:none}
 }
 .live-pos-zoom-badge{position:absolute;right:7px;bottom:5px;z-index:6;padding:2px 8px;border-radius:999px;background:rgba(8,16,26,.90);border:1px solid #486480;color:#d6e9fa;font:800 10px 'Noto Sans TC',sans-serif;pointer-events:none}
 .live-pos-mini-card:hover .live-pos-zoom-badge{border-color:#c9ef36;color:#eeff9e}
@@ -867,11 +930,11 @@ header{background:#0d141b;border-bottom-color:#27323c;box-shadow:inset 0 -1px #f
 </head>
 <body>
 <button class="restore-header-btn" onclick="toggleHeaderHidden(false)">☰ 工具列</button>
-<header><div class="room-badge"><span id="conn-dot" class="status-dot"></span><span>房號：<strong id="room-label">未進房</strong></span><button class="btn-room-tool" id="btn-share-header" onclick="shareRoomLink()">🔗 分享</button><strong id="mode-badge" style="color:var(--yellow)"></strong></div><div class="header-actions"><button id="btn-display" class="active" onclick="setViewMode('display')">LED 看板</button><button id="btn-remote" onclick="setViewMode('remote')">裁判遙控器</button><button onclick="toggleSwap()">⇄ 左右換邊</button><button onclick="toggleVoice()">🔊 語音:<span id="voice-status">關</span></button><button onclick="requestWakeLock()">💡 防休眠:<span id="wakelock-status">關</span></button><button id="btn-fullscreen" onclick="toggleFullscreenMode()">⛶ 全螢幕</button><button onclick="toggleHeaderHidden(true)">🙈 藏頂列</button><button onclick="openWatchModal()">⌚ Watch 捷徑</button><button id="btn-events-header" onclick="openEventsModal()">📅 揪團或參戰</button><button id="btn-club-header" onclick="openClubModal('manage')">🪪 球友檔案</button><button onclick="openSetupModal()">⚙️ 開局設定</button><button id="btn-leave-room" class="danger" onclick="leaveCurrentRoom()">離開房間</button></div></header>
+<header><div class="room-badge"><span id="conn-dot" class="status-dot"></span><span>房號：<strong id="room-label">未進房</strong></span><button class="btn-room-tool" id="btn-share-header" onclick="shareRoomLink()">🔗 分享</button><strong id="mode-badge" style="color:var(--yellow)"></strong></div><div class="header-actions"><button id="btn-display" class="active" onclick="setViewMode('display')">LED 看板</button><button id="btn-stage3d" onclick="setViewMode('stage3d')">🏟️ 3D 舞台</button><button id="btn-remote" onclick="setViewMode('remote')">裁判遙控器</button><button onclick="toggleSwap()">⇄ 左右換邊</button><button onclick="toggleVoice()">🔊 語音:<span id="voice-status">關</span></button><button onclick="requestWakeLock()">💡 防休眠:<span id="wakelock-status">關</span></button><button id="btn-fullscreen" onclick="toggleFullscreenMode()">⛶ 全螢幕</button><button onclick="toggleHeaderHidden(true)">🙈 藏頂列</button><button onclick="openWatchModal()">⌚ Watch 捷徑</button><button id="btn-events-header" onclick="openEventsModal()">📅 揪團或參戰</button><button id="btn-club-header" onclick="openClubModal('manage')">🪪 球友檔案</button><button onclick="openSetupModal()">⚙️ 開局設定</button><button id="btn-leave-room" class="danger" onclick="leaveCurrentRoom()">離開房間</button></div></header>
 <div id="court-switcher-bar" class="court-switcher-bar" role="tablist" aria-label="場地切換"></div>
 <div id="next-marquee-bar" class="next-marquee-bar"><span id="marquee-text" class="marquee-item"></span></div><div id="alert-banner" class="alert-banner"></div>
 <section id="overview-wrap" class="overview-wrap"><div id="overview-grid" class="overview-grid"></div></section>
-<main id="single-court-wrap" class="led-stadium-wrap"><div class="led-top-strip"><div class="led-top-left"><div class="tour-tag"><span class="live-dot"></span><span id="court-tour-tag">CHAMPIONSHIP COURT · LIVE LED</span></div><div id="set-history-list" class="set-history-list"><div class="set-chip current"><span>NOW</span>GAME 1</div></div><div id="match-forecast-strip" class="forecast-strip hidden"><span id="forecast-tag" class="forecast-tag">勢均力敵</span><div id="forecast-meter" class="forecast-meter"><span id="forecast-pct-a" class="forecast-pct pct-a">藍 50%</span><div class="forecast-bar"><div id="forecast-fill-a" class="forecast-fill-a" style="width:50%"></div><div id="forecast-fill-b" class="forecast-fill-b" style="width:50%"></div></div><span id="forecast-pct-b" class="forecast-pct pct-b">50% 紅</span></div></div></div><div style="display:flex;gap:6px;align-items:center"><button id="btn-open-pos-modal" type="button" class="btn-player-stats visible" style="background:#15291e;border-color:#6f962d;color:#e0ff8c" onclick="openLivePosModal()">🏟️ 3D 發球站位</button><button id="btn-player-stats" class="btn-player-stats" onclick="openStatsModal()">📊 選手場數</button></div></div><div id="board" class="led-ribbon"><section id="panel-a" class="led-side side-a serving"><svg id="notch-svg-a" class="led-notch-svg" aria-hidden="true"><defs><clipPath id="notch-clip-a"><path id="notch-clip-path-a"/></clipPath><filter id="notch-blur-a" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="15"/></filter></defs><g clip-path="url(#notch-clip-a)"><path id="notch-idle-a" class="notch-idle-rim" fill="none" stroke="#475664" stroke-width="3"/><g class="notch-glow-group"><path id="notch-halo2-a" fill="none" stroke="#14c2ff" stroke-width="92" stroke-opacity=".58" filter="url(#notch-blur-a)" stroke-linejoin="round"/><path id="notch-halo1-a" fill="none" stroke="#4ce0ff" stroke-width="24" stroke-opacity=".68" filter="url(#notch-blur-a)" stroke-linejoin="round"/><line id="notch-pillar-a" stroke="#38d6ff" stroke-width="26"/><path id="notch-rim-a" fill="none" stroke="#7beeff" stroke-width="8" stroke-linejoin="round"/></g></g></svg><div class="led-info"><div class="team-tag-row"><span class="tag-dot-a"></span><span style="color:#7dd3fc">TEAM A</span><span id="serve-pill-a" class="serve-active-pill">SERVING · 第 2 發</span><span id="match-badge-a" class="challenge-badge hidden"></span></div><div id="name-a" class="led-players">藍隊</div><div id="serve-ind-a" class="serve-indicator" aria-label="第 2 發"><span id="serve-lamp-a1" class="serve-lamp lit" aria-hidden="true"></span><span id="serve-lamp-a2" class="serve-lamp lit" aria-hidden="true"></span><span id="serve-seq-a" class="serve-seq-label">2ND SERVE</span></div></div><div class="led-score-box"><div id="score-a" class="led-score">0</div></div></section><div class="led-center-divider"></div><section id="panel-b" class="led-side side-b"><svg id="notch-svg-b" class="led-notch-svg" aria-hidden="true"><defs><clipPath id="notch-clip-b"><path id="notch-clip-path-b"/></clipPath><filter id="notch-blur-b" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="15"/></filter></defs><g clip-path="url(#notch-clip-b)"><path id="notch-idle-b" class="notch-idle-rim" fill="none" stroke="#475664" stroke-width="3"/><g class="notch-glow-group"><path id="notch-halo2-b" fill="none" stroke="#ff3b64" stroke-width="92" stroke-opacity=".60" filter="url(#notch-blur-b)" stroke-linejoin="round"/><path id="notch-halo1-b" fill="none" stroke="#ff5e80" stroke-width="24" stroke-opacity=".70" filter="url(#notch-blur-b)" stroke-linejoin="round"/><line id="notch-pillar-b" stroke="#ff4d6d" stroke-width="26"/><path id="notch-rim-b" fill="none" stroke="#ff829b" stroke-width="8" stroke-linejoin="round"/></g></g></svg><div class="led-info"><div class="team-tag-row"><span id="match-badge-b" class="challenge-badge hidden"></span><span id="serve-pill-b" class="serve-active-pill">SERVING · 第 1 發</span><span class="tag-dot-b"></span><span style="color:#fda4af">TEAM B</span></div><div id="name-b" class="led-players">紅隊</div><div id="serve-ind-b" class="serve-indicator" aria-label="接發球"><span id="serve-lamp-b1" class="serve-lamp" aria-hidden="true"></span><span id="serve-lamp-b2" class="serve-lamp" aria-hidden="true"></span><span id="serve-seq-b" class="serve-seq-label">1ST SERVE</span></div></div><div class="led-score-box"><div id="score-b" class="led-score">0</div></div></section></div><div id="bottom-deck" class="bottom-deck"><section id="remote-controls" class="remote-controls"><div id="ctrl-active-box" class="team-ctrl-box ctrl-active-box active-offense serving-a"><div id="ref-callout-bar" class="ref-callout-bar"><div class="ref-callout-meta"><div id="ctrl-active-header" class="ctrl-header">🔵 藍隊進攻中 · 第 2 發</div><div id="ref-callout-sub" class="ref-callout-sub">進攻方 : 防守方 : 發球號</div></div><div class="ref-callout-pill-wrap"><span class="ref-callout-tag">📢 裁判報分</span><div id="ref-callout-code" class="ref-callout-code" aria-label="裁判報分讀數">0:0:2</div></div></div><div class="ctrl-action-row"><button id="btn-active-score" class="btn btn-score-a" onclick="dispatchAction('SCORE')">＋ 藍隊得分</button><button id="btn-active-fault" class="btn btn-fault" onclick="dispatchAction('FAULT')">⇄ 失誤（交換發球權）</button></div></div><div class="util-row"><button id="btn-undo-remote" class="btn-util" onclick="dispatchAction('UNDO')">↩️ 復原上一步</button><button class="btn-util" onclick="openRosterModal()">👥 選手名單</button><button class="btn-util" onclick="confirmReset()">🗑️ 重設本局</button></div></section><section id="live-pos-dock" class="live-pos-dock" aria-label="即時 3D 發球與奇偶站位"><div id="live-pos-mini-card" class="live-pos-mini-card" role="button" tabindex="0" aria-label="點擊放大 3D 發球站位圖" onclick="openLivePosModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLivePosModal()}"><span id="live-pos-call-hint" class="live-pos-call-hint">發球對照</span><span class="live-pos-zoom-badge">🔍 點擊放大</span><div id="live-pos-mini-stage" class="live-pos-mini-stage"></div></div></section></div></main><div id="live-pos-modal" class="modal-overlay live-pos-modal hidden" role="dialog" aria-modal="true" aria-label="放大版 3D 發球與站位對照圖" onclick="if(event.target===this)closeLivePosModal()"><div class="modal-card live-pos-modal-card"><div class="live-pos-modal-head"><div><div class="live-pos-kicker">LIVE 3D SERVE &amp; COURT POSITION · 雙打奇偶站位即時對照</div><div id="live-pos-headline" class="live-pos-headline">🔵 藍隊發球 · 第 2 發</div><div id="live-pos-subline" class="live-pos-subline"></div></div><button type="button" class="btn-util" style="padding:9px 14px;font-size:13px;font-weight:900;flex-shrink:0" onclick="closeLivePosModal()">✕ 收回小圖</button></div><div id="live-pos-modal-stage" class="live-pos-modal-stage"></div><div class="live-pos-toolbar"><div class="live-pos-toolbar-left"><button type="button" class="btn-mini ok" onclick="swapTeamStartSide('A')">⇄ 藍隊開局左右互換</button><button type="button" class="btn-mini danger" style="background:#461a29;border-color:#9e3b5a;color:#ffd0dc" onclick="swapTeamStartSide('B')">⇄ 紅隊開局左右互換</button><button type="button" class="btn-mini" onclick="toggleSwap()">⇄ 球場視角左右換邊</button></div><span class="hint" style="margin:0">僅發球方得分時會自動互換左右站位；若開局實際站位與畫面相反，點「開局左右互換」即可一鍵校準。</span></div></div></div><div class="creator-tag">Made by 성진우</div>
+<main id="single-court-wrap" class="led-stadium-wrap"><div class="led-top-strip"><div class="led-top-left"><div class="tour-tag"><span class="live-dot"></span><span id="court-tour-tag">CHAMPIONSHIP COURT · LIVE LED</span></div></div><div id="match-forecast-strip" class="forecast-strip hidden"><span id="forecast-tag" class="forecast-tag">勢均力敵</span><div id="forecast-meter" class="forecast-meter"><span id="forecast-pct-a" class="forecast-pct pct-a">藍 50%</span><div class="forecast-bar"><div id="forecast-fill-a" class="forecast-fill-a" style="width:50%"></div><span id="forecast-junction" class="forecast-junction"></span><div id="forecast-fill-b" class="forecast-fill-b"></div></div><span id="forecast-pct-b" class="forecast-pct pct-b">50% 紅</span></div></div><div style="display:flex;gap:6px;align-items:center"><button id="btn-open-pos-modal" type="button" class="btn-player-stats visible" style="background:#15291e;border-color:#6f962d;color:#e0ff8c" onclick="openLivePosModal()">🏟️ 3D 發球站位</button><button id="btn-player-stats" class="btn-player-stats" onclick="openStatsModal()">📊 選手場數</button></div></div><div id="board" class="led-ribbon"><div id="stage3d-arena-host" class="stage3d-arena-host" aria-label="全景 3D 球場舞台"></div><div id="stage3d-bottom-hud" class="stage3d-bottom-hud"><span id="stage3d-call-pill" class="stage3d-call-pill">● 發球對照</span><button type="button" class="stage3d-cal-btn" onclick="openLivePosModal()">⇄ 站位校準／放大</button></div><section id="panel-a" class="led-side side-a serving"><svg id="notch-svg-a" class="led-notch-svg" aria-hidden="true"><defs><clipPath id="notch-clip-a"><path id="notch-clip-path-a"/></clipPath><filter id="notch-blur-a" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="15"/></filter></defs><g clip-path="url(#notch-clip-a)"><path id="notch-idle-a" class="notch-idle-rim" fill="none" stroke="#475664" stroke-width="3"/><g class="notch-glow-group"><path id="notch-halo2-a" fill="none" stroke="#14c2ff" stroke-width="92" stroke-opacity=".58" filter="url(#notch-blur-a)" stroke-linejoin="round"/><path id="notch-halo1-a" fill="none" stroke="#4ce0ff" stroke-width="24" stroke-opacity=".68" filter="url(#notch-blur-a)" stroke-linejoin="round"/><line id="notch-pillar-a" stroke="#38d6ff" stroke-width="26"/><path id="notch-rim-a" fill="none" stroke="#7beeff" stroke-width="8" stroke-linejoin="round"/></g></g></svg><div class="led-info"><div class="team-tag-row"><span class="tag-dot-a"></span><span style="color:#7dd3fc">TEAM A</span><span id="serve-pill-a" class="serve-active-pill">SERVING · 第 2 發</span><span id="match-badge-a" class="challenge-badge hidden"></span></div><div id="name-a" class="led-players">藍隊</div><div id="serve-ind-a" class="serve-indicator" aria-label="第 2 發"><span id="serve-lamp-a1" class="serve-lamp lit" aria-hidden="true"></span><span id="serve-lamp-a2" class="serve-lamp lit" aria-hidden="true"></span><span id="serve-seq-a" class="serve-seq-label">2ND SERVE</span></div></div><div class="led-score-box"><div id="score-a" class="led-score">0</div></div></section><div class="led-center-divider"></div><section id="panel-b" class="led-side side-b"><svg id="notch-svg-b" class="led-notch-svg" aria-hidden="true"><defs><clipPath id="notch-clip-b"><path id="notch-clip-path-b"/></clipPath><filter id="notch-blur-b" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="15"/></filter></defs><g clip-path="url(#notch-clip-b)"><path id="notch-idle-b" class="notch-idle-rim" fill="none" stroke="#475664" stroke-width="3"/><g class="notch-glow-group"><path id="notch-halo2-b" fill="none" stroke="#ff3b64" stroke-width="92" stroke-opacity=".60" filter="url(#notch-blur-b)" stroke-linejoin="round"/><path id="notch-halo1-b" fill="none" stroke="#ff5e80" stroke-width="24" stroke-opacity=".70" filter="url(#notch-blur-b)" stroke-linejoin="round"/><line id="notch-pillar-b" stroke="#ff4d6d" stroke-width="26"/><path id="notch-rim-b" fill="none" stroke="#ff829b" stroke-width="8" stroke-linejoin="round"/></g></g></svg><div class="led-info"><div class="team-tag-row"><span id="match-badge-b" class="challenge-badge hidden"></span><span id="serve-pill-b" class="serve-active-pill">SERVING · 第 1 發</span><span class="tag-dot-b"></span><span style="color:#fda4af">TEAM B</span></div><div id="name-b" class="led-players">紅隊</div><div id="serve-ind-b" class="serve-indicator" aria-label="接發球"><span id="serve-lamp-b1" class="serve-lamp" aria-hidden="true"></span><span id="serve-lamp-b2" class="serve-lamp" aria-hidden="true"></span><span id="serve-seq-b" class="serve-seq-label">1ST SERVE</span></div></div><div class="led-score-box"><div id="score-b" class="led-score">0</div></div></section></div><div id="bottom-deck" class="bottom-deck"><section id="remote-controls" class="remote-controls"><div id="ctrl-active-box" class="team-ctrl-box ctrl-active-box active-offense serving-a"><div id="ref-callout-bar" class="ref-callout-bar"><div class="ref-callout-meta"><div id="ctrl-active-header" class="ctrl-header">🔵 藍隊進攻中 · 第 2 發</div><div id="ref-callout-sub" class="ref-callout-sub">進攻方 : 防守方 : 發球號</div></div><div class="ref-callout-pill-wrap"><span class="ref-callout-tag">📢 裁判報分</span><div id="ref-callout-code" class="ref-callout-code" aria-label="裁判報分讀數">0:0:2</div></div></div><div class="ctrl-action-row"><button id="btn-active-score" class="btn btn-score-a" onclick="dispatchAction('SCORE')">＋ 藍隊得分</button><button id="btn-active-fault" class="btn btn-fault" onclick="dispatchAction('FAULT')">⇄ 失誤（交換發球權）</button></div></div><div class="util-row"><button id="btn-undo-remote" class="btn-util" onclick="dispatchAction('UNDO')">↩️ 復原上一步</button><button class="btn-util" onclick="openRosterModal()">👥 選手名單</button><button class="btn-util" onclick="confirmReset()">🗑️ 重設本局</button></div></section><section id="live-pos-dock" class="live-pos-dock" aria-label="即時 3D 發球與奇偶站位"><div id="live-pos-mini-card" class="live-pos-mini-card" role="button" tabindex="0" aria-label="點擊放大 3D 發球站位圖" onclick="openLivePosModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLivePosModal()}"><span id="live-pos-call-hint" class="live-pos-call-hint">發球對照</span><span class="live-pos-zoom-badge">🔍 點擊放大</span><div id="live-pos-mini-stage" class="live-pos-mini-stage"></div></div></section></div></main><div id="live-pos-modal" class="modal-overlay live-pos-modal hidden" role="dialog" aria-modal="true" aria-label="放大版 3D 發球與站位對照圖" onclick="if(event.target===this)closeLivePosModal()"><div class="modal-card live-pos-modal-card"><div class="live-pos-modal-head"><div><div class="live-pos-kicker">LIVE 3D SERVE &amp; COURT POSITION · 雙打奇偶站位即時對照</div><div id="live-pos-headline" class="live-pos-headline">🔵 藍隊發球 · 第 2 發</div><div id="live-pos-subline" class="live-pos-subline"></div></div><button type="button" class="btn-util" style="padding:9px 14px;font-size:13px;font-weight:900;flex-shrink:0" onclick="closeLivePosModal()">✕ 收回小圖</button></div><div id="live-pos-modal-stage" class="live-pos-modal-stage"></div><div class="live-pos-toolbar"><div class="live-pos-toolbar-left"><button type="button" class="btn-mini ok" onclick="swapTeamStartSide('A')">⇄ 藍隊開局左右互換</button><button type="button" class="btn-mini danger" style="background:#461a29;border-color:#9e3b5a;color:#ffd0dc" onclick="swapTeamStartSide('B')">⇄ 紅隊開局左右互換</button><button type="button" class="btn-mini" onclick="toggleSwap()">⇄ 球場視角左右換邊</button></div><span class="hint" style="margin:0">僅發球方得分時會自動互換左右站位；若開局實際站位與畫面相反，點「開局左右互換」即可一鍵校準。</span></div></div></div><div class="creator-tag">Made by 성진우</div>
 <div id="lobby-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">🏓 匹克球雲端記分板</h2><button type="button" id="btn-lobby-events" class="btn-lobby-events" onclick="openEventsModal()"><span id="lobby-events-title">📅 揪團或參戰</span><small id="lobby-events-sub">報名球聚、查看場地地圖、主揪開團與按時數分錢</small></button><div class="lobby-divider">場邊記分板與球友檔案</div><div class="lobby-sub-actions"><button type="button" id="btn-lobby-direct-play" class="btn-lobby-direct" onclick="createAndEnterNewRoom()"><span>⚡ 現場直接開打（記分板）<small>已在球場，立即建立新記分板開局（非預約揪團）</small></span><span>→</span></button><button type="button" id="btn-lobby-join-toggle" class="btn-lobby-join-toggle" onclick="toggleLobbyJoinDrawer()"><span>📺 加入記分板房號<small>輸入房號同步觀看比分或共同操作記分板</small></span><span id="lobby-join-arrow">▾</span></button><div id="lobby-join-drawer" class="lobby-join-drawer hidden"><div class="join-row"><input id="lobby-join-input" type="text" placeholder="輸入房號，例如 pb-4829" onkeydown="if(event.key==='Enter')joinExistingRoom()"><button class="btn-join" onclick="joinExistingRoom()">加入</button></div></div><button type="button" id="btn-lobby-profiles" class="btn-save-history" style="margin-top:0" onclick="openClubModal('manage')">🪪 球友名片與生涯戰績</button></div></div></div>
 <div id="setup-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">⚙️ 開局設定（<span id="setup-room-tag"></span>）</h2><div class="mode-option selected" data-mode="standard" onclick="selectModeCard('standard')"><h4>🏆 正規賽模式（11 分）</h4><p>11 分且領先 2 分獲勝，支援歷史比分與換邊提醒。</p></div><div class="mode-option" data-mode="casual_rand" onclick="selectModeCard('casual_rand')"><h4>🎲 休閒輪替模式（智慧混打）</h4><p>支援 1～4 場地跨場混打：少打優先、6 人以上絕不連打第 4 場、避開重複搭檔並依當次勝率平衡兩隊實力。</p></div><div id="standard-options" class="form-group"><label class="checkbox-label"><input id="opt-sidechange6" type="checkbox" checked> 決勝局 6 分換邊提醒</label></div><div id="casual-options" style="display:none"><div id="scoring-mode-group" class="form-group"><label>排名計分方式</label><div class="scoring-mode-picker"><button type="button" class="scoring-mode-btn selected" data-scoring="winrate" onclick="selectSetupScoringMode('winrate')">📊 勝率模式（原版）<small>依勝率與勝場排序，簡潔直覺</small></button><button type="button" class="scoring-mode-btn" data-scoring="points" onclick="selectSetupScoringMode('points')">🏆 積分模式（場均積分）<small>贏+30、輸+10、惜敗+5、爆冷/擊敗強敵各+5，依場均排名</small></button></div></div><div id="court-count-group" class="form-group"><label>場地數量（共用名單跨場地混打，中途也可動態增減）</label><div id="court-count-picker" class="court-count-picker"><button type="button" class="court-count-btn selected" data-courts="1" onclick="selectSetupCourtCount(1)">1 場<small>A 場 · 4+人</small></button><button type="button" class="court-count-btn" data-courts="2" onclick="selectSetupCourtCount(2)">2 場<small>A/B · 8+人</small></button><button type="button" class="court-count-btn" data-courts="3" onclick="selectSetupCourtCount(3)">3 場<small>A–C · 12+人</small></button><button type="button" class="court-count-btn" data-courts="4" onclick="selectSetupCourtCount(4)">4 場<small>A–D · 16+人</small></button></div></div><div class="form-group"><label>勝出分數</label><input id="opt-target-score" type="number" min="1" max="30" value="7"></div><div class="form-group"><label class="checkbox-label"><input id="opt-casual-deuce" type="checkbox"> 需領先兩分獲勝</label></div><div id="career-seed-group" class="form-group"><label class="checkbox-label"><input id="opt-career-seed" type="checkbox"> 開局分隊參考常客生涯實力（僅供開局與前 2 場平衡，預設關閉）</label></div><div id="setup-events-box" class="regular-pick-box hidden"><div class="regular-pick-head"><span>📅 從揪團帶入正取名單（當天開打快捷）</span></div><div id="setup-events-chips" class="regular-chips"></div></div><div id="setup-regulars-box" class="regular-pick-box"><div class="regular-pick-head"><span id="setup-regulars-title">⭐ 常用成員（點選加入名單）</span><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="btn-mini" id="btn-reg-all" onclick="selectAllRegularsToSetup()">全選</button><button type="button" class="btn-mini" id="btn-reg-clear" onclick="clearRegularsFromSetup()">取消常用</button><button type="button" class="btn-mini ok" onclick="openClubModal('manage')">＋ 球友名片</button></div></div><div id="setup-regulars-chips" class="regular-chips"></div></div><div class="form-group"><label id="opt-players-label">選手名單（逗號或換行分隔，至少四人）</label><textarea id="opt-players" oninput="renderSetupRegularsPicker()">阿凱, 小美, 小明, 小華, 阿傑, 雅婷, 建宏, 大維</textarea></div></div><button class="btn-primary" onclick="startNewMatchFromSetup()">🚀 開始比賽並同步</button><button id="btn-setup-cancel" class="btn-util" style="width:100%;margin-top:8px" onclick="cancelSetupModal()">取消</button></div></div>
 <div id="watch-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">⌚ Apple Watch 捷徑</h2><p class="hint">iOS 捷徑可透過 HTTP PUT 傳送 JSON 至以下網址，內容格式為 {"action":"SCORE"}。</p><div id="watch-cmd-url" class="watch-code-box"></div><button class="btn-primary" onclick="copyWatchCommandUrl()">📋 複製指令網址</button><ul class="watch-step-list"><li>SCORE：發球方得分</li><li>FAULT：失誤／換發</li><li>UNDO：復原</li><li>NEXT_MATCH：進入下一場</li></ul><button class="btn-util" style="width:100%" onclick="closeWatchModal()">關閉</button></div></div>
@@ -2577,7 +2640,18 @@ function toggleLobbyJoinDrawer(){const d=$('lobby-join-drawer');if(!d)return;con
 function createAndEnterNewRoom(){currentState=createEmptyState();setActiveRoom(createRandomRoomCode());render(currentState);closeLobbyModal();openSetupModal()}
 async function joinExistingRoom(){const id=sanitizeRoomId($('lobby-join-input').value);if(!id)return showToast('請輸入房號');currentState=createEmptyState();setActiveRoom(id);render(currentState);closeLobbyModal();showToast('正在加入房間…');await syncLoop(true)}
 function leaveCurrentRoom(){setActiveRoom('');currentState=createEmptyState();sideChangeNotified=false;lastPodiumEventShown=null;activePodiumEvent=null;cancelGuardConfirm();closePodiumReveal();render(currentState);openLobbyModal()}
-function setViewMode(mode){document.body.classList.toggle('remote-mode',mode==='remote');$('btn-display').classList.toggle('active',mode==='display');$('btn-remote').classList.toggle('active',mode==='remote');syncNotchedScoreboardFrames();renderLive3DFrame(performance.now())}
+function setViewMode(mode){
+ const m=['display','stage3d','remote'].includes(mode)?mode:'display';
+ document.body.classList.toggle('remote-mode',m==='remote');
+ document.body.classList.toggle('stage3d-mode',m==='stage3d');
+ $('btn-display')?.classList.toggle('active',m==='display');
+ $('btn-stage3d')?.classList.toggle('active',m==='stage3d');
+ $('btn-remote')?.classList.toggle('active',m==='remote');
+ mountLive3DToStage();
+ syncNotchedScoreboardFrames();
+ renderLive3DFrame(performance.now());
+ startLive3DLoop();
+}
 function toggleSwap(){isSwapped=!isSwapped;$('board').classList.toggle('swapped',isSwapped);$('control-grid')?.classList.toggle('swapped',isSwapped);$('forecast-meter')?.classList.toggle('swapped',isSwapped);syncNotchedScoreboardFrames();renderLivePositionDock(currentState)}
 function toggleVoice(){voiceEnabled=!voiceEnabled;$('voice-status').textContent=voiceEnabled?'開':'關'}
 async function requestWakeLock(){try{if(wakeLock){await wakeLock.release();wakeLock=null}else if('wakeLock'in navigator){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;$('wakelock-status').textContent='關'})}else return showToast('瀏覽器不支援防休眠');$('wakelock-status').textContent=wakeLock?'開':'關'}catch{showToast('無法啟用防休眠')}}
@@ -3054,7 +3128,7 @@ function renderForecastStrip(forecast){
  elA.textContent=`藍 ${pA}%`;elA.classList.toggle('fav',pA>pB);
  elB.textContent=`${pB}% 紅`;elB.classList.toggle('fav',pB>pA);
  $('forecast-fill-a').style.width=`${pA}%`;
- $('forecast-fill-b').style.width=`${pB}%`;
+ $('forecast-junction')?.classList.toggle('hidden',pA<=0||pA>=100);
  $('forecast-meter')?.classList.toggle('swapped',isSwapped);
 }
 // =====================================================
@@ -3140,7 +3214,8 @@ function computeCourtServePositions(state,court,swapped=false){
 }
 const LIVE3D={
  renderer:null,canvas:null,labelWrap:null,scene:null,camera:null,
- surfA:null,surfB:null,actors:new Map(),arcMesh:null,arcCurveKey:'',
+ bevelTrim:null,surfA:null,surfB:null,spotA:null,spotB:null,halfGlowA:null,halfGlowB:null,
+ actors:new Map(),arcMesh:null,arcCurveKey:'',
  ballMesh:null,ballGlow:null,rafId:0,modalOpen:false,lastPosData:null,projVec:null
 };
 function ensureLive3DCourt(){
@@ -3175,9 +3250,17 @@ function ensureLive3DCourt(){
 
   const arena=build3DCourtArena(THREE);
   scene.add(arena);
-  // Keep references to Blue & Red court slabs so they flip cleanly with `isSwapped`
+  // Keep references to Blue & Red court slabs + trim so they flip cleanly with `isSwapped` & light up in 3D Stage Mode
+  LIVE3D.bevelTrim=arena.children[1];
   LIVE3D.surfA=arena.children[2];
   LIVE3D.surfB=arena.children[3];
+  const spotA=new THREE.PointLight(0x28ccff,0,13,1.7);spotA.position.set(-4.35,4.5,0.3);scene.add(spotA);
+  const spotB=new THREE.PointLight(0xff4770,0,13,1.7);spotB.position.set(4.35,4.5,0.3);scene.add(spotB);
+  const hgMatA=new THREE.MeshBasicMaterial({map:get3DGlowTexture(THREE),color:0x1ec8ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  const hgA=new THREE.Mesh(new THREE.PlaneGeometry(7.8,8.0),hgMatA);hgA.rotation.x=-Math.PI/2;hgA.position.set(-4.0,0.052,0);scene.add(hgA);
+  const hgMatB=new THREE.MeshBasicMaterial({map:get3DGlowTexture(THREE),color:0xff4069,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  const hgB=new THREE.Mesh(new THREE.PlaneGeometry(7.8,8.0),hgMatB);hgB.rotation.x=-Math.PI/2;hgB.position.set(4.0,0.052,0);scene.add(hgB);
+  LIVE3D.spotA=spotA;LIVE3D.spotB=spotB;LIVE3D.halfGlowA=hgA;LIVE3D.halfGlowB=hgB;
 
   // Create 4 persistent matte 3D humanoid figurines (A0, A1, B0, B1)
   const labelWrap=document.createElement('div');
@@ -3231,7 +3314,8 @@ function ensureLive3DCourt(){
 }
 function mountLive3DToStage(){
  if(!ensureLive3DCourt())return;
- const host=LIVE3D.modalOpen?$('live-pos-modal-stage'):$('live-pos-mini-stage');
+ const isStage3D=document.body.classList.contains('stage3d-mode');
+ const host=LIVE3D.modalOpen?$('live-pos-modal-stage'):(isStage3D?$('stage3d-arena-host'):$('live-pos-mini-stage'));
  if(!host)return;
  if(LIVE3D.canvas.parentElement!==host){
   host.appendChild(LIVE3D.canvas);
@@ -3276,18 +3360,48 @@ function renderLive3DFrame(nowMs){
   LIVE3D.renderer.setSize(rect.width,rect.height,false);
  }
  const t=nowMs/1000;
+ const isStage3D=!LIVE3D.modalOpen&&document.body.classList.contains('stage3d-mode');
+ const isPortraitStage=isStage3D&&rect.width<rect.height;
  const cam=LIVE3D.camera;
  cam.aspect=rect.width/rect.height;
- cam.fov=LIVE3D.modalOpen?30:29;
+ if(LIVE3D.modalOpen){
+  cam.fov=30;cam.position.set(0,8.7,13.2);cam.lookAt(0,0.56,0.18);
+ }else if(isStage3D){
+  cam.fov=isPortraitStage?37:29.5;
+  cam.position.set(0,isPortraitStage?10.0:7.35,isPortraitStage?24.2:18.4);
+  cam.lookAt(0,isPortraitStage?2.65:2.52,-0.25);
+ }else{
+  cam.fov=29;cam.position.set(0,9.0,13.6);cam.lookAt(0,0.62,0.18);
+ }
  cam.updateProjectionMatrix();
- cam.position.set(0,LIVE3D.modalOpen?8.7:9.0,LIVE3D.modalOpen?13.2:13.6);
- cam.lookAt(0,LIVE3D.modalOpen?0.56:0.62,0.18);
  cam.updateMatrixWorld(true);
 
  const data=LIVE3D.lastPosData;
  if(LIVE3D.surfA&&LIVE3D.surfB){
-  LIVE3D.surfA.position.x=data.swapped?4.35:-4.35;
-  LIVE3D.surfB.position.x=data.swapped?-4.35:4.35;
+  const xA=data.swapped?4.35:-4.35,xB=data.swapped?-4.35:4.35;
+  LIVE3D.surfA.position.x=xA;
+  LIVE3D.surfB.position.x=xB;
+  const pulse=0.5+0.5*Math.sin(t*2.8);
+  if(isStage3D&&!data.winner){
+   const aOn=data.servingTeam==='A';
+   LIVE3D.surfA.material.color.setHex(aOn?0x082a4a:0x03070c);
+   LIVE3D.surfA.material.emissive.setHex(aOn?0x0e6aa8:0x000000);
+   LIVE3D.surfA.material.emissiveIntensity=aOn?(0.38+0.10*pulse):0;
+   LIVE3D.surfB.material.color.setHex(!aOn?0x300818:0x080408);
+   LIVE3D.surfB.material.emissive.setHex(!aOn?0x9e153c:0x000000);
+   LIVE3D.surfB.material.emissiveIntensity=!aOn?(0.40+0.10*pulse):0;
+   if(LIVE3D.spotA){LIVE3D.spotA.position.x=xA;LIVE3D.spotA.intensity=aOn?1.65:0.06}
+   if(LIVE3D.spotB){LIVE3D.spotB.position.x=xB;LIVE3D.spotB.intensity=!aOn?1.65:0.06}
+   if(LIVE3D.halfGlowA){LIVE3D.halfGlowA.position.x=xA*0.86;LIVE3D.halfGlowA.material.opacity=aOn?(0.24+0.07*pulse):0}
+   if(LIVE3D.halfGlowB){LIVE3D.halfGlowB.position.x=xB*0.86;LIVE3D.halfGlowB.material.opacity=!aOn?(0.26+0.07*pulse):0}
+  }else{
+   LIVE3D.surfA.material.color.setHex(0x041526);LIVE3D.surfA.material.emissiveIntensity=0;
+   LIVE3D.surfB.material.color.setHex(0x19050e);LIVE3D.surfB.material.emissiveIntensity=0;
+   if(LIVE3D.spotA)LIVE3D.spotA.intensity=0;
+   if(LIVE3D.spotB)LIVE3D.spotB.intensity=0;
+   if(LIVE3D.halfGlowA)LIVE3D.halfGlowA.material.opacity=0;
+   if(LIVE3D.halfGlowB)LIVE3D.halfGlowB.material.opacity=0;
+  }
  }
  data.items.forEach(it=>{
   const ac=LIVE3D.actors.get(it.key);if(!ac)return;
@@ -3295,6 +3409,12 @@ function renderLive3DFrame(nowMs){
   else{
    ac.root.position.x+=(it.x-ac.root.position.x)*0.18;
    ac.root.position.z+=(it.z-ac.root.position.z)*0.18;
+  }
+  if(isStage3D&&!data.winner){
+   const onServSide=it.team===data.servingTeam;
+   ac.bodyMat.color.setHex(ac.isB?(onServSide?0xc41d46:(it.isReceiver?0x8a1532:0x4a0c1d)):(onServSide?0x116cc2:(it.isReceiver?0x0c4b88:0x07294a)));
+  }else{
+   ac.bodyMat.color.setHex(ac.isB?0xb0193d:0x0e5ca8);
   }
   ac.figInner.rotation.y=it.onLeftHalf?(it.z>0?-0.16:0.14):(Math.PI+(it.z>0?0.16:-0.14));
   ac.figInner.position.y=it.isServer?(Math.abs(Math.sin(t*3.2))*0.06):0;
@@ -3314,16 +3434,17 @@ function renderLive3DFrame(nowMs){
    ac.rimMat.uniforms.uIntensity.value=0.45;
   }else{
    ac.ring.visible=false;
-   ac.rimMat.uniforms.uIntensity.value=it.eliteRank===1?0.55:0;
-   if(it.eliteRank===1)ac.rimMat.uniforms.uRimColor.value.setHex(0xffd84a);
+   const eCol=it.eliteRank===1?0xffd84a:it.eliteRank===2?0x9ad8ff:it.eliteRank===3?0xff9448:0;
+   ac.rimMat.uniforms.uIntensity.value=eCol?0.55:0;
+   if(eCol)ac.rimMat.uniforms.uRimColor.value.setHex(eCol);
   }
   // Project floating HTML nameplate cleanly above each 3D figurine's head (nudge front-row tags slightly outward & clamp inside card)
-  const outDist=LIVE3D.modalOpen?0.34:0.16;
+  const outDist=(LIVE3D.modalOpen||isStage3D)?0.34:0.16;
   const tagOutX=ac.root.position.z>0?(ac.root.position.x<0?-outDist:outDist):0;
-  const tagCrownY=(LIVE3D.modalOpen?2.30:2.24)+(it.eliteRank?0.08:0);
+  const tagCrownY=((LIVE3D.modalOpen||isStage3D)?2.30:2.24)+(it.eliteRank?0.08:0);
   LIVE3D.projVec.set(ac.root.position.x+tagOutX,ac.root.position.y+tagCrownY,ac.root.position.z);
   LIVE3D.projVec.project(cam);
-  const padX=LIVE3D.modalOpen?56:42;
+  const padX=(LIVE3D.modalOpen||isStage3D)?56:42;
   const px=Math.max(padX,Math.min(rect.width-padX,(LIVE3D.projVec.x*0.5+0.5)*rect.width));
   const py=Math.max(20,(-LIVE3D.projVec.y*0.5+0.5)*rect.height);
   ac.tag.style.left=`${px.toFixed(1)}px`;
@@ -3361,7 +3482,7 @@ let notchResizeObs=null;
 function syncNotchedScoreboardFrames(){
  const board=$('board'),pA=$('panel-a'),pB=$('panel-b'),card=$('live-pos-mini-card'),wrap=$('single-court-wrap');
  if(!board||!pA||!pB)return;
- const active=!document.body.classList.contains('remote-mode')&&window.innerWidth>=820&&window.innerHeight>=560&&wrap&&!wrap.classList.contains('hidden');
+ const active=!document.body.classList.contains('remote-mode')&&!document.body.classList.contains('stage3d-mode')&&window.innerWidth>=820&&window.innerHeight>=560&&wrap&&!wrap.classList.contains('hidden');
  board.classList.toggle('is-notched',!!active);
  if(!active||!card){
   pA.style.clipPath='';pA.style.webkitClipPath='';
@@ -3415,6 +3536,10 @@ function renderLivePositionDock(state){
  const hint=$('live-pos-call-hint');
  if(hint){
   hint.textContent=pos.winner?'🏆 本局已分勝負':`● ${pos.server.name} ➔ ${pos.receiver.name}`;
+ }
+ const stagePill=$('stage3d-call-pill');
+ if(stagePill){
+  stagePill.textContent=pos.winner?'🏆 本局已分勝負':`● 報分 ${callCode}  ·  ${pos.server.name} 發球 ➔ ${pos.receiver.name} 接發`;
  }
  // Sync referee callout readout in remote-controls (Offense : Defense : Server#)
  const refCode=$('ref-callout-code'),refSub=$('ref-callout-sub');
@@ -3503,7 +3628,7 @@ function renderOverviewGrid(s){
   const ctx=s.mode!=='standard'?(c.matchContext||evaluateMatchContext(s,c.courtSlots)):null;
   const rankMap=ptsMode?(ctx?.eliteRanks?normalizeTopRankMap(s,ctx.eliteRanks):liveRankMap):new Map();
   const fc=computeLiveForecast(s,c,ctx);
-  const headForecast=fc?.visible?`<span class="forecast-strip ov-forecast"><span class="forecast-tag ${fc.isEven?'even':fc.isLive?'live':''}">${fc.label}</span><span class="forecast-meter"><span class="forecast-pct pct-a ${fc.probA>fc.probB?'fav':''}">藍 ${fc.probA}%</span><span class="forecast-bar"><span class="forecast-fill-a" style="width:${fc.probA}%"></span><span class="forecast-fill-b" style="width:${fc.probB}%"></span></span><span class="forecast-pct pct-b ${fc.probB>fc.probA?'fav':''}">${fc.probB}% 紅</span></span></span>`:'';
+  const headForecast=fc?.visible?`<span class="forecast-strip ov-forecast"><span class="forecast-tag ${fc.isEven?'even':fc.isLive?'live':''}">${fc.label}</span><span class="forecast-meter"><span class="forecast-pct pct-a ${fc.probA>fc.probB?'fav':''}">藍 ${fc.probA}%</span><span class="forecast-bar"><span class="forecast-fill-a" style="width:${fc.probA}%"></span>${fc.probA>0&&fc.probA<100?'<span class="forecast-junction"></span>':''}<span class="forecast-fill-b"></span></span><span class="forecast-pct pct-b ${fc.probB>fc.probA?'fav':''}">${fc.probB}% 紅</span></span></span>`:'';
   const badgeA=ptsMode&&ctx?.teamA?.label?`<span class="challenge-badge ${ctx.teamA.type||'bonus5'}">${escapeHtml(ctx.teamA.label)}</span>`:'';
   const badgeB=ptsMode&&ctx?.teamB?.label?`<span class="challenge-badge ${ctx.teamB.type||'bonus5'}">${escapeHtml(ctx.teamB.label)}</span>`:'';
   const lamps=(activeFlag)=>`<div class="ov-lamps"><span class="ov-lamp ${activeFlag?'lit':''}"></span><span class="ov-lamp ${activeFlag&&c.serverNumber>=2?'lit':''}"></span></div>`;
@@ -3557,8 +3682,7 @@ function render(s,speak=false){
  $('name-a').innerHTML=formatLedPlayersHtml(s,c.courtSlots?.slice(0,2),c.teamAName||'藍隊',rankMap);
  $('name-b').innerHTML=formatLedPlayersHtml(s,c.courtSlots?.slice(2,4),c.teamBName||'紅隊',rankMap);
  for(const k of ['A','B']){const e=$('score-'+k.toLowerCase()),v=c['score'+k];if(e.textContent!==String(v)){e.textContent=v;e.classList.remove('bump');clearTimeout(e._bumpTimer);void e.offsetWidth;e.classList.add('bump');e._bumpTimer=setTimeout(()=>e.classList.remove('bump'),280)}}
- const sets=Array.isArray(c.setHistory)?c.setHistory:[];
- $('set-history-list').innerHTML=sets.map((g,i)=>`<div class="set-chip"><span>G${i+1}</span>${g.scoreA}-${g.scoreB}</div>`).join('')+`<div class="set-chip current"><span>NOW</span>GAME ${sets.length+1}</div>`;
+ if($('set-history-list')){const sets=Array.isArray(c.setHistory)?c.setHistory:[];$('set-history-list').innerHTML=sets.map((g,i)=>`<div class="set-chip"><span>G${i+1}</span>${g.scoreA}-${g.scoreB}</div>`).join('')+`<div class="set-chip current"><span>NOW</span>GAME ${sets.length+1}</div>`;}
  for(const k of ['A','B']){const active=c.servingTeam===k,low=k.toLowerCase();$('panel-'+low).classList.toggle('serving',active);$('serve-ind-'+low).setAttribute('aria-label',active?`第 ${c.serverNumber} 發`:'接發球');$('serve-lamp-'+low+'1').classList.toggle('lit',active);$('serve-lamp-'+low+'2').classList.toggle('lit',active&&c.serverNumber>=2);const pill=$('serve-pill-'+low);if(pill)pill.textContent=`SERVING · 第 ${c.serverNumber} 發`;const seq=$('serve-seq-'+low);if(seq)seq.textContent=c.serverNumber>=2?'2ND SERVE':'1ST SERVE';}
  renderLivePositionDock(s);
  const isA=c.servingTeam==='A',offName=isA?(c.teamAName||'藍隊'):(c.teamBName||'紅隊'),hasHistory=Array.isArray(c.history)&&c.history.length>0;
