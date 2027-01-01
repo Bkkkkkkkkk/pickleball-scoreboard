@@ -3244,6 +3244,7 @@ function setViewMode(mode){
  $('btn-stage3d')?.classList.toggle('active',m==='stage3d');
  $('btn-remote')?.classList.toggle('active',m==='remote');
  mountLive3DToStage();
+ if(currentState)renderLivePositionDock(currentState);
  syncNotchedScoreboardFrames();
  renderLive3DFrame(performance.now());
  startLive3DLoop();
@@ -4124,7 +4125,8 @@ function pauseLive3DCourt(){
 function renderLivePositionDock(state){
  const dock=$('live-pos-dock');if(!dock)return;
  const c=getCourtObj(state);
- const pos=computeCourtServePositions(state,c,isSwapped);
+ const dockSwapped=document.body.classList.contains('remote-mode')?!isSwapped:isSwapped;
+ const pos=computeCourtServePositions(state,c,dockSwapped);
  LIVE3D.lastPosData=pos;
  const offScore=pos.servingTeam==='A'?pos.scoreA:pos.scoreB;
  const defScore=pos.servingTeam==='A'?pos.scoreB:pos.scoreA;
