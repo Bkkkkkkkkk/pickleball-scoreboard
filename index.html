@@ -973,7 +973,7 @@ body.stage3d-mode .stage3d-bottom-hud{display:flex;align-items:center;gap:8px;po
   inset:0;
   z-index:1;
   pointer-events:none;
-  background:radial-gradient(ellipse 68% 58% at 50% 52%,rgba(4,9,16,.78) 0%,rgba(4,9,16,.44) 56%,rgba(4,9,16,.14) 100%);
+  background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(4,8,14,.52) 0%,rgba(4,8,14,.24) 60%,rgba(4,8,14,.42) 100%);
 }
 .victory-overlay > :not(.pb-shader-layer){position:relative;z-index:2}
 .rank-reveal{isolation:isolate}
@@ -1030,9 +1030,11 @@ header{
 #btn-display,#btn-stage3d,#btn-remote{
   border-radius:0;
   margin-left:-1px;
-  background:rgba(11,18,27,.9);
+  background:rgba(11,18,27,.92);
+  color:#dce8f3;
   border-color:rgba(102,130,156,.38);
   padding:8px 12px;
+  transition:transform .12s ease,filter .14s ease;
 }
 #btn-display{border-radius:9px 0 0 9px;margin-left:0}
 #btn-remote{border-radius:0 9px 9px 0;margin-right:7px}
@@ -1464,6 +1466,17 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 .modal-card,.club-scroll,.stats-table,.roster-list,.rank-list{
   scrollbar-width:thin;
   scrollbar-color:rgba(116,148,176,.45) transparent;
+}
+
+/* Tablet landscape (e.g. iPad 1024x768 / 1180x820) compact header so scoreboard gets maximum room */
+@media(min-width:769px) and (max-width:1280px){
+  header{padding:6px 10px;gap:6px}
+  .room-badge{padding:3px 8px;font-size:11.5px;gap:6px}
+  .header-actions{gap:4px}
+  .header-actions button{padding:6px 8px;font-size:11.5px}
+  #btn-display,#btn-stage3d,#btn-remote{padding:6px 10px}
+  #btn-remote{margin-right:4px}
+  #btn-events-header{margin-left:2px}
 }
 
 /* Mobile portrait compact segmented header & Podium layout fixes */
@@ -6388,9 +6401,9 @@ cleanupExpiredRooms();
         return { key: 'podium-special', kind: 'mesh', targetEl: podium };
       }
       if (podium.classList.contains('champ-lit')) {
-        return { key: 'podium-champ', kind: 'godrays', targetEl: podium };
+        return { key: 'podium-champ', kind: 'mesh', targetEl: podium };
       }
-      return { key: 'podium-base', kind: 'godrays', targetEl: podium };
+      return { key: 'podium-base', kind: 'mesh', targetEl: podium };
     }
 
     // 2. Victory Overlay
@@ -6398,7 +6411,7 @@ cleanupExpiredRooms();
     if (isVisible(victory)) {
       const side = detectVictorySide();
       victory.dataset.winnerSide = side;
-      return { key: `victory-${side}`, kind: 'godrays', targetEl: victory, side };
+      return { key: `victory-${side}`, kind: 'grain', targetEl: victory, side };
     }
 
     // 3. Match Reveal & Strong-Rival (強強對決)
@@ -6480,106 +6493,87 @@ cleanupExpiredRooms();
 
       case 'podium-base':
         return {
-          fragmentShader: lib.godRaysFragmentShader,
-          speed: 0.44,
-          maxPixels: 480000,
+          fragmentShader: lib.meshGradientFragmentShader,
+          speed: 0.24,
+          maxPixels: 460000,
           uniforms: {
-            u_colorBack: c('#050911'),
-            u_colorBloom: c('#28466b'),
-            u_colors: ['#ffd96699', '#38bdf866', '#e6f4ff99', '#c9ef3644'].map(c),
-            u_colorsCount: 4,
-            u_density: 0.34,
-            u_spotty: 0.26,
-            u_midSize: 0.2,
-            u_midIntensity: 0.34,
-            u_intensity: 0.56,
-            u_bloom: 0.34,
-            u_noiseTexture: noiseTex,
-            ...sizingUniforms({ offsetY: -0.7, scale: 1.08 }),
+            u_colors: ['#04070d', '#0b1524', '#162436', '#241d11', '#060a12'].map(c),
+            u_colorsCount: 5,
+            u_distortion: 0.55,
+            u_swirl: 0.16,
+            u_grainMixer: 0.12,
+            u_grainOverlay: 0.1,
+            ...sizingUniforms({ scale: 1.08 }),
           },
         };
 
       case 'podium-champ':
         return {
-          fragmentShader: lib.godRaysFragmentShader,
-          speed: 0.74,
-          maxPixels: 480000,
+          fragmentShader: lib.meshGradientFragmentShader,
+          speed: 0.3,
+          maxPixels: 460000,
           uniforms: {
-            u_colorBack: c('#06080f'),
-            u_colorBloom: c('#d89c22'),
-            u_colors: ['#ffe270dd', '#fff4ccdd', '#d2ff1688', '#ff9424aa'].map(c),
-            u_colorsCount: 4,
-            u_density: 0.4,
-            u_spotty: 0.24,
-            u_midSize: 0.24,
-            u_midIntensity: 0.48,
-            u_intensity: 0.78,
-            u_bloom: 0.45,
-            u_noiseTexture: noiseTex,
-            ...sizingUniforms({ offsetY: -0.68, scale: 1.1 }),
+            u_colors: ['#05070c', '#121821', '#3b2b0d', '#8c6820', '#090d15'].map(c),
+            u_colorsCount: 5,
+            u_distortion: 0.62,
+            u_swirl: 0.2,
+            u_grainMixer: 0.14,
+            u_grainOverlay: 0.1,
+            ...sizingUniforms({ scale: 1.08 }),
           },
         };
 
       case 'victory-a':
         return {
-          fragmentShader: lib.godRaysFragmentShader,
-          speed: 0.76,
-          maxPixels: 480000,
+          fragmentShader: lib.grainGradientFragmentShader,
+          speed: 0.34,
+          maxPixels: 460000,
           uniforms: {
-            u_colorBack: c('#040a14'),
-            u_colorBloom: c('#0e76b8'),
-            u_colors: ['#1da8e0cc', '#7ce6ffcc', '#ffd659aa', '#cbeeffbb'].map(c),
-            u_colorsCount: 4,
-            u_density: 0.38,
-            u_spotty: 0.25,
-            u_midSize: 0.22,
-            u_midIntensity: 0.36,
-            u_intensity: 0.72,
-            u_bloom: 0.34,
+            u_colorBack: c('#040810'),
+            u_colors: ['#0b3c5c', '#147eb0', '#2b2410'].map(c),
+            u_colorsCount: 3,
+            u_softness: 0.86,
+            u_intensity: 0.42,
+            u_noise: 0.32,
+            u_shape: lib.GrainGradientShapes.blob,
             u_noiseTexture: noiseTex,
-            ...sizingUniforms({ offsetY: -0.64, scale: 1.1 }),
+            ...sizingUniforms({ scale: 1.15 }),
           },
         };
 
       case 'victory-b':
         return {
-          fragmentShader: lib.godRaysFragmentShader,
-          speed: 0.76,
-          maxPixels: 480000,
+          fragmentShader: lib.grainGradientFragmentShader,
+          speed: 0.34,
+          maxPixels: 460000,
           uniforms: {
-            u_colorBack: c('#11050b'),
-            u_colorBloom: c('#a81a3c'),
-            u_colors: ['#e8385ecc', '#ff8aa4cc', '#ffd659aa', '#ffdce4bb'].map(c),
-            u_colorsCount: 4,
-            u_density: 0.38,
-            u_spotty: 0.25,
-            u_midSize: 0.22,
-            u_midIntensity: 0.36,
-            u_intensity: 0.72,
-            u_bloom: 0.34,
+            u_colorBack: c('#0b0408'),
+            u_colors: ['#541024', '#a82246', '#2b2410'].map(c),
+            u_colorsCount: 3,
+            u_softness: 0.86,
+            u_intensity: 0.42,
+            u_noise: 0.32,
+            u_shape: lib.GrainGradientShapes.blob,
             u_noiseTexture: noiseTex,
-            ...sizingUniforms({ offsetY: -0.64, scale: 1.1 }),
+            ...sizingUniforms({ scale: 1.15 }),
           },
         };
 
       case 'victory-gold':
         return {
-          fragmentShader: lib.godRaysFragmentShader,
-          speed: 0.74,
-          maxPixels: 480000,
+          fragmentShader: lib.grainGradientFragmentShader,
+          speed: 0.32,
+          maxPixels: 460000,
           uniforms: {
-            u_colorBack: c('#060910'),
-            u_colorBloom: c('#b88416'),
-            u_colors: ['#ffdc5ecc', '#d2ff1699', '#fff4c8bb', '#ff8f24aa'].map(c),
-            u_colorsCount: 4,
-            u_density: 0.38,
-            u_spotty: 0.25,
-            u_midSize: 0.22,
-            u_midIntensity: 0.36,
-            u_intensity: 0.72,
-            u_bloom: 0.36,
+            u_colorBack: c('#05080f'),
+            u_colors: ['#3d2d0d', '#7a5a18', '#152436'].map(c),
+            u_colorsCount: 3,
+            u_softness: 0.86,
+            u_intensity: 0.42,
+            u_noise: 0.32,
+            u_shape: lib.GrainGradientShapes.blob,
             u_noiseTexture: noiseTex,
-            ...sizingUniforms({ offsetY: -0.64, scale: 1.1 }),
+            ...sizingUniforms({ scale: 1.15 }),
           },
         };
 
@@ -6807,7 +6801,7 @@ cleanupExpiredRooms();
     loading = true;
     try {
       const mod = await import(CDN_URL);
-      if (mod && mod.ShaderMount && mod.godRaysFragmentShader && mod.pulsingBorderFragmentShader) {
+      if (mod && mod.ShaderMount && mod.meshGradientFragmentShader && mod.grainGradientFragmentShader && mod.pulsingBorderFragmentShader) {
         lib = mod;
         scheduleSync();
       } else {
