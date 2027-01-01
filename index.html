@@ -973,7 +973,7 @@ body.stage3d-mode .stage3d-bottom-hud{display:flex;align-items:center;gap:8px;po
   inset:0;
   z-index:1;
   pointer-events:none;
-  background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(4,8,14,.52) 0%,rgba(4,8,14,.24) 60%,rgba(4,8,14,.42) 100%);
+  background:radial-gradient(ellipse 64% 52% at 50% 50%,rgba(4,8,14,.74) 0%,rgba(4,8,14,.34) 58%,rgba(4,8,14,.18) 100%);
 }
 .victory-overlay > :not(.pb-shader-layer){position:relative;z-index:2}
 .rank-reveal{isolation:isolate}
@@ -1185,8 +1185,18 @@ header{
   0%{transform:translateX(-140%) skewX(-22deg)}
   38%,100%{transform:translateX(260%) skewX(-22deg)}
 }
+.podium-reveal > .pb-shader-layer.is-ready{
+  opacity:.58;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.32) 0%,#000 32%,#000 88%,rgba(0,0,0,.55) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.32) 0%,#000 32%,#000 88%,rgba(0,0,0,.55) 100%);
+}
+.victory-overlay > .pb-shader-layer.is-ready{
+  opacity:.62;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,#000 38%,#000 92%,rgba(0,0,0,.7) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,#000 38%,#000 92%,rgba(0,0,0,.7) 100%);
+}
 .victory-overlay{
-  background:radial-gradient(ellipse 78% 60% at 50% 28%,#132033 0%,#060b12 62%,#03060a 100%);
+  background:#05080f;
   gap:16px;
 }
 .victory-overlay[data-winner-side="a"]{
@@ -6394,24 +6404,24 @@ cleanupExpiredRooms();
   function resolveDesiredScene() {
     if (document.hidden) return null;
 
-    // 1. Podium Ceremony (highest priority)
+    // 1. Podium Ceremony & Special Honors -> Crisp 4x4 LED Dithering Wave
     const podium = $id('podium-reveal');
     if (isVisible(podium)) {
       if (podium.classList.contains('phase-special')) {
-        return { key: 'podium-special', kind: 'mesh', targetEl: podium };
+        return { key: 'podium-special', kind: 'dithering', targetEl: podium };
       }
       if (podium.classList.contains('champ-lit')) {
-        return { key: 'podium-champ', kind: 'mesh', targetEl: podium };
+        return { key: 'podium-champ', kind: 'dithering', targetEl: podium };
       }
-      return { key: 'podium-base', kind: 'mesh', targetEl: podium };
+      return { key: 'podium-base', kind: 'dithering', targetEl: podium };
     }
 
-    // 2. Victory Overlay
+    // 2. Victory Overlay -> Auto-Tinted 4x4 LED Dithering Wave
     const victory = $id('victory-overlay');
     if (isVisible(victory)) {
       const side = detectVictorySide();
       victory.dataset.winnerSide = side;
-      return { key: `victory-${side}`, kind: 'grain', targetEl: victory, side };
+      return { key: `victory-${side}`, kind: 'dithering', targetEl: victory, side };
     }
 
     // 3. Match Reveal & Strong-Rival (強強對決)
@@ -6477,103 +6487,91 @@ cleanupExpiredRooms();
     switch (scene.key) {
       case 'podium-special':
         return {
-          fragmentShader: lib.meshGradientFragmentShader,
-          speed: 0.4,
-          maxPixels: 460000,
+          fragmentShader: lib.ditheringFragmentShader,
+          speed: 0.42,
+          maxPixels: 500000,
           uniforms: {
-            u_colors: ['#070512', '#241240', '#5b2b96', '#d8a63c', '#0d1628'].map(c),
-            u_colorsCount: 5,
-            u_distortion: 0.7,
-            u_swirl: 0.26,
-            u_grainMixer: 0.08,
-            u_grainOverlay: 0.08,
-            ...sizingUniforms({ scale: 1.05 }),
+            u_colorBack: c('#05080f'),
+            u_colorFront: c('#8f5ef0'),
+            u_shape: lib.DitheringShapes.wave,
+            u_type: lib.DitheringTypes['4x4'],
+            u_pxSize: 3,
+            ...sizingUniforms({ scale: 0.95, offsetY: 0.1 }),
           },
         };
 
       case 'podium-base':
         return {
-          fragmentShader: lib.meshGradientFragmentShader,
-          speed: 0.24,
-          maxPixels: 460000,
+          fragmentShader: lib.ditheringFragmentShader,
+          speed: 0.36,
+          maxPixels: 500000,
           uniforms: {
-            u_colors: ['#04070d', '#0b1524', '#162436', '#241d11', '#060a12'].map(c),
-            u_colorsCount: 5,
-            u_distortion: 0.55,
-            u_swirl: 0.16,
-            u_grainMixer: 0.12,
-            u_grainOverlay: 0.1,
-            ...sizingUniforms({ scale: 1.08 }),
+            u_colorBack: c('#05080f'),
+            u_colorFront: c('#33608a'),
+            u_shape: lib.DitheringShapes.wave,
+            u_type: lib.DitheringTypes['4x4'],
+            u_pxSize: 3,
+            ...sizingUniforms({ scale: 0.95, offsetY: 0.12 }),
           },
         };
 
       case 'podium-champ':
         return {
-          fragmentShader: lib.meshGradientFragmentShader,
-          speed: 0.3,
-          maxPixels: 460000,
+          fragmentShader: lib.ditheringFragmentShader,
+          speed: 0.46,
+          maxPixels: 500000,
           uniforms: {
-            u_colors: ['#05070c', '#121821', '#3b2b0d', '#8c6820', '#090d15'].map(c),
-            u_colorsCount: 5,
-            u_distortion: 0.62,
-            u_swirl: 0.2,
-            u_grainMixer: 0.14,
-            u_grainOverlay: 0.1,
-            ...sizingUniforms({ scale: 1.08 }),
+            u_colorBack: c('#05080f'),
+            u_colorFront: c('#d8ac34'),
+            u_shape: lib.DitheringShapes.wave,
+            u_type: lib.DitheringTypes['4x4'],
+            u_pxSize: 3,
+            ...sizingUniforms({ scale: 0.95, offsetY: 0.12 }),
           },
         };
 
       case 'victory-a':
         return {
-          fragmentShader: lib.grainGradientFragmentShader,
-          speed: 0.34,
-          maxPixels: 460000,
+          fragmentShader: lib.ditheringFragmentShader,
+          speed: 0.48,
+          maxPixels: 500000,
           uniforms: {
-            u_colorBack: c('#040810'),
-            u_colors: ['#0b3c5c', '#147eb0', '#2b2410'].map(c),
-            u_colorsCount: 3,
-            u_softness: 0.86,
-            u_intensity: 0.42,
-            u_noise: 0.32,
-            u_shape: lib.GrainGradientShapes.blob,
-            u_noiseTexture: noiseTex,
-            ...sizingUniforms({ scale: 1.15 }),
+            u_colorBack: c('#040911'),
+            u_colorFront: c('#24b5e7'),
+            u_shape: lib.DitheringShapes.wave,
+            u_type: lib.DitheringTypes['4x4'],
+            u_pxSize: 3,
+            ...sizingUniforms({ scale: 0.98, offsetY: 0.12 }),
           },
         };
 
       case 'victory-b':
         return {
-          fragmentShader: lib.grainGradientFragmentShader,
-          speed: 0.34,
-          maxPixels: 460000,
+          fragmentShader: lib.ditheringFragmentShader,
+          speed: 0.48,
+          maxPixels: 500000,
           uniforms: {
-            u_colorBack: c('#0b0408'),
-            u_colors: ['#541024', '#a82246', '#2b2410'].map(c),
-            u_colorsCount: 3,
-            u_softness: 0.86,
-            u_intensity: 0.42,
-            u_noise: 0.32,
-            u_shape: lib.GrainGradientShapes.blob,
-            u_noiseTexture: noiseTex,
-            ...sizingUniforms({ scale: 1.15 }),
+            u_colorBack: c('#0d0509'),
+            u_colorFront: c('#ee4d6b'),
+            u_shape: lib.DitheringShapes.wave,
+            u_type: lib.DitheringTypes['4x4'],
+            u_pxSize: 3,
+            ...sizingUniforms({ scale: 0.98, offsetY: 0.12 }),
           },
         };
 
       case 'victory-gold':
         return {
-          fragmentShader: lib.grainGradientFragmentShader,
-          speed: 0.32,
-          maxPixels: 460000,
+          fragmentShader: lib.ditheringFragmentShader,
+          speed: 0.46,
+          maxPixels: 500000,
           uniforms: {
             u_colorBack: c('#05080f'),
-            u_colors: ['#3d2d0d', '#7a5a18', '#152436'].map(c),
-            u_colorsCount: 3,
-            u_softness: 0.86,
-            u_intensity: 0.42,
-            u_noise: 0.32,
-            u_shape: lib.GrainGradientShapes.blob,
-            u_noiseTexture: noiseTex,
-            ...sizingUniforms({ scale: 1.15 }),
+            u_colorFront: c('#d8ac34'),
+            u_shape: lib.DitheringShapes.wave,
+            u_type: lib.DitheringTypes['4x4'],
+            u_pxSize: 3,
+            ...sizingUniforms({ scale: 0.98, offsetY: 0.12 }),
           },
         };
 
@@ -6801,7 +6799,7 @@ cleanupExpiredRooms();
     loading = true;
     try {
       const mod = await import(CDN_URL);
-      if (mod && mod.ShaderMount && mod.meshGradientFragmentShader && mod.grainGradientFragmentShader && mod.pulsingBorderFragmentShader) {
+      if (mod && mod.ShaderMount && mod.ditheringFragmentShader && mod.meshGradientFragmentShader && mod.grainGradientFragmentShader && mod.pulsingBorderFragmentShader) {
         lib = mod;
         scheduleSync();
       } else {
