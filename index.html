@@ -927,6 +927,569 @@ body.stage3d-mode .stage3d-bottom-hud{display:flex;align-items:center;gap:8px;po
  .ref-callout-code{font-size:clamp(28px,8.5vw,38px)}
 }
 </style>
+
+<style id="pb-pro-ui-upgrade">
+/* ============================================================================
+   COURTSIDE BROADCAST PRO + PAPER SHADERS VISUAL UPGRADE
+   100% visual-only layer — ZERO changes to original app logic, IDs, or flows.
+   ============================================================================ */
+
+/* --- 0. Shared Shader Host Layer & Stacking Safety --- */
+.pb-shader-layer{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  border-radius:inherit;
+  opacity:0;
+  transition:opacity .48s cubic-bezier(.16,.84,.24,1);
+}
+.pb-shader-layer.is-ready{opacity:1}
+.pb-shader-layer canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  pointer-events:none!important;
+}
+
+/* Serving panel shader sits at z-index:-1 inside .led-side (which has isolation:isolate),
+   so it paints above .led-side's background and below .led-info / .led-score-box / .serve-indicator
+   WITHOUT changing .led-info's positioning (preserves stage3d-mode & LED serve-indicator layout 100%). */
+.led-side > .pb-shader-layer{
+  z-index:-1;
+  opacity:0;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 92% 96% at 50% 50%,#000 45%,rgba(0,0,0,.32) 100%);
+  mask-image:radial-gradient(ellipse 92% 96% at 50% 50%,#000 45%,rgba(0,0,0,.32) 100%);
+}
+.led-side > .pb-shader-layer.is-ready{opacity:.42}
+
+/* Ensure overlay contents always render above z-index:0 shader backdrops */
+.victory-overlay{isolation:isolate}
+.victory-overlay::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:radial-gradient(ellipse 68% 58% at 50% 52%,rgba(4,9,16,.78) 0%,rgba(4,9,16,.44) 56%,rgba(4,9,16,.14) 100%);
+}
+.victory-overlay > :not(.pb-shader-layer){position:relative;z-index:2}
+.rank-reveal{isolation:isolate}
+.rank-reveal > .rank-shell{position:relative;z-index:2}
+.draw-reveal > .draw-shell{position:relative;z-index:2}
+.modal-overlay{isolation:isolate}
+.modal-overlay > .modal-card{position:relative;z-index:2}
+
+/* --- 1. Broadcast Header & Segmented Mode Bar --- */
+header{
+  background:linear-gradient(180deg,rgba(16,25,36,.92) 0%,rgba(9,15,23,.96) 100%);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(112,146,178,.22);
+  box-shadow:0 8px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);
+  padding:9px 14px;
+  gap:10px;
+}
+.room-badge{
+  background:rgba(8,14,22,.72);
+  border:1px solid rgba(98,128,158,.28);
+  border-radius:999px;
+  padding:4px 10px 4px 11px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  gap:8px;
+}
+.room-badge .btn-room-tool{
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11px;
+  background:rgba(28,46,64,.85);
+  border-color:rgba(104,154,196,.35);
+}
+.header-actions{
+  align-items:center;
+  gap:5px;
+}
+.header-actions button{
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(28,41,54,.9),rgba(17,26,36,.94));
+  border:1px solid rgba(92,118,142,.34);
+  color:#dce8f3;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.35);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .12s ease,box-shadow .16s ease;
+}
+.header-actions button:hover{
+  background:linear-gradient(180deg,rgba(39,57,75,.95),rgba(23,35,48,.96));
+  border-color:rgba(142,182,216,.55);
+  color:#ffffff;
+}
+.header-actions button:active{transform:translateY(1px)}
+
+/* Segmented Mode Switcher styling for the 3 primary view buttons without moving DOM */
+#btn-display,#btn-stage3d,#btn-remote{
+  border-radius:0;
+  margin-left:-1px;
+  background:rgba(11,18,27,.9);
+  border-color:rgba(102,130,156,.38);
+  padding:8px 12px;
+}
+#btn-display{border-radius:9px 0 0 9px;margin-left:0}
+#btn-remote{border-radius:0 9px 9px 0;margin-right:7px}
+#btn-display.active,#btn-stage3d.active,#btn-remote.active{
+  position:relative;
+  z-index:2;
+  background:linear-gradient(180deg,#d8ff3b 0%,#b8e214 100%);
+  color:#0c1400;
+  border-color:#e2ff6e;
+  box-shadow:0 0 18px rgba(201,239,54,.35),inset 0 1px 0 rgba(255,255,255,.55);
+}
+#btn-events-header{
+  margin-left:5px;
+  border-color:rgba(56,189,248,.42);
+  background:linear-gradient(180deg,rgba(19,48,68,.9),rgba(11,29,44,.95));
+  color:#ccf0ff;
+}
+#btn-events-header:hover{
+  border-color:rgba(98,212,255,.72);
+  background:linear-gradient(180deg,rgba(25,64,90,.95),rgba(15,38,58,.96));
+}
+#btn-leave-room{
+  margin-left:4px;
+  background:linear-gradient(180deg,rgba(88,26,42,.9),rgba(58,15,27,.94));
+  border-color:rgba(218,74,104,.45);
+  color:#ffd0da;
+}
+#btn-leave-room:hover{
+  background:linear-gradient(180deg,rgba(114,32,52,.95),rgba(76,20,35,.96));
+  border-color:rgba(255,104,132,.72);
+}
+
+/* --- 2. Main LED Stadium Scoreboard Polish --- */
+.led-stadium-wrap{
+  background:
+    radial-gradient(ellipse 85% 55% at 50% -18%,rgba(34,84,122,.22),transparent 65%),
+    radial-gradient(ellipse 50% 45% at 15% 100%,rgba(19,186,255,.07),transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 100%,rgba(238,82,106,.07),transparent 60%),
+    #05080d;
+}
+.led-top-strip{
+  border:1px solid rgba(110,140,168,.28);
+  border-bottom:0;
+  border-radius:12px 12px 0 0;
+  background:linear-gradient(180deg,rgba(26,38,50,.94),rgba(13,20,29,.96));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11);
+}
+.led-ribbon{
+  border:1px solid rgba(116,146,174,.34);
+  border-top-color:rgba(164,194,220,.38);
+  border-bottom-color:rgba(44,58,72,.65);
+  border-radius:0 0 14px 14px;
+  box-shadow:
+    0 24px 60px rgba(0,0,0,.72),
+    0 0 0 1px rgba(255,255,255,.03),
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 0 36px rgba(0,0,0,.65);
+}
+.forecast-strip{
+  background:rgba(7,13,21,.74);
+  border:1px solid rgba(98,130,158,.28);
+  border-radius:999px;
+  padding:4px 11px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.forecast-bar{
+  border-radius:999px;
+  overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.65);
+}
+.serve-active-pill{
+  background:linear-gradient(180deg,#e0ff54 0%,#bde612 100%);
+  box-shadow:0 0 22px rgba(201,239,54,.65),0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.btn-player-stats{
+  border-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.35);
+  transition:filter .15s,transform .12s,border-color .15s;
+}
+.btn-player-stats:hover{filter:brightness(1.12)}
+
+/* --- 3. Referee Remote Controls Polish --- */
+.remote-controls{
+  background:linear-gradient(180deg,rgba(14,22,32,.97),rgba(8,13,20,.99));
+  border-top:1px solid rgba(112,144,174,.28);
+  box-shadow:0 -12px 32px rgba(0,0,0,.45);
+}
+.ctrl-active-box{
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.ctrl-active-box.serving-a{
+  border-color:rgba(56,204,255,.65);
+  background:linear-gradient(180deg,rgba(16,44,64,.92),rgba(9,21,34,.96));
+  box-shadow:0 0 28px rgba(36,181,231,.18),0 12px 28px rgba(0,0,0,.44),inset 0 1px 0 rgba(142,232,255,.22);
+}
+.ctrl-active-box.serving-b{
+  border-color:rgba(255,86,120,.68);
+  background:linear-gradient(180deg,rgba(56,19,32,.92),rgba(24,10,17,.96));
+  box-shadow:0 0 28px rgba(238,82,106,.2),0 12px 28px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,168,186,.22);
+}
+.ref-callout-bar{
+  background:rgba(5,10,17,.65);
+  border:1px solid rgba(120,152,182,.22);
+  border-radius:10px;
+  padding:8px 12px;
+}
+.ref-callout-code{
+  letter-spacing:.06em;
+  text-shadow:0 0 18px rgba(210,255,22,.42);
+}
+.btn-score-a{
+  background:linear-gradient(180deg,#1da4d6 0%,#0d6e96 100%);
+  border:1px solid rgba(120,224,255,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 18px rgba(13,110,150,.38),0 2px 0 #06384d;
+  border-radius:11px;
+}
+.btn-score-b{
+  background:linear-gradient(180deg,#e04868 0%,#9e233f 100%);
+  border:1px solid rgba(255,154,174,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 18px rgba(158,35,63,.38),0 2px 0 #531120;
+  border-radius:11px;
+}
+.btn-fault{
+  background:linear-gradient(180deg,#f5c757 0%,#cb9222 100%);
+  border:1px solid rgba(255,238,176,.55);
+  color:#191202;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 6px 18px rgba(203,146,34,.28),0 2px 0 #6b4b0c;
+  border-radius:11px;
+}
+.util-row .btn-util{
+  border-radius:9px;
+  background:linear-gradient(180deg,rgba(24,35,47,.9),rgba(14,22,31,.94));
+  border-color:rgba(92,118,142,.34);
+}
+.util-row button[onclick*="confirmReset"]{
+  background:linear-gradient(180deg,rgba(62,22,34,.85),rgba(38,13,21,.92));
+  border-color:rgba(196,68,96,.42);
+  color:#ffc8d4;
+}
+
+/* --- 4. VICTORY OVERLAY — High-Contrast Championship GodRays Celebration --- */
+@keyframes pbTrophyFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-8px) scale(1.04)}
+}
+@keyframes pbBtnShimmer{
+  0%{transform:translateX(-140%) skewX(-22deg)}
+  38%,100%{transform:translateX(260%) skewX(-22deg)}
+}
+.victory-overlay{
+  background:radial-gradient(ellipse 78% 60% at 50% 28%,#132033 0%,#060b12 62%,#03060a 100%);
+  gap:16px;
+}
+.victory-overlay[data-winner-side="a"]{
+  background:radial-gradient(ellipse 78% 60% at 50% 28%,#0d2b40 0%,#050b14 62%,#03060a 100%);
+}
+.victory-overlay[data-winner-side="b"]{
+  background:radial-gradient(ellipse 78% 60% at 50% 28%,#3a1020 0%,#10070d 62%,#060408 100%);
+}
+.victory-overlay .trophy{
+  width:116px;
+  height:116px;
+  display:grid;
+  place-items:center;
+  font-size:64px;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 28%,rgba(255,240,170,.24),rgba(255,196,46,.1) 52%,rgba(8,14,22,.74) 100%);
+  border:1.5px solid rgba(255,222,102,.62);
+  box-shadow:
+    0 0 0 10px rgba(255,212,71,.07),
+    0 0 46px rgba(255,204,54,.4),
+    0 20px 44px rgba(0,0,0,.68),
+    inset 0 2px 10px rgba(255,250,214,.32);
+  animation:pbTrophyFloat 2.8s ease-in-out infinite;
+}
+.victory-overlay[data-winner-side="a"] .trophy{
+  border-color:rgba(106,220,255,.72);
+  box-shadow:0 0 0 10px rgba(36,181,231,.09),0 0 50px rgba(36,181,231,.46),0 20px 44px rgba(0,0,0,.68),inset 0 2px 12px rgba(204,244,255,.32);
+}
+.victory-overlay[data-winner-side="b"] .trophy{
+  border-color:rgba(255,116,144,.72);
+  box-shadow:0 0 0 10px rgba(255,71,105,.09),0 0 50px rgba(255,71,105,.46),0 20px 44px rgba(0,0,0,.68),inset 0 2px 12px rgba(255,214,224,.32);
+}
+.victory-title{
+  font-size:clamp(30px,6.4vw,56px);
+  letter-spacing:.02em;
+  color:#fff8dc;
+  text-shadow:
+    0 3px 0 rgba(0,0,0,.65),
+    0 8px 26px rgba(0,0,0,.92),
+    0 0 26px rgba(255,206,54,.55);
+}
+.victory-overlay[data-winner-side="a"] .victory-title{
+  color:#f4fcff;
+  text-shadow:
+    0 3px 0 rgba(0,18,32,.75),
+    0 8px 28px rgba(0,0,0,.94),
+    0 0 26px rgba(36,181,231,.72);
+}
+.victory-overlay[data-winner-side="b"] .victory-title{
+  color:#fff5f7;
+  text-shadow:
+    0 3px 0 rgba(38,4,14,.78),
+    0 8px 28px rgba(0,0,0,.94),
+    0 0 26px rgba(255,71,105,.76);
+}
+.victory-sub{
+  padding:8px 18px;
+  border-radius:999px;
+  background:rgba(7,14,24,.78);
+  border:1px solid rgba(176,204,230,.32);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  font-size:clamp(14px,2.2vw,18px);
+  font-weight:700;
+  color:#eef6ff;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);
+}
+.victory-sub:empty{display:none}
+.victory-primary-btn{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,#ffe578 0%,#ebb62c 62%,#cf9614 100%)!important;
+  box-shadow:0 14px 36px rgba(242,193,52,.38),0 0 0 1px rgba(255,244,186,.65),inset 0 1px 0 rgba(255,255,255,.7)!important;
+  transition:transform .14s ease,filter .16s ease,box-shadow .16s ease;
+}
+.victory-primary-btn::after{
+  content:"";
+  position:absolute;
+  inset:-10% auto -10% 0;
+  width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  pointer-events:none;
+  animation:pbBtnShimmer 3.2s ease-in-out infinite;
+}
+.victory-primary-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.victory-secondary-row button{
+  background:rgba(12,22,34,.84);
+  border:1px solid rgba(126,156,184,.42);
+  border-radius:10px;
+  padding:9px 14px;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+.victory-secondary-row button:hover{
+  background:rgba(24,40,58,.94);
+  border-color:rgba(168,200,228,.65);
+  transform:translateY(-1px);
+}
+
+/* --- 5. FINAL PODIUM & SPECIAL HONORS — Grand Prix Broadcast Glass --- */
+.podium-reveal{
+  background:radial-gradient(ellipse at 50% 16%,#152436 0%,#070c14 58%,#03060b 100%);
+}
+.podium-checkered-bar{
+  opacity:.5;
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+.podium-title{
+  background:linear-gradient(180deg,#ffffff 0%,#e3eef8 65%,#9fb7cc 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.78));
+}
+.podium-reveal.champ-lit .podium-title{
+  background:linear-gradient(180deg,#ffffff 0%,#fff2b2 48%,#f2ba32 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(255,212,71,.36));
+}
+.podium-subtitle{color:#dce7f2;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.85)}
+.podium-btn{
+  background:rgba(12,21,32,.82);
+  border:1px solid rgba(124,154,184,.4);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:9px;
+  transition:background .16s,border-color .16s,transform .12s;
+}
+.podium-btn:hover{transform:translateY(-1px)}
+.podium-card{
+  background:linear-gradient(180deg,rgba(19,31,45,.82),rgba(10,17,27,.92));
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:16px 16px 0 0;
+  border-color:rgba(130,162,192,.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 22px 48px rgba(0,0,0,.58);
+}
+.podium-slot.p1.revealed .podium-card{
+  background:linear-gradient(180deg,rgba(56,42,14,.8) 0%,rgba(22,19,12,.9) 55%,rgba(12,15,22,.94) 100%);
+  border-color:rgba(255,218,92,.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255,248,200,.45),
+    0 0 42px rgba(255,208,64,.3),
+    0 24px 56px rgba(0,0,0,.68);
+}
+.podium-slot.p2.revealed .podium-card{
+  background:linear-gradient(180deg,rgba(32,46,62,.8) 0%,rgba(13,20,30,.92) 100%);
+  border-color:rgba(186,216,242,.62);
+  box-shadow:inset 0 1px 0 rgba(235,246,255,.32),0 0 28px rgba(168,208,242,.18),0 20px 44px rgba(0,0,0,.6);
+}
+.podium-slot.p3.revealed .podium-card{
+  background:linear-gradient(180deg,rgba(48,30,20,.8) 0%,rgba(17,14,15,.92) 100%);
+  border-color:rgba(226,154,104,.58);
+  box-shadow:inset 0 1px 0 rgba(255,216,184,.28),0 0 26px rgba(226,142,84,.18),0 20px 44px rgba(0,0,0,.6);
+}
+.podium-step{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 -2px 20px rgba(0,0,0,.45);
+}
+.special-card{
+  background:linear-gradient(180deg,rgba(20,28,44,.78),rgba(10,14,24,.9));
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:16px;
+  border-color:rgba(156,144,210,.34);
+}
+.special-card.award-close.revealed:not(.vacant){
+  background:linear-gradient(180deg,rgba(14,44,68,.8),rgba(9,20,34,.9));
+}
+.special-card.award-elite.revealed:not(.vacant){
+  background:linear-gradient(180deg,rgba(62,18,36,.82),rgba(22,12,22,.9));
+}
+.special-card.award-upset.revealed:not(.vacant){
+  background:linear-gradient(180deg,rgba(36,52,18,.8),rgba(14,22,14,.9));
+}
+
+/* --- 6. STRONG-RIVAL (強強對決) & NEXT MATCH REVEAL --- */
+.match-reveal-team{
+  background:linear-gradient(180deg,rgba(14,28,44,.82),rgba(7,14,24,.9));
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(72,172,228,.38);
+  border-radius:11px;
+  box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.match-reveal-team.team-b{
+  background:linear-gradient(180deg,rgba(44,16,28,.82),rgba(16,8,15,.9));
+  border-color:rgba(244,96,128,.4);
+}
+.match-reveal-skip,.draw-skip,.rank-skip{
+  background:rgba(12,22,34,.84);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:10px;
+}
+
+/* Strong-Rival (.elite-encounter) cinematic clash enhancements */
+.match-reveal.elite-encounter{
+  background:radial-gradient(ellipse at 50% 42%,#220812 0%,#0a0409 58%,#040206 100%);
+}
+.match-reveal.elite-encounter .match-reveal-heading{
+  background:linear-gradient(180deg,#ffffff 0%,#ffd8a8 44%,#ff4568 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(0,0,0,.86)) drop-shadow(0 0 28px rgba(255,48,84,.52));
+}
+.match-reveal.elite-encounter .match-reveal-kicker{
+  color:#ffb4c2;
+  text-shadow:0 0 16px rgba(255,64,96,.65);
+}
+.match-reveal.elite-encounter .match-reveal-team{
+  border-color:rgba(255,96,122,.56);
+  box-shadow:0 0 28px rgba(255,46,84,.22),0 16px 38px rgba(0,0,0,.64),inset 0 1px 0 rgba(255,212,220,.2);
+}
+.match-reveal.elite-encounter .match-reveal-team.team-a{
+  border-color:rgba(86,204,255,.58);
+  box-shadow:0 0 28px rgba(36,181,231,.22),0 16px 38px rgba(0,0,0,.64),inset 0 1px 0 rgba(204,242,255,.22);
+}
+.match-reveal.elite-encounter .match-reveal-edge-glow{
+  opacity:.52;
+  mix-blend-mode:screen;
+}
+
+/* --- 7. RANK REVEAL & DRAW REVEAL Frosted Glass --- */
+.rank-row{
+  background:rgba(14,24,36,.82);
+  border-radius:9px;
+}
+.rank-row.rank-winner{
+  background:rgba(22,40,28,.88);
+}
+.draw-focus{
+  background:rgba(13,24,36,.82);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:10px;
+  border-color:rgba(116,154,186,.42);
+}
+
+/* --- 8. Unified Modern Glass Design System for All Modals --- */
+.modal-overlay{
+  background:rgba(4,8,15,.82);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.modal-card{
+  background:linear-gradient(180deg,rgba(19,30,44,.94),rgba(10,17,27,.97));
+  border:1px solid rgba(114,148,178,.32);
+  border-radius:20px;
+  box-shadow:0 32px 86px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.lobby-section,.mode-option,.stats-row,.roster-item,.career-row,.session-card{
+  background:rgba(8,15,25,.76);
+  border-color:rgba(94,124,154,.3);
+  border-radius:12px;
+}
+.mode-option{transition:border-color .16s,background .16s,transform .12s}
+.mode-option:hover{border-color:rgba(148,186,218,.52)}
+.mode-option.selected{
+  border-color:var(--lime);
+  background:linear-gradient(180deg,rgba(28,48,38,.9),rgba(16,30,26,.92));
+  box-shadow:0 0 22px rgba(201,239,54,.14);
+}
+input[type=text],input[type=number],input[type=url],select,textarea{
+  background:rgba(6,13,22,.86);
+  border:1px solid rgba(98,132,164,.38);
+  border-radius:10px;
+  transition:border-color .16s,box-shadow .16s;
+}
+input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:focus,textarea:focus{
+  border-color:var(--lime);
+  box-shadow:0 0 0 3px rgba(201,239,54,.16);
+}
+.btn-primary{
+  border-radius:11px;
+  background:linear-gradient(180deg,#ffe066 0%,#e5b126 100%);
+  box-shadow:0 8px 22px rgba(229,177,38,.28),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:filter .15s,transform .12s;
+}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-primary:active{transform:translateY(1px)}
+
+/* Slim dark scrollbars inside modals & lists */
+.modal-card,.club-scroll,.stats-table,.roster-list,.rank-list{
+  scrollbar-width:thin;
+  scrollbar-color:rgba(116,148,176,.45) transparent;
+}
+
+/* Mobile portrait compact segmented header tuning */
+@media(max-width:768px) and (orientation:portrait){
+  header{padding:7px 9px;gap:6px}
+  .room-badge{padding:3px 8px;font-size:11px}
+  #btn-display,#btn-stage3d,#btn-remote{padding:7px 9px}
+  #btn-remote{margin-right:3px}
+  #btn-events-header,#btn-leave-room{margin-left:0}
+  .victory-overlay .trophy{width:92px;height:92px;font-size:50px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .pb-shader-layer{display:none!important}
+  .victory-overlay .trophy,.victory-primary-btn::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <button class="restore-header-btn" onclick="toggleHeaderHidden(false)">☰ 工具列</button>
@@ -5740,4 +6303,549 @@ initEventsOnLoad();
 // 注意：此清理流程沿用原始設計，正式部署前應將跨房間清理移至可信任後端。
 cleanupExpiredRooms();
 </script>
+
+<script type="module" id="pb-paper-shaders-upgrade">
+/* ============================================================================
+   PAPER SHADERS (@paper-design/shaders@0.0.84) ORCHESTRATOR
+   - Strictly visual-only, zero mutations to app state or business logic.
+   - Single-active-shader priority manager (max 1 WebGL2 context at any time)
+     so Three.js 3D court contexts are never starved & mobile GPU stays cool.
+   - Graceful fallback to enhanced CSS if offline, reduced-motion, or no WebGL2.
+   ============================================================================ */
+(function initPaperShadersUpgrade() {
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $id = (id) => document.getElementById(id);
+
+  // Detect winning side read-only from existing DOM so Victory screen matches team color
+  function detectVictorySide() {
+    const titleText = ($id('victory-title')?.textContent || '').trim();
+    const nameA = ($id('name-a')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const nameB = ($id('name-b')?.textContent || '').replace(/\s+/g, ' ').trim();
+    if (nameA && titleText.includes(nameA) && (!nameB || !titleText.includes(nameB))) return 'a';
+    if (nameB && titleText.includes(nameB) && (!nameA || !titleText.includes(nameA))) return 'b';
+    const scoreA = parseInt($id('score-a')?.textContent || '', 10);
+    const scoreB = parseInt($id('score-b')?.textContent || '', 10);
+    if (!Number.isNaN(scoreA) && !Number.isNaN(scoreB) && scoreA !== scoreB) {
+      return scoreA > scoreB ? 'a' : 'b';
+    }
+    return 'gold';
+  }
+
+  function syncVictoryAccentAttribute() {
+    const ov = $id('victory-overlay');
+    if (!ov || ov.classList.contains('hidden')) return;
+    ov.dataset.winnerSide = detectVictorySide();
+  }
+
+  syncVictoryAccentAttribute();
+
+  if (reducedMotion) {
+    const vOv = $id('victory-overlay');
+    const vTitle = $id('victory-title');
+    if (vOv) new MutationObserver(syncVictoryAccentAttribute).observe(vOv, { attributes: true, attributeFilter: ['class'] });
+    if (vTitle) new MutationObserver(syncVictoryAccentAttribute).observe(vTitle, { childList: true, characterData: true, subtree: true });
+    return;
+  }
+
+  const CDN_URL = 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.84/dist/index.js';
+  let lib = null;
+  let loading = false;
+  let loadFailed = false;
+  let active = null; // { key, kind, targetEl, hostEl, mount, speed }
+  let rafSync = 0;
+
+  function isVisible(el) {
+    if (!el || el.classList.contains('hidden')) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden';
+  }
+
+  function hasAnyBlockingModal() {
+    const modals = document.querySelectorAll('.modal-overlay');
+    for (const m of modals) {
+      if (m.id !== 'lobby-modal' && isVisible(m)) return true;
+    }
+    return false;
+  }
+
+  function resolveDesiredScene() {
+    if (document.hidden) return null;
+
+    // 1. Podium Ceremony (highest priority)
+    const podium = $id('podium-reveal');
+    if (isVisible(podium)) {
+      if (podium.classList.contains('phase-special')) {
+        return { key: 'podium-special', kind: 'mesh', targetEl: podium };
+      }
+      if (podium.classList.contains('champ-lit')) {
+        return { key: 'podium-champ', kind: 'godrays', targetEl: podium };
+      }
+      return { key: 'podium-base', kind: 'godrays', targetEl: podium };
+    }
+
+    // 2. Victory Overlay
+    const victory = $id('victory-overlay');
+    if (isVisible(victory)) {
+      const side = detectVictorySide();
+      victory.dataset.winnerSide = side;
+      return { key: `victory-${side}`, kind: 'godrays', targetEl: victory, side };
+    }
+
+    // 3. Match Reveal & Strong-Rival (強強對決)
+    const matchReveal = $id('match-reveal');
+    if (isVisible(matchReveal)) {
+      if (matchReveal.classList.contains('elite-encounter')) {
+        return { key: 'match-elite', kind: 'pulsing-border', targetEl: matchReveal };
+      }
+      return { key: 'match-normal', kind: 'mesh', targetEl: matchReveal };
+    }
+
+    // 4. Official Draw Ceremony
+    const drawReveal = $id('draw-reveal');
+    if (isVisible(drawReveal)) {
+      return { key: 'draw-ceremony', kind: 'grain', targetEl: drawReveal };
+    }
+
+    // 5. Courtside Rankings Battle
+    const rankReveal = $id('rank-reveal');
+    if (isVisible(rankReveal)) {
+      return { key: 'rank-battle', kind: 'grain', targetEl: rankReveal };
+    }
+
+    // 6. Lobby Modal
+    const lobby = $id('lobby-modal');
+    if (isVisible(lobby)) {
+      return { key: 'lobby-backdrop', kind: 'mesh', targetEl: lobby };
+    }
+
+    // 7. Main LED Scoreboard Serving Side Aura (skipped in 3D Stage mode or when other modals open)
+    if (!document.body.classList.contains('stage3d-mode') && !hasAnyBlockingModal()) {
+      const panelA = $id('panel-a');
+      const panelB = $id('panel-b');
+      if (panelA && panelA.classList.contains('serving') && isVisible(panelA)) {
+        return { key: 'serve-a', kind: 'grain', targetEl: panelA };
+      }
+      if (panelB && panelB.classList.contains('serving') && isVisible(panelB)) {
+        return { key: 'serve-b', kind: 'grain', targetEl: panelB };
+      }
+    }
+
+    return null;
+  }
+
+  function sizingUniforms(overrides = {}) {
+    return {
+      u_fit: lib.ShaderFitOptions[overrides.fit || 'cover'],
+      u_scale: overrides.scale ?? 1,
+      u_rotation: overrides.rotation ?? 0,
+      u_originX: overrides.originX ?? 0.5,
+      u_originY: overrides.originY ?? 0.5,
+      u_offsetX: overrides.offsetX ?? 0,
+      u_offsetY: overrides.offsetY ?? 0,
+      u_worldWidth: 0,
+      u_worldHeight: 0,
+    };
+  }
+
+  function buildShaderConfig(scene) {
+    const c = (hex) => lib.getShaderColorFromString(hex);
+    const noiseTex = lib.getShaderNoiseTexture();
+
+    switch (scene.key) {
+      case 'podium-special':
+        return {
+          fragmentShader: lib.meshGradientFragmentShader,
+          speed: 0.4,
+          maxPixels: 460000,
+          uniforms: {
+            u_colors: ['#070512', '#241240', '#5b2b96', '#d8a63c', '#0d1628'].map(c),
+            u_colorsCount: 5,
+            u_distortion: 0.7,
+            u_swirl: 0.26,
+            u_grainMixer: 0.08,
+            u_grainOverlay: 0.08,
+            ...sizingUniforms({ scale: 1.05 }),
+          },
+        };
+
+      case 'podium-base':
+        return {
+          fragmentShader: lib.godRaysFragmentShader,
+          speed: 0.44,
+          maxPixels: 480000,
+          uniforms: {
+            u_colorBack: c('#050911'),
+            u_colorBloom: c('#28466b'),
+            u_colors: ['#ffd96699', '#38bdf866', '#e6f4ff99', '#c9ef3644'].map(c),
+            u_colorsCount: 4,
+            u_density: 0.34,
+            u_spotty: 0.26,
+            u_midSize: 0.2,
+            u_midIntensity: 0.34,
+            u_intensity: 0.56,
+            u_bloom: 0.34,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ offsetY: -0.7, scale: 1.08 }),
+          },
+        };
+
+      case 'podium-champ':
+        return {
+          fragmentShader: lib.godRaysFragmentShader,
+          speed: 0.74,
+          maxPixels: 480000,
+          uniforms: {
+            u_colorBack: c('#06080f'),
+            u_colorBloom: c('#d89c22'),
+            u_colors: ['#ffe270dd', '#fff4ccdd', '#d2ff1688', '#ff9424aa'].map(c),
+            u_colorsCount: 4,
+            u_density: 0.4,
+            u_spotty: 0.24,
+            u_midSize: 0.24,
+            u_midIntensity: 0.48,
+            u_intensity: 0.78,
+            u_bloom: 0.45,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ offsetY: -0.68, scale: 1.1 }),
+          },
+        };
+
+      case 'victory-a':
+        return {
+          fragmentShader: lib.godRaysFragmentShader,
+          speed: 0.76,
+          maxPixels: 480000,
+          uniforms: {
+            u_colorBack: c('#040a14'),
+            u_colorBloom: c('#0e76b8'),
+            u_colors: ['#1da8e0cc', '#7ce6ffcc', '#ffd659aa', '#cbeeffbb'].map(c),
+            u_colorsCount: 4,
+            u_density: 0.38,
+            u_spotty: 0.25,
+            u_midSize: 0.22,
+            u_midIntensity: 0.36,
+            u_intensity: 0.72,
+            u_bloom: 0.34,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ offsetY: -0.64, scale: 1.1 }),
+          },
+        };
+
+      case 'victory-b':
+        return {
+          fragmentShader: lib.godRaysFragmentShader,
+          speed: 0.76,
+          maxPixels: 480000,
+          uniforms: {
+            u_colorBack: c('#11050b'),
+            u_colorBloom: c('#a81a3c'),
+            u_colors: ['#e8385ecc', '#ff8aa4cc', '#ffd659aa', '#ffdce4bb'].map(c),
+            u_colorsCount: 4,
+            u_density: 0.38,
+            u_spotty: 0.25,
+            u_midSize: 0.22,
+            u_midIntensity: 0.36,
+            u_intensity: 0.72,
+            u_bloom: 0.34,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ offsetY: -0.64, scale: 1.1 }),
+          },
+        };
+
+      case 'victory-gold':
+        return {
+          fragmentShader: lib.godRaysFragmentShader,
+          speed: 0.74,
+          maxPixels: 480000,
+          uniforms: {
+            u_colorBack: c('#060910'),
+            u_colorBloom: c('#b88416'),
+            u_colors: ['#ffdc5ecc', '#d2ff1699', '#fff4c8bb', '#ff8f24aa'].map(c),
+            u_colorsCount: 4,
+            u_density: 0.38,
+            u_spotty: 0.25,
+            u_midSize: 0.22,
+            u_midIntensity: 0.36,
+            u_intensity: 0.72,
+            u_bloom: 0.36,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ offsetY: -0.64, scale: 1.1 }),
+          },
+        };
+
+      case 'match-elite':
+        return {
+          fragmentShader: lib.pulsingBorderFragmentShader,
+          speed: 1.05,
+          maxPixels: 480000,
+          uniforms: {
+            u_colorBack: c('#090308'),
+            u_colors: ['#e6193c', '#ff5a1f', '#d99a1e', '#b80f38', '#1498d8'].map(c),
+            u_colorsCount: 5,
+            u_roundness: 0.04,
+            u_thickness: 0.044,
+            u_marginLeft: 0,
+            u_marginRight: 0,
+            u_marginTop: 0,
+            u_marginBottom: 0,
+            u_aspectRatio: lib.PulsingBorderAspectRatios.auto,
+            u_softness: 0.82,
+            u_intensity: 0.58,
+            u_bloom: 0.36,
+            u_spots: 5,
+            u_spotSize: 0.48,
+            u_pulse: 0.38,
+            u_smoke: 0.48,
+            u_smokeSize: 1.3,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ fit: 'none', scale: 1 }),
+          },
+        };
+
+      case 'match-normal':
+        return {
+          fragmentShader: lib.meshGradientFragmentShader,
+          speed: 0.4,
+          maxPixels: 440000,
+          uniforms: {
+            u_colors: ['#060b14', '#0d2b46', '#2b1020', '#0a1929'].map(c),
+            u_colorsCount: 4,
+            u_distortion: 0.68,
+            u_swirl: 0.24,
+            u_grainMixer: 0.06,
+            u_grainOverlay: 0.06,
+            ...sizingUniforms({ scale: 1.05 }),
+          },
+        };
+
+      case 'draw-ceremony':
+        return {
+          fragmentShader: lib.grainGradientFragmentShader,
+          speed: 0.48,
+          maxPixels: 440000,
+          uniforms: {
+            u_colorBack: c('#050a12'),
+            u_colors: ['#0d4568', '#1f5a32', '#172c44'].map(c),
+            u_colorsCount: 3,
+            u_softness: 0.72,
+            u_intensity: 0.45,
+            u_noise: 0.26,
+            u_shape: lib.GrainGradientShapes.ripple,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ scale: 0.85 }),
+          },
+        };
+
+      case 'rank-battle':
+        return {
+          fragmentShader: lib.grainGradientFragmentShader,
+          speed: 0.34,
+          maxPixels: 440000,
+          uniforms: {
+            u_colorBack: c('#050910'),
+            u_colors: ['#10314a', '#1b3d24', '#0c1c2e'].map(c),
+            u_colorsCount: 3,
+            u_softness: 0.78,
+            u_intensity: 0.36,
+            u_noise: 0.22,
+            u_shape: lib.GrainGradientShapes.wave,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ scale: 1.05 }),
+          },
+        };
+
+      case 'lobby-backdrop':
+        return {
+          fragmentShader: lib.meshGradientFragmentShader,
+          speed: 0.28,
+          maxPixels: 420000,
+          uniforms: {
+            u_colors: ['#050a12', '#0b263d', '#240f1c', '#0b1e1f'].map(c),
+            u_colorsCount: 4,
+            u_distortion: 0.62,
+            u_swirl: 0.16,
+            u_grainMixer: 0.08,
+            u_grainOverlay: 0.08,
+            ...sizingUniforms({ scale: 1.05 }),
+          },
+        };
+
+      case 'serve-a':
+        return {
+          fragmentShader: lib.grainGradientFragmentShader,
+          speed: 0.32,
+          maxPixels: 240000,
+          uniforms: {
+            u_colorBack: c('#06121e'),
+            u_colors: ['#1498d8', '#38d6ff', '#0a3654'].map(c),
+            u_colorsCount: 3,
+            u_softness: 0.76,
+            u_intensity: 0.44,
+            u_noise: 0.24,
+            u_shape: lib.GrainGradientShapes.corners,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ scale: 1.1 }),
+          },
+        };
+
+      case 'serve-b':
+        return {
+          fragmentShader: lib.grainGradientFragmentShader,
+          speed: 0.32,
+          maxPixels: 240000,
+          uniforms: {
+            u_colorBack: c('#16080f'),
+            u_colors: ['#e03258', '#ff5e7e', '#4d1224'].map(c),
+            u_colorsCount: 3,
+            u_softness: 0.76,
+            u_intensity: 0.44,
+            u_noise: 0.24,
+            u_shape: lib.GrainGradientShapes.corners,
+            u_noiseTexture: noiseTex,
+            ...sizingUniforms({ scale: 1.1 }),
+          },
+        };
+
+      default:
+        return null;
+    }
+  }
+
+  function disposeActive() {
+    if (!active) return;
+    try { active.mount.dispose(); } catch (_) {}
+    try { active.hostEl.remove(); } catch (_) {}
+    active = null;
+  }
+
+  function applyScene() {
+    rafSync = 0;
+    syncVictoryAccentAttribute();
+    if (!lib) return;
+
+    const desired = resolveDesiredScene();
+    if (!desired) {
+      disposeActive();
+      return;
+    }
+
+    // Already running exact same scene on same element
+    if (active && active.key === desired.key && active.targetEl === desired.targetEl) {
+      return;
+    }
+
+    const cfg = buildShaderConfig(desired);
+    if (!cfg) {
+      disposeActive();
+      return;
+    }
+
+    // Smooth in-place uniform upgrade when same shader kind & element (e.g. podium-base -> podium-champ)
+    if (active && active.kind === desired.kind && active.targetEl === desired.targetEl) {
+      try {
+        active.mount.setUniforms(cfg.uniforms);
+        active.mount.setSpeed(cfg.speed);
+        active.key = desired.key;
+        return;
+      } catch (_) {
+        disposeActive();
+      }
+    }
+
+    disposeActive();
+
+    const hostEl = document.createElement('div');
+    hostEl.className = 'pb-shader-layer';
+    hostEl.setAttribute('aria-hidden', 'true');
+    desired.targetEl.appendChild(hostEl);
+
+    try {
+      const mount = new lib.ShaderMount(
+        hostEl,
+        cfg.fragmentShader,
+        cfg.uniforms,
+        { alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' },
+        cfg.speed,
+        0,
+        1,
+        cfg.maxPixels
+      );
+      active = {
+        key: desired.key,
+        kind: desired.kind,
+        targetEl: desired.targetEl,
+        hostEl,
+        mount,
+        speed: cfg.speed,
+      };
+      requestAnimationFrame(() => {
+        if (active && active.hostEl === hostEl) hostEl.classList.add('is-ready');
+      });
+    } catch (_) {
+      try { hostEl.remove(); } catch (__) {}
+      active = null;
+    }
+  }
+
+  function scheduleSync() {
+    if (rafSync) return;
+    rafSync = requestAnimationFrame(applyScene);
+  }
+
+  async function ensureLibrary() {
+    if (lib || loading || loadFailed) return;
+    loading = true;
+    try {
+      const mod = await import(CDN_URL);
+      if (mod && mod.ShaderMount && mod.godRaysFragmentShader && mod.pulsingBorderFragmentShader) {
+        lib = mod;
+        scheduleSync();
+      } else {
+        loadFailed = true;
+      }
+    } catch (_) {
+      loadFailed = true;
+    } finally {
+      loading = false;
+    }
+  }
+
+  // Watch relevant DOM class/text changes read-only (zero hooks into app JS)
+  const watchedIds = [
+    'podium-reveal',
+    'victory-overlay',
+    'match-reveal',
+    'draw-reveal',
+    'rank-reveal',
+    'lobby-modal',
+    'panel-a',
+    'panel-b',
+  ];
+
+  const obs = new MutationObserver(scheduleSync);
+  obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  for (const id of watchedIds) {
+    const el = $id(id);
+    if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach((m) => {
+    if (m.id !== 'lobby-modal') {
+      obs.observe(m, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
+
+  ['victory-title', 'score-a', 'score-b'].forEach((id) => {
+    const el = $id(id);
+    if (el) obs.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  document.addEventListener('visibilitychange', scheduleSync);
+  window.addEventListener('beforeunload', disposeActive);
+
+  ensureLibrary();
+})();
+</script>
+
 </body></html>
