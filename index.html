@@ -5319,7 +5319,7 @@ function computeCareerSummary(club=clubData){
    id:m.id,name:m.name,title:m.title||'',quote:m.quote||'',
    sessions:0,games:0,wins:0,losses:0,scoredGames:0,
    wGames:0,wWins:0,wScoredGames:0,wPointsGames:0,wTotalPoints:0,
-   wNormPF7:0,wNormPA7:0,sosWeightedSum:0,hasSmallSession:false,
+   wNormPF7:0,wNormPA7:0,sosWeightedSum:0,pwrWeightedSum:0,hasSmallSession:false,
    pointsGames:0,totalPoints:0,pointsFor:0,pointsAgainst:0,
    normPF7:0,normPA7:0,
    gold:0,officialGold:0,silver:0,bronze:0,upsetCount:0,beatEliteCount:0,closeLossCount:0,
@@ -5449,31 +5449,6 @@ function computeCareerSummary(club=clubData){
    stA.teammateLiftGames=liftGames;
   }
  });
- // Pass 1 baseline player strength for field-strength (SOS) calculation
- const baseRatingMap=new Map();
- let sumRatingW=0,sumRatingVal=0;
- rawList.forEach(st=>{
-  if(st.wGames<=0){baseRatingMap.set(st.id,0.5);return}
-  const br=st.wWins/st.wGames;
-  const bs=(st.wNormPF7+st.wNormPA7)>0?(st.wNormPF7/(st.wNormPF7+st.wNormPA7)):br;
-  const rawP=0.55*br+0.45*bs;
-  const rating=(rawP*st.wGames+0.5*3)/(st.wGames+3);
-  baseRatingMap.set(st.id,rating);
-  sumRatingW+=st.wGames;sumRatingVal+=rating*st.wGames;
- });
- const clubMeanRating=sumRatingW>0?(sumRatingVal/sumRatingW):0.5;
- // Pass 2 per-session strength of field (SOS)
- parsedSessions.forEach(({entries,sizeW})=>{
-  const playedE=entries.filter(e=>e.memberId&&map.has(e.memberId)&&(Number(e.games)||0)>0);
-  playedE.forEach(e=>{
-   const st=map.get(e.memberId);
-   const g=Number(e.games)||0;
-   const others=playedE.filter(o=>o.memberId!==e.memberId);
-   const othersMean=others.length?others.reduce((s,o)=>s+(baseRatingMap.get(o.memberId)??clubMeanRating),0)/others.length:clubMeanRating;
-   const sosFactor=Math.max(0.75,Math.min(1.25,1+(othersMean-clubMeanRating)*1.6));
-   st.sosWeightedSum+=sosFactor*(g*sizeW);
-  });
- });
  let sumWGames=0,sumWWins=0,sumWNormPF7=0,sumWNormPA7=0,sumWPtsGames=0,sumWTotalPts=0;
  rawList.forEach(st=>{
   if(st.wGames<=0)return;
@@ -5483,6 +5458,84 @@ function computeCareerSummary(club=clubData){
  const lgRate=sumWGames>0?Math.max(0.1,sumWWins/sumWGames):0.5;
  const lgShare=(sumWNormPF7+sumWNormPA7)>0?Math.max(0.1,sumWNormPF7/(sumWNormPF7+sumWNormPA7)):lgRate;
  const lgAvgPts=sumWPtsGames>0?(sumWTotalPts/sumWPtsGames):0;
+ // Multi-round iterative strength-of-field (SOS) calibration (8 damped rounds)
+ // Propagates true session strength across bridge players & multi-hop chains
+ const ratingMap=new Map();
+ rawList.forEach(st=>{
+  if(st.wGames<=0){ratingMap.set(st.id,0.5);return}
+  const br=st.wWins/st.wGames;
+  const bs=(st.wNormPF7+st.wNormPA7)>0?(st.wNormPF7/(st.wNormPF7+st.wNormPA7)):br;
+  const rawP=0.55*br+0.45*bs;
+  ratingMap.set(st.id,(rawP*st.wGames+0.5*3)/(st.wGames+3));
+ });
+ const centerRatings=rMap=>{
+  let wSum=0,vSum=0;
+  rawList.forEach(st=>{if(st.wGames>0){wSum+=st.wGames;vSum+=(rMap.get(st.id)??0.5)*st.wGames}});
+  const mean=wSum>0?vSum/wSum:0.5;
+  const shift=0.5-mean;
+  rawList.forEach(st=>{
+   if(st.wGames>0)rMap.set(st.id,Math.max(0.05,Math.min(0.95,(rMap.get(st.id)??0.5)+shift)));
+  });
+ };
+ centerRatings(ratingMap);
+ const SOS_SLOPE=1.8;
+ for(let iter=0;iter<8;iter++){
+  let wSum=0,vSum=0;
+  rawList.forEach(st=>{if(st.wGames>0){wSum+=st.wGames;vSum+=(ratingMap.get(st.id)??0.5)*st.wGames}});
+  const clubMean=wSum>0?vSum/wSum:0.5;
+  const adjSum=new Map();
+  parsedSessions.forEach(({entries,sizeW})=>{
+   const playedE=entries.filter(e=>e.memberId&&map.has(e.memberId)&&(Number(e.games)||0)>0);
+   playedE.forEach(e=>{
+    const g=Number(e.games)||0,w=Number(e.wins)||0,pf=Number(e.pointsFor)||0,pa=Number(e.pointsAgainst)||0;
+    const others=playedE.filter(o=>o.memberId!==e.memberId);
+    const othersMean=others.length?others.reduce((s,o)=>s+(ratingMap.get(o.memberId)??clubMean),0)/others.length:clubMean;
+    const sos=Math.max(0.75,Math.min(1.25,1+(othersMean-clubMean)*SOS_SLOPE));
+    const br=w/g;
+    const bs=(pf+pa)>0?pf/(pf+pa):br;
+    const perf=0.55*br+0.45*bs;
+    adjSum.set(e.memberId,(adjSum.get(e.memberId)||0)+perf*sos*(g*sizeW));
+   });
+  });
+  rawList.forEach(st=>{
+   if(st.wGames<=0)return;
+   const target=((adjSum.get(st.id)||0)+0.5*3)/(st.wGames+3);
+   const prev=ratingMap.get(st.id)??0.5;
+   ratingMap.set(st.id,0.45*prev+0.55*target);
+  });
+  centerRatings(ratingMap);
+ }
+ // Final pass: apply converged per-session SOS directly to each session's PWR+ index
+ let finalWSum=0,finalVSum=0;
+ rawList.forEach(st=>{if(st.wGames>0){finalWSum+=st.wGames;finalVSum+=(ratingMap.get(st.id)??0.5)*st.wGames}});
+ const finalClubMean=finalWSum>0?finalVSum/finalWSum:0.5;
+ parsedSessions.forEach(({ses,entries,sizeW})=>{
+  const isPts=ses.scoringMode==='points';
+  const playedE=entries.filter(e=>e.memberId&&map.has(e.memberId)&&(Number(e.games)||0)>0);
+  playedE.forEach(e=>{
+   const st=map.get(e.memberId);
+   const g=Number(e.games)||0,w=Number(e.wins)||0,pf=Number(e.pointsFor)||0,pa=Number(e.pointsAgainst)||0;
+   const wg=g*sizeW;
+   const others=playedE.filter(o=>o.memberId!==e.memberId);
+   const othersMean=others.length?others.reduce((s,o)=>s+(ratingMap.get(o.memberId)??finalClubMean),0)/others.length:finalClubMean;
+   const sosFactor=Math.max(0.75,Math.min(1.25,1+(othersMean-finalClubMean)*SOS_SLOPE));
+   const br=w/g;
+   const bs=(pf+pa)>0?pf/(pf+pa):br;
+   const usePts=isPts&&lgAvgPts>0;
+   const sessAvgPts=usePts?(Number(e.totalPoints)||0)/g:0;
+   const sessBaseIdx=usePts
+    ?100*(0.40*(br/lgRate)+0.35*(bs/lgShare)+0.25*(sessAvgPts/lgAvgPts))
+    :100*(0.55*(br/lgRate)+0.45*(bs/lgShare));
+   st.sosWeightedSum+=sosFactor*wg;
+   st.pwrWeightedSum+=(sessBaseIdx*sosFactor)*wg;
+  });
+ });
+ let pwrMeanNum=0,pwrMeanDen=0;
+ rawList.forEach(st=>{
+  if(st.wGames>0){pwrMeanNum+=st.pwrWeightedSum;pwrMeanDen+=st.wGames}
+ });
+ const pwrMean=pwrMeanDen>0?(pwrMeanNum/pwrMeanDen):100;
+ const pwrScale=pwrMean>0?(100/pwrMean):1;
  const summary=rawList.map(st=>{
   const rate=st.games?st.wins/st.games:-1;
   const wRate=st.wGames>0?st.wWins/st.wGames:-1;
@@ -5499,11 +5552,8 @@ function computeCareerSummary(club=clubData){
   const clutchDiff=(st.wGames>0&&expectedWinRate!==null)?(wRate-expectedWinRate):null;
   let opsPlus=null;
   if(st.wGames>0){
-   const usePts=st.wPointsGames>0&&lgAvgPts>0;
-   const rawIdx=(usePts
-    ?100*(0.40*(wRate/lgRate)+0.35*(pointShare/lgShare)+0.25*(wAvgPoints/lgAvgPts))
-    :100*(0.55*(wRate/lgRate)+0.45*(pointShare/lgShare)))*avgSos;
-   opsPlus=Math.round((rawIdx*st.wGames+100*2)/(st.wGames+2));
+   const centeredIdx=(st.pwrWeightedSum/st.wGames)*pwrScale;
+   opsPlus=Math.round((centeredIdx*st.wGames+100*2)/(st.wGames+2));
   }
   let improveDelta=null,improveEarlyPerf=null,improveRecentPerf=null,improveEarlyRate=null,improveRecentRate=null;
   if(st.sessionLogs.length>=2&&st.games>=3){
@@ -6151,7 +6201,7 @@ function renderClubHonorsTab(){
  const hData=computeClubHonors(clubData);
  const unlockedCnt=hData.awards.filter(a=>!a.vacant).length;
  const shareBarHtml=`<div class="honor-share-bar"><button type="button" class="honor-share-btn" onclick="shareHonorsLink()">🔗 分享榮耀殿堂連結</button><button type="button" class="honor-share-btn secondary" onclick="copyHonorsLineSummary()">💬 複製群組戰報</button></div>`;
- const guideHtml=`<button type="button" class="honor-guide-toggle" onclick="toggleHonorGuide()"><span>📖 稱號與 PWR+ 計算說明（已解鎖 ${unlockedCnt} / ${hData.awards.length} 項）</span><span>${honorGuideOpen?'收合 ▲':'展開 ▼'}</span></button>${honorGuideOpen?`<div class="honor-guide-body"><div style="margin-bottom:6px"><strong>📊 什麼是 PWR+（Power Index+｜匹克球綜合戰力指數）？</strong><br>致敬職棒 OPS+ 概念，以 <strong>100 為全團平均水準</strong>：<strong>110 以上</strong>代表頂尖王牌、<strong>100～109</strong> 高於全團平均。公式綜合「加權勝率 + 7 分制得失分占比 + 場均積分」，再乘上<strong>同場對手強度修正（SOS）</strong>並加入 2 場平滑修正避免單場樣本偏差。</div><div style="margin-bottom:6px"><strong>⚖️ 防刷分機制（人數權重 + 同場對手強度修正）：</strong><br>・<strong>人數權重</strong>：6 人以上球聚 × <strong>1.0</strong>、5 人局 × <strong>0.7</strong>、4 人小局 × <strong>0.5</strong>；且 <strong>🏆 冠軍王</strong>僅計入 6 人以上球聚奪冠。<br>・<strong>同場強度修正（SOS）</strong>：系統會比對當天同場其他球友的歷史平均戰力（範圍 0.75×～1.25×）——高手雲集的硬仗局表現會加分，一強三弱的小局則自動打折，防止少人局刷數據！</div><div style="margin-bottom:6px"><strong>📏 跨 5／7／11 分制公平換算（標準 7 分制）：</strong><br>比照棒球防禦率換算每 9 局，系統會自動依每次球聚設定的目標分數，將得失分統一換算為 <strong>標準 7 分制</strong>（× 7 ÷ 目標分）再計算得分王、防禦王、統治王、PWR+ 與預期勝率。</div><div style="margin-bottom:6px"><strong>🧲 關鍵先生 vs ☁️ 問天怎麼算？</strong><br>參考棒球畢達哥拉斯預期勝率（得分² ÷ (得分² + 失分²)）。實拿勝率超越預期最多即為 <strong>🧲 關鍵先生</strong>；預期勝率遠高於實拿勝率則獲封 <strong>☁️ 問天</strong>。</div><div style="margin-bottom:6px"><strong>📝 單場明細自動累計獎項（6 項）：</strong><br><strong>❤️‍🔥 強心臟</strong>（1分差／Deuce 勝）、<strong>🥒 醃黃瓜大師</strong>（完封對手 ≤ 1 分）、<strong>🔄 逆轉魔術師</strong>（落後 3 分以上翻盤）、<strong>🤝 黃金拍檔</strong>（兩人搭檔 ≥ 3 場勝率最高）、<strong>✨ 古亭妹</strong>（讓隊友勝率提升最多）與 <strong>☄️ 連勝怪獸</strong>（跨球聚最長連勝），皆會在往後每次存入球聚紀錄時自動記錄與累計。</div><div><strong>🎯 目前評選門檻：</strong>已累計 <strong>${hData.sessionCount} 次球聚</strong>。比例類獎項（MVP、勝率王、統治王、攻防王、關鍵先生、問天）門檻為 <strong>至少有效出賽 ${hData.minAwardGames} 場</strong>；累計類達標即上榜；進步、單日爆發與穩定發揮需出席 2 次以上球聚。</div></div>`:''}`;
+ const guideHtml=`<button type="button" class="honor-guide-toggle" onclick="toggleHonorGuide()"><span>📖 稱號與 PWR+ 計算說明（已解鎖 ${unlockedCnt} / ${hData.awards.length} 項）</span><span>${honorGuideOpen?'收合 ▲':'展開 ▼'}</span></button>${honorGuideOpen?`<div class="honor-guide-body"><div style="margin-bottom:6px"><strong>📊 什麼是 PWR+（Power Index+｜匹克球綜合戰力指數）？</strong><br>致敬職棒 OPS+ 概念，以 <strong>100 為全團平均水準</strong>：<strong>110 以上</strong>代表頂尖王牌、<strong>100～109</strong> 高於全團平均。系統針對<strong>每一場球聚單獨</strong>結合「勝率 + 7 分制得失分占比 + 場均積分」，乘上該場<strong>多輪迭代強度修正（SOS）</strong>並校正回全團平均 100，再加入 2 場平滑避免單場樣本偏差。</div><div style="margin-bottom:6px"><strong>⚖️ 防刷分機制（人數權重 + 8 輪迭代強度修正）：</strong><br>・<strong>人數權重</strong>：6 人以上球聚 × <strong>1.0</strong>、5 人局 × <strong>0.7</strong>、4 人小局 × <strong>0.5</strong>；且 <strong>🏆 冠軍王</strong>僅計入 6 人以上球聚奪冠。<br>・<strong>同場強度修正（SOS，8 輪迭代校正）</strong>：透過跨球聚的橋樑球友反覆校正各場強度（範圍 0.75×～1.25×）——在高手雲集的硬仗局贏球會加分，在輕鬆局或少人局刷數據則自動打折！</div><div style="margin-bottom:6px"><strong>📏 跨 5／7／11 分制公平換算（標準 7 分制）：</strong><br>比照棒球防禦率換算每 9 局，系統會自動依每次球聚設定的目標分數，將得失分統一換算為 <strong>標準 7 分制</strong>（× 7 ÷ 目標分）再計算得分王、防禦王、統治王、PWR+ 與預期勝率。</div><div style="margin-bottom:6px"><strong>🧲 關鍵先生 vs ☁️ 問天怎麼算？</strong><br>參考棒球畢達哥拉斯預期勝率（得分² ÷ (得分² + 失分²)）。實拿勝率超越預期最多即為 <strong>🧲 關鍵先生</strong>；預期勝率遠高於實拿勝率則獲封 <strong>☁️ 問天</strong>。</div><div style="margin-bottom:6px"><strong>📝 單場明細自動累計獎項（6 項）：</strong><br><strong>❤️‍🔥 強心臟</strong>（1分差／Deuce 勝）、<strong>🥒 醃黃瓜大師</strong>（完封對手 ≤ 1 分）、<strong>🔄 逆轉魔術師</strong>（落後 3 分以上翻盤）、<strong>🤝 黃金拍檔</strong>（兩人搭檔 ≥ 3 場勝率最高）、<strong>✨ 古亭妹</strong>（讓隊友勝率提升最多）與 <strong>☄️ 連勝怪獸</strong>（跨球聚最長連勝），皆會在往後每次存入球聚紀錄時自動記錄與累計。</div><div><strong>🎯 目前評選門檻：</strong>已累計 <strong>${hData.sessionCount} 次球聚</strong>。比例類獎項（MVP、勝率王、統治王、攻防王、關鍵先生、問天）門檻為 <strong>至少有效出賽 ${hData.minAwardGames} 場</strong>；累計類達標即上榜；進步、單日爆發與穩定發揮需出席 2 次以上球聚。</div></div>`:''}`;
  const emptyBanner=hData.sessionCount===0?`<div class="honor-guide-body" style="border-color:#446482;color:#d6e9fa">尚未存入球聚紀錄，先來預覽全團 ${hData.awards.length} 項榮耀稱號與解鎖條件！打完球聚後點「💾 存入紀錄」就會自動頒發。</div>`:'';
  const sectionsHtml=CLUB_HONOR_CATEGORIES.map(cat=>{
   const cards=hData.awards.filter(a=>a.cat===cat.key).map(a=>{
