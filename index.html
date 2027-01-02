@@ -1629,6 +1629,54 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 .ev-main-tab.poll-tab.active{background:linear-gradient(180deg,#24a7e3,#1683ba);border-color:#5cc8ff;color:#05141f}
 .ev-main-tab-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:900;background:rgba(255,255,255,.12);color:inherit}
 .ev-main-tab.active .ev-main-tab-cnt{background:rgba(0,0,0,.18)}
+.club-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.club-tab-btn{font-size:11.5px;padding:9px 4px;white-space:nowrap}
+@media(max-width:480px){
+  .club-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .club-tab-btn{font-size:12px;padding:8px 6px}
+}
+.ops-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font:900 12px 'Barlow Condensed','Noto Sans TC',sans-serif;letter-spacing:.03em;background:#132333;border:1px solid #355069;color:#d0e4f5;vertical-align:middle}
+.ops-badge.elite{background:linear-gradient(180deg,rgba(255,212,71,.24),rgba(191,134,19,.16));border-color:rgba(255,218,102,.72);color:#ffe999;box-shadow:0 0 10px rgba(255,212,71,.18)}
+.ops-badge.good{background:rgba(163,230,53,.15);border-color:rgba(182,240,74,.55);color:#e4ff9c}
+.honor-badge-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.honor-title-btn{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:900;border:1px solid rgba(255,212,71,.48);background:linear-gradient(180deg,rgba(255,212,71,.16),rgba(170,120,20,.1));color:#ffe99e;cursor:pointer;transition:transform .12s,filter .15s}
+.honor-title-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.honor-title-btn.cat-combat{border-color:rgba(244,63,94,.52);background:rgba(244,63,94,.14);color:#ffc4d0}
+.honor-title-btn.cat-growth{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.14);color:#c7efff}
+.honor-explain-box{background:linear-gradient(135deg,#122438,#0c1927);border:1px solid #4ca6dc;border-radius:10px;padding:11px 12px;margin-bottom:10px;font-size:12px;color:#d6ecfc;line-height:1.55;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.honor-explain-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.honor-explain-title{font-size:14px;font-weight:900;color:#ffe999}
+.honor-guide-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;border-radius:9px;border:1px solid #33506a;background:#0b1826;color:#cce3f6;font-size:12px;font-weight:900;margin-bottom:10px}
+.honor-guide-toggle>span:last-child{white-space:nowrap;flex-shrink:0}
+.honor-guide-toggle:hover{border-color:#5384ad;color:#fff}
+.honor-guide-body{background:#08121d;border:1px solid #2b445b;border-radius:9px;padding:11px 12px;margin-bottom:12px;font-size:11.5px;color:#b8cfe3;line-height:1.65}
+.honor-guide-body strong{color:#eaf5ff}
+.honor-sec-head{font-size:12px;font-weight:900;letter-spacing:.05em;color:#ffd980;margin:12px 0 8px;display:flex;align-items:center;gap:6px}
+.honor-sec-head:first-child{margin-top:0}
+.honor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.honor-grid{grid-template-columns:1fr}}
+.honor-card{background:linear-gradient(180deg,#0f1c2b,#09121c);border:1px solid #31485e;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden}
+.honor-card.cat-core{border-color:rgba(255,212,71,.42);background:linear-gradient(180deg,#1a1a12,#0b131d)}
+.honor-card.cat-combat{border-color:rgba(255,107,134,.38);background:linear-gradient(180deg,#1c1219,#0b121c)}
+.honor-card.cat-growth{border-color:rgba(56,189,248,.4);background:linear-gradient(180deg,#0e1e2e,#09121c)}
+.honor-card.vacant{opacity:.65;border-style:dashed}
+.honor-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.honor-kicker{font:800 9.5px 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#8ba6be;text-transform:uppercase}
+.honor-award-name{font-size:14px;font-weight:900;color:#f4f9fd;display:flex;align-items:center;gap:5px}
+.honor-title-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:900;background:rgba(255,212,71,.16);border:1px solid rgba(255,212,71,.45);color:#ffe999;white-space:nowrap}
+.honor-card.cat-combat .honor-title-pill{background:rgba(244,63,94,.16);border-color:rgba(255,107,134,.48);color:#ffc4d0}
+.honor-card.cat-growth .honor-title-pill{background:rgba(56,189,248,.16);border-color:rgba(106,216,255,.48);color:#c7efff}
+.honor-winner-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07)}
+.honor-winner-name{font-size:16px;font-weight:900;color:#fff}
+.honor-winner-val{font:900 16px 'Barlow Condensed','Noto Sans TC',sans-serif;color:var(--lime);white-space:nowrap}
+.honor-card.cat-core .honor-winner-val{color:#ffe47a}
+.honor-card.cat-growth .honor-winner-val{color:#7dd3fc}
+.honor-card-desc{font-size:11px;color:#93adc4;line-height:1.45}
+.honor-ops-table{background:#08121d;border:1px solid #2b4258;border-radius:10px;padding:10px 11px;margin-top:12px}
+.honor-ops-row{display:grid;grid-template-columns:28px minmax(0,1fr) 74px auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.honor-ops-row:last-child{border-bottom:0}
+.honor-ops-bar{height:6px;border-radius:99px;background:#162433;overflow:hidden}
+.honor-ops-bar>div{height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#c9ef36)}
 </style>
 
 </head>
@@ -1644,7 +1692,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 <div id="watch-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">⌚ Apple Watch 捷徑</h2><p class="hint">iOS 捷徑可透過 HTTP PUT 傳送 JSON 至以下網址，內容格式為 {"action":"SCORE"}。</p><div id="watch-cmd-url" class="watch-code-box"></div><button class="btn-primary" onclick="copyWatchCommandUrl()">📋 複製指令網址</button><ul class="watch-step-list"><li>SCORE：發球方得分</li><li>FAULT：失誤／換發</li><li>UNDO：復原</li><li>NEXT_MATCH：進入下一場</li></ul><button class="btn-util" style="width:100%" onclick="closeWatchModal()">關閉</button></div></div>
 <div id="stats-modal" class="modal-overlay hidden"><div class="modal-card"><h2 id="stats-modal-title" class="modal-title">📊 選手場數與勝率</h2><div class="stats-sort-bar"><button id="sort-order-btn" class="btn-sort active" onclick="setStatsSort('order')">依名單順序</button><button id="sort-winrate-btn" class="btn-sort" onclick="setStatsSort('winrate')">依勝率排序</button></div><div id="stats-table" class="stats-table"></div><button id="btn-stats-podium" class="btn-stats-podium" onclick="requestGuardedPodium()">🏁 結算頒獎台（勝率前三名）</button><button id="btn-stats-save-history" class="btn-save-history" onclick="openSaveHistoryModal()">💾 存入常客歷史紀錄</button><button class="btn-primary" onclick="openRosterFromStats()">👥 調整選手名單</button><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeStatsModal()">關閉</button></div></div>
 <div id="roster-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">👥 選手名單管理</h2><div id="roster-not-casual-hint" class="hint hidden">正規賽模式不使用輪替名單。</div><div id="roster-casual-body"><div id="court-mgr-panel" class="court-mgr-panel hidden"><div class="court-mgr-head"><strong>🏟️ 場地管理（<span id="court-mgr-count">1</span> / 4 場）</strong><button id="btn-add-court" class="btn-mini ok" type="button" onclick="addCourtMidSession()">＋ 臨時加開場地</button></div><div id="court-mgr-chips" class="court-mgr-chips"></div><p id="court-mgr-hint" class="hint" style="margin:6px 0 0"></p></div><div class="add-player-bar"><input id="new-player-name" type="text" placeholder="新增球員"><button class="btn-add-player" onclick="addLatePlayer()">＋ 加入</button></div><div id="roster-regulars-box" class="regular-pick-box hidden" style="margin-top:8px"><div class="regular-pick-head"><span>⭐ 點選常客快速加入</span></div><div id="roster-regulars-chips" class="regular-chips"></div></div><div id="smart-next-panel" class="smart-next-panel hidden"><strong>🎯 指定下一場優先上場</strong><p class="hint">可指定 1～4 人，其餘名額智慧抽選。指定連打 3 場者會顯示提醒；儲存後立即更新雲端預告。</p><div id="smart-next-picks" class="smart-next-picks"></div><div id="smart-next-warning" class="hint"></div><button class="btn-mini" type="button" onclick="clearNextPicks()">清除指定</button><button class="btn-mini warn" type="button" onclick="rerollSmartNext()">🎲 重抽下一場</button><div id="smart-next-result" class="hint"></div></div><div id="roster-list" class="roster-list"></div><button class="btn-primary" onclick="saveRosterChanges()">💾 儲存並同步</button></div><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeRosterModal()">關閉</button></div></div><div id="sub-picker-box" class="modal-overlay sub-picker-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sub-picker-title"><div class="modal-card sub-picker-card"><h2 id="sub-picker-title" class="modal-title" style="font-size:18px;margin-bottom:8px">🔄 選擇替補球員</h2><p id="sub-picker-desc" class="hint" style="text-align:center"></p><button type="button" id="btn-auto-sub" class="btn-auto-sub">🎲 系統自動挑選補位</button><div style="font-size:12px;font-weight:800;color:#9eb3c6;margin:4px 0 6px">或手動指定場下球員（少打優先排序）：</div><div id="sub-picker-buttons" class="sub-picker-buttons" style="max-height:36dvh;overflow:auto"></div><div style="display:flex;gap:8px;margin-top:12px"><button type="button" id="btn-leave-after-match" class="btn-mini warn" style="flex:1;padding:10px" onclick="confirmLeaveAfterCurrentMatch()">本局打完再離場</button><button type="button" class="btn-util" style="flex:1" onclick="cancelPendingSub()">取消</button></div></div></div>
-<div id="victory-overlay" class="victory-overlay hidden"><div class="trophy">🏆</div><div id="victory-title" class="victory-title">獲勝！</div><div id="victory-sub" class="victory-sub"></div><div class="victory-actions"><button id="btn-next-match" class="victory-primary-btn" onclick="handleNextMatch()">▶️ 下一場</button><div class="victory-secondary-row"><button id="btn-victory-podium" class="btn-victory-podium hidden" onclick="requestGuardedPodium()">🏁 結算頒獎台</button><button id="btn-undo-victory" class="btn-victory-undo" onclick="requestGuardedUndo()">↩️ 復原最後一分</button><button onclick="openSetupModal()">⚙️ 開局設定</button></div></div></div><div id="rank-reveal" class="rank-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後排行榜名次變動"><div class="rank-shell"><button type="button" class="rank-skip" onclick="skipRankReveal()">跳過排行 ✕</button><header class="rank-header"><div class="rank-kicker">COURTSIDE · RACE FOR POSITION</div><div class="rank-title">POSITION BATTLE</div><div id="rank-subtitle" class="rank-subtitle">賽後名次更新</div></header><div id="rank-list" class="rank-list"></div><div class="rank-footer"><span id="rank-status">LIVE STANDINGS</span><span>PLAYER RANKINGS · COURTSIDE</span></div></div></div><div id="match-reveal" class="match-reveal hidden" role="dialog" aria-modal="true" aria-label="下一場對戰預告"><div class="match-reveal-edge-glow" aria-hidden="true"></div><button class="match-reveal-skip" type="button" onclick="closeMatchReveal()">⏭️ 跳過進場 ✕</button><div class="match-reveal-inner"><div class="match-reveal-kicker">COURTSIDE · LIVE MATCH PRESENTATION</div><div class="match-reveal-heading">NEXT MATCH</div><div class="match-reveal-rule"></div><div id="match-reveal-court" class="tc-stage" aria-label="2.5D 立體球場球員站位"></div><div class="match-reveal-grid"><section class="match-reveal-team team-a"><div class="match-reveal-team-label">TEAM A</div><div class="match-reveal-names" id="reveal-team-a"></div></section><div class="match-reveal-vs">VS</div><section class="match-reveal-team team-b"><div class="match-reveal-team-label">TEAM B</div><div class="match-reveal-names" id="reveal-team-b"></div></section></div><div class="match-reveal-footer">COURT READY · 準備迎接下一場對決</div></div></div><div id="draw-reveal" class="draw-reveal hidden" role="dialog" aria-modal="true" aria-label="隨機模式全員抽籤動畫"><div class="draw-shell"><div class="draw-top"><span>COURTSIDE · OFFICIAL PLAYER DRAW</span><button class="draw-skip" type="button" onclick="skipDrawReveal()">⏭️ 跳過抽籤 ✕</button></div><div class="draw-kicker">RANDOM MODE · OPENING CEREMONY</div><div class="draw-heading">OFFICIAL DRAW</div><div id="draw-status" class="draw-status" aria-live="polite">全員抽籤準備中</div><div class="draw-focus"><span id="draw-focus-number" class="draw-focus-number">#--</span><span id="draw-focus-name" class="draw-focus-name">PLAYER DRAW</span></div><div id="draw-single-grid" class="draw-single-court-wrap"></div><div id="draw-multi-grid" class="draw-multi-grid hidden"></div><div id="draw-bench" class="draw-bench"></div><div class="draw-progress"><div id="draw-progress-fill"></div></div></div></div><div id="guard-confirm-modal" class="modal-overlay guard-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guard-title"><div class="modal-card guard-card"><h2 id="guard-title" class="modal-title">⚠️ 再次確認</h2><p id="guard-desc" class="guard-desc"></p><div class="guard-progress"><div id="guard-progress-fill" class="guard-progress-fill"></div></div><div class="guard-actions"><button class="btn-util" type="button" onclick="cancelGuardConfirm()">取消</button><button id="btn-guard-ok" class="guard-confirm-btn" type="button" disabled onclick="executeGuardConfirm()">請等待 5 秒</button></div></div></div><div id="podium-reveal" class="podium-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後勝率前三名頒獎台"><div class="podium-champ-beam" aria-hidden="true"></div><div class="podium-checkered-bar"></div><div class="podium-shell"><div class="podium-top"><div class="podium-header"><div id="podium-kicker" class="podium-kicker">COURTSIDE GRAND PRIX · FINAL CLASSIFICATION</div><div id="podium-title" class="podium-title">FINAL PODIUM</div><div id="podium-subtitle" class="podium-subtitle">本次活動勝率前三名揭曉</div></div><div class="podium-controls"><button id="btn-podium-skip" class="podium-btn" type="button" onclick="skipPodiumReveal()">立即顯示全部</button><button id="btn-podium-replay" class="podium-btn hidden" type="button" onclick="replayPodiumReveal()">↻ 重播</button><button id="btn-podium-save-history" class="podium-btn save-hist" type="button" onclick="openSaveHistoryModal()">💾 存入紀錄</button><button class="podium-btn continue" type="button" onclick="continueFromPodium()">▶️ 繼續比賽</button><button class="podium-btn restart" type="button" onclick="requestGuardedRestartEvent()">🔄 重啟賽事</button></div></div><div id="special-awards-stage" class="special-awards-stage" aria-label="特別獎項頒獎"></div><div class="podium-stage"><section id="podium-slot-2" class="podium-slot p2"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-silver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7fbff"/><stop offset="50%" stop-color="#bccddd"/><stop offset="100%" stop-color="#6e8398"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#3a6b96"/><path d="M56 4H44l-8 24h12z" fill="#6495bf"/><circle cx="40" cy="48" r="26" fill="url(#medal-silver)" stroke="#eef6ff" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#53687d" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#1b2a38">2</text></svg></div><div class="podium-badge">2ND PLACE</div><div id="podium-name-2" class="podium-name">—</div><div id="podium-title-2" class="podium-title-tag hidden"></div><div id="podium-rate-2" class="podium-rate">0%</div><div id="podium-rec-2" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-2" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">2</div><div class="podium-pos-tag">RUNNER-UP</div></div></section><section id="podium-slot-1" class="podium-slot p1"><div class="podium-sparks" aria-hidden="true"><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span></div><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="medal-gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff7bf"/><stop offset="45%" stop-color="#ffd54a"/><stop offset="100%" stop-color="#b57d14"/></linearGradient></defs><path d="M32 6h13l9 28H41z" fill="#b8243f"/><path d="M64 6H51l-9 28h13z" fill="#e8425e"/><path d="M36 22l5-10 7 6 7-6 5 10z" fill="#ffe47a" stroke="#9e6d0b" stroke-width="1.4"/><circle cx="48" cy="58" r="30" fill="url(#medal-gold)" stroke="#fff3b0" stroke-width="3"/><circle cx="48" cy="58" r="23" fill="none" stroke="#8a5b08" stroke-width="2" stroke-dasharray="4 2.5"/><text x="48" y="68" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="31" fill="#3a2400">1</text></svg></div><div class="podium-badge">CHAMPION · 1ST</div><div id="podium-name-1" class="podium-name">—</div><div id="podium-title-1" class="podium-title-tag hidden"></div><div id="podium-rate-1" class="podium-rate">0%</div><div id="podium-rec-1" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-1" class="podium-tiebreak hidden"></div><div id="podium-quote-1" class="podium-champ-quote hidden"></div></div><div class="podium-step"><div class="podium-pos-num">1</div><div class="podium-pos-tag">CHAMPION</div></div></section><section id="podium-slot-3" class="podium-slot p3"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-bronze" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd7b8"/><stop offset="50%" stop-color="#d88952"/><stop offset="100%" stop-color="#7c421d"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#2d6352"/><path d="M56 4H44l-8 24h12z" fill="#469178"/><circle cx="40" cy="48" r="26" fill="url(#medal-bronze)" stroke="#ffdfca" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#613114" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#2c1406">3</text></svg></div><div class="podium-badge">3RD PLACE</div><div id="podium-name-3" class="podium-name">—</div><div id="podium-title-3" class="podium-title-tag hidden"></div><div id="podium-rate-3" class="podium-rate">0%</div><div id="podium-rec-3" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-3" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">3</div><div class="podium-pos-tag">THIRD PLACE</div></div></section></div><div id="podium-status" class="podium-status-line">PODIUM READY · 準備揭曉勝率前三名</div></div><div id="podium-special-strip" class="podium-special-strip hidden"></div><div id="podium-ticker-wrap" class="podium-ticker-wrap hidden"><div class="podium-ticker-label">FULL STANDINGS · #4+</div><div class="podium-ticker-viewport"><div id="podium-ticker-track" class="podium-ticker-track"></div></div></div><div id="podium-footer-note" class="podium-footer-note hidden">COURTSIDE LED PRO · ALL QUALIFIED PLAYERS ON PODIUM</div></div><div id="club-modal" class="modal-overlay club-modal hidden" role="dialog" aria-modal="true" aria-label="球友檔案與歷史戰績"><div class="modal-card club-card-wide"><h2 class="modal-title">🪪 球友檔案與歷史戰績</h2><div class="club-conn-bar"><div><span>雲端常用成員：</span><strong id="club-conn-id" class="club-conn-id">0 人</strong></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshClubFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="exportClubJson()">⬇️ 匯出備份</button><button type="button" class="btn-mini warn" onclick="triggerImportClubJson()">⬆️ 匯入</button><input id="club-import-file" type="file" accept=".json,application/json" class="hidden" onchange="handleImportClubJson(event)"></div></div><div class="club-tabs"><button type="button" id="club-tab-manage" class="club-tab-btn active" onclick="setClubTab('manage')">🪪 球友名片與註冊</button><button type="button" id="club-tab-career" class="club-tab-btn" onclick="setClubTab('career')">🏆 生涯總榜</button><button type="button" id="club-tab-sessions" class="club-tab-btn" onclick="setClubTab('sessions')">📅 歷次球聚日誌</button></div><div id="club-pane-manage"><div class="lobby-section"><h3 id="modal-prof-form-title">✨ 建立 / 編輯球友名片</h3><p>填寫暱稱、稱號與名言即可加入常用成員；隨時點下方名片即可修改，歷史戰績會自動保留。</p><div class="profile-form-grid"><input id="modal-prof-name" type="text" maxlength="20" placeholder="暱稱（必填，如：阿凱）"><input id="modal-prof-title" type="text" maxlength="16" placeholder="稱號（選填，如：網前魔術師）"><input id="modal-prof-quote" class="full" type="text" maxlength="40" placeholder="個人名言（選填，如：這球一定界內！）"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="btn-modal-save-prof" class="btn-add-player" style="flex:1" onclick="saveProfileFromModal()">✓ 建立球友名片</button><button type="button" class="btn-mini" onclick="fillRandomProfileIdea('modal')">🎲 稱號靈感</button><button type="button" id="btn-modal-cancel-edit" class="btn-mini hidden" onclick="resetModalProfileForm()">取消編輯</button></div></div><div class="lobby-section" style="margin-bottom:0"><h3>⭐ 全部常用成員（<span id="club-member-count">0</span> 人）</h3><div id="club-members-list" class="club-scroll" style="max-height:32dvh"></div></div></div><div id="club-pane-career" class="hidden"><div class="stats-sort-bar" style="margin-top:0"><button type="button" class="btn-sort active" data-csort="rate" onclick="setCareerSort('rate')">依生涯勝率</button><button type="button" class="btn-sort" data-csort="avgPoints" onclick="setCareerSort('avgPoints')">依生涯場均積分</button><button type="button" class="btn-sort" data-csort="sessions" onclick="setCareerSort('sessions')">依出席次數</button><button type="button" class="btn-sort" data-csort="gold" onclick="setCareerSort('gold')">依冠軍次數</button><button type="button" class="btn-sort" data-csort="special" onclick="setCareerSort('special')">依特別獎</button></div><div id="club-career-list" class="club-scroll"></div></div><div id="club-pane-sessions" class="hidden"><div id="club-sessions-list" class="club-scroll"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeClubModal()">關閉</button></div></div><div id="save-history-modal" class="modal-overlay save-history-modal hidden" role="dialog" aria-modal="true" aria-label="存入本次球聚至球友歷史紀錄"><div class="modal-card"><h2 class="modal-title">💾 存入球友歷史紀錄</h2><div id="save-hist-body"><p id="save-hist-summary" class="hint"></p><div id="save-hist-update-note" class="hint hidden" style="color:#a8f5c8"></div><div id="save-hist-regulars-wrap"><strong style="font-size:13px;display:block;margin-bottom:6px">將寫入以下常用成員的生涯紀錄：</strong><div id="save-hist-regulars-list" class="club-scroll" style="max-height:26dvh"></div></div><div id="save-hist-guests-wrap" class="hidden" style="margin-top:10px"><strong style="font-size:13px;display:block;margin-bottom:6px;color:#ffd980">本次新朋友／臨打（勾選可順便建立球友名片並一併記錄）：</strong><div id="save-hist-guests-list" class="club-scroll" style="max-height:20dvh"></div></div><button type="button" id="btn-confirm-save-history" class="btn-primary" onclick="confirmSaveSessionToClub()">✓ 確認存入雲端歷史紀錄</button></div><button type="button" class="btn-util" style="width:100%;margin-top:8px" onclick="closeSaveHistoryModal()">關閉</button></div></div><div id="events-modal" class="modal-overlay events-modal hidden" role="dialog" aria-modal="true" aria-label="揪團或參戰"><div class="modal-card events-card-wide"><h2 id="events-modal-title" class="modal-title">📅 揪團或參戰</h2><div id="events-pane-list"><div class="ev-main-tabs" role="tablist"><button type="button" id="ev-kind-tab-event" class="ev-main-tab active" onclick="setEventsKindTab('event')">📅 正式揪團 <span id="ev-tab-cnt-event" class="ev-main-tab-cnt">0</span></button><button type="button" id="ev-kind-tab-poll" class="ev-main-tab poll-tab" onclick="setEventsKindTab('poll')">🗳️ 意願調查 <span id="ev-tab-cnt-poll" class="ev-main-tab-cnt">0</span></button></div><div class="ev-top-bar"><div class="ev-filter-tabs"><button type="button" id="ev-filter-open" class="btn-sort active" onclick="setEventsFilter('open')">開放中</button><button type="button" id="ev-filter-closed" class="btn-sort" onclick="setEventsFilter('closed')">已結團</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步</button><button type="button" id="btn-ev-create-poll" class="ev-btn-poll hidden" onclick="openEventForm(null,'poll')">＋ 發起意願調查</button><button type="button" id="btn-ev-create-new" class="btn-add-player" style="padding:7px 12px;font-size:12px" onclick="openEventForm(null,'event')">＋ 開新揪團</button></div></div><div id="events-list-box" class="club-scroll" style="max-height:55dvh"></div></div><div id="events-pane-form" class="hidden"><div class="lobby-section" style="margin-bottom:0"><h3 id="ev-form-heading">✨ 建立新揪團</h3><div id="ev-kind-switch" class="ev-kind-switch"><button type="button" id="ev-kind-btn-event" class="ev-kind-btn active" onclick="setEventFormKind('event')">📅 正式揪團<small>已確定日期與開打時間</small></button><button type="button" id="ev-kind-btn-poll" class="ev-kind-btn poll-tab" onclick="setEventFormKind('poll')">🗳️ 意願調查<small>先選候選日期與時段投票</small></button></div><div id="ev-convert-banner" class="poll-convert-banner hidden"></div><div id="ev-form-event-fields" class="ev-form-grid"><div class="full"><label for="ev-in-title">揪團名稱</label><input id="ev-in-title" type="text" maxlength="32" placeholder="例：週六下午匹克球歡樂局"></div><div><label for="ev-in-date">日期</label><input id="ev-in-date" type="date"></div><div><label for="ev-in-start">時間（開始 ～ 結束）</label><div class="ev-time-pair"><input id="ev-in-start" type="time" step="1800" value="14:00" onchange="syncEventDurationFromTimes()"><span class="ev-time-sep">～</span><input id="ev-in-end" type="time" step="1800" value="17:00" onchange="syncEventDurationFromTimes()"></div></div><div class="full"><label for="ev-in-location">場地地點（選填，尚未訂場可留空）</label><input id="ev-in-location" type="text" maxlength="36" placeholder="例：一一匹克（未填顯示「場地待定」）"></div><div class="full"><label for="ev-in-mapurl">地圖連結 URL（選填，如 Google Maps 網址）</label><input id="ev-in-mapurl" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/..."></div><div><label for="ev-in-courts">場地數</label><select id="ev-in-courts"><option value="1" selected>1 場</option><option value="2">2 場</option><option value="3">3 場</option><option value="4">4 場</option></select></div><div><label for="ev-in-hours">總時數（小時，隨時間自動計算）</label><input id="ev-in-hours" type="number" min="0.5" max="12" step="0.5" value="3"></div><div><label for="ev-in-max">人數上限（超過進候補）</label><input id="ev-in-max" type="number" min="4" max="60" value="10"></div><div><label for="ev-in-round">進位方式</label><select id="ev-in-round"><option value="1" selected>無條件進位到 1 元（預設）</option><option value="5">無條件進位到 5 元</option><option value="10">無條件進位到 10 元</option></select></div><div><label for="ev-in-courtfee">總場地費（元）</label><input id="ev-in-courtfee" type="number" min="0" max="999999" value="0"></div><div><label for="ev-in-ballfee">球費／雜支（元，選填）</label><input id="ev-in-ballfee" type="number" min="0" max="999999" value="0"></div><div class="full"><label for="ev-in-note">備註／收款帳號（選填）</label><textarea id="ev-in-note" style="min-height:60px" placeholder="例：LINE Pay 0912-345-678，歡迎帶朋友一起打！"></textarea></div></div><div id="ev-form-poll-fields" class="ev-form-grid hidden"><div class="full"><label for="poll-in-title">意願調查名稱</label><input id="poll-in-title" type="text" maxlength="32" placeholder="例：下週匹克球時間調查"></div><div class="full"><label>候選日期與時段（可複選時段一次加入多組）</label><div class="poll-builder"><div class="poll-builder-row"><input id="poll-pick-date" type="date"><button type="button" class="ev-btn-poll" onclick="addPollCandidateFromBuilder()">＋ 加入候選</button></div><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><div id="poll-slot-picks" class="poll-slot-picks"><button type="button" class="poll-slot-chip" data-pslot="morning" onclick="togglePollBuilderSlot('morning')">☀️ 早上</button><button type="button" class="poll-slot-chip selected" data-pslot="afternoon" onclick="togglePollBuilderSlot('afternoon')">🌤️ 下午</button><button type="button" class="poll-slot-chip" data-pslot="evening" onclick="togglePollBuilderSlot('evening')">🌙 晚上</button></div><button type="button" class="btn-mini" onclick="addUpcomingWeekendPollOptions()">＋ 快速加這週六日</button></div><div id="poll-draft-options" class="poll-opt-chips"></div></div></div><div class="full"><label for="poll-in-location">預計場地地點（選填，尚未訂場可留空）</label><input id="poll-in-location" type="text" maxlength="36" placeholder="選填，未填顯示「場地待定」"></div><div class="full"><label for="poll-in-mapurl">地圖連結 URL（選填）</label><input id="poll-in-mapurl" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/..."></div><div class="full"><label for="poll-in-min">成團門檻人數（達標會顯示 🔥 已達標）</label><input id="poll-in-min" type="number" min="2" max="60" value="4"></div><div class="full"><label for="poll-in-note">備註（選填）</label><textarea id="poll-in-note" style="min-height:56px" placeholder="例：先看哪天最多人可以打，再去訂場！"></textarea></div></div><div style="display:flex;gap:8px"><button type="button" class="btn-util" style="flex:1" onclick="cancelEventForm()">返回</button><button type="button" id="btn-save-event" class="btn-primary" style="flex:2;margin-top:0" onclick="saveEventFromForm()">✓ 建立揪團並同步</button></div></div></div><div id="events-pane-detail" class="hidden"><div class="ev-top-bar" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="backToEventsList()">← 所有揪團</button><span id="ev-detail-mode-tag" class="ev-mode-tag">🙋 我要報名</span></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="shareCurrentEventLink()">🔗 分享連結</button></div></div><div id="ev-detail-body" class="club-scroll" style="max-height:64dvh"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeEventsModal()">關閉</button></div></div><div id="toast" class="toast"></div>
+<div id="victory-overlay" class="victory-overlay hidden"><div class="trophy">🏆</div><div id="victory-title" class="victory-title">獲勝！</div><div id="victory-sub" class="victory-sub"></div><div class="victory-actions"><button id="btn-next-match" class="victory-primary-btn" onclick="handleNextMatch()">▶️ 下一場</button><div class="victory-secondary-row"><button id="btn-victory-podium" class="btn-victory-podium hidden" onclick="requestGuardedPodium()">🏁 結算頒獎台</button><button id="btn-undo-victory" class="btn-victory-undo" onclick="requestGuardedUndo()">↩️ 復原最後一分</button><button onclick="openSetupModal()">⚙️ 開局設定</button></div></div></div><div id="rank-reveal" class="rank-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後排行榜名次變動"><div class="rank-shell"><button type="button" class="rank-skip" onclick="skipRankReveal()">跳過排行 ✕</button><header class="rank-header"><div class="rank-kicker">COURTSIDE · RACE FOR POSITION</div><div class="rank-title">POSITION BATTLE</div><div id="rank-subtitle" class="rank-subtitle">賽後名次更新</div></header><div id="rank-list" class="rank-list"></div><div class="rank-footer"><span id="rank-status">LIVE STANDINGS</span><span>PLAYER RANKINGS · COURTSIDE</span></div></div></div><div id="match-reveal" class="match-reveal hidden" role="dialog" aria-modal="true" aria-label="下一場對戰預告"><div class="match-reveal-edge-glow" aria-hidden="true"></div><button class="match-reveal-skip" type="button" onclick="closeMatchReveal()">⏭️ 跳過進場 ✕</button><div class="match-reveal-inner"><div class="match-reveal-kicker">COURTSIDE · LIVE MATCH PRESENTATION</div><div class="match-reveal-heading">NEXT MATCH</div><div class="match-reveal-rule"></div><div id="match-reveal-court" class="tc-stage" aria-label="2.5D 立體球場球員站位"></div><div class="match-reveal-grid"><section class="match-reveal-team team-a"><div class="match-reveal-team-label">TEAM A</div><div class="match-reveal-names" id="reveal-team-a"></div></section><div class="match-reveal-vs">VS</div><section class="match-reveal-team team-b"><div class="match-reveal-team-label">TEAM B</div><div class="match-reveal-names" id="reveal-team-b"></div></section></div><div class="match-reveal-footer">COURT READY · 準備迎接下一場對決</div></div></div><div id="draw-reveal" class="draw-reveal hidden" role="dialog" aria-modal="true" aria-label="隨機模式全員抽籤動畫"><div class="draw-shell"><div class="draw-top"><span>COURTSIDE · OFFICIAL PLAYER DRAW</span><button class="draw-skip" type="button" onclick="skipDrawReveal()">⏭️ 跳過抽籤 ✕</button></div><div class="draw-kicker">RANDOM MODE · OPENING CEREMONY</div><div class="draw-heading">OFFICIAL DRAW</div><div id="draw-status" class="draw-status" aria-live="polite">全員抽籤準備中</div><div class="draw-focus"><span id="draw-focus-number" class="draw-focus-number">#--</span><span id="draw-focus-name" class="draw-focus-name">PLAYER DRAW</span></div><div id="draw-single-grid" class="draw-single-court-wrap"></div><div id="draw-multi-grid" class="draw-multi-grid hidden"></div><div id="draw-bench" class="draw-bench"></div><div class="draw-progress"><div id="draw-progress-fill"></div></div></div></div><div id="guard-confirm-modal" class="modal-overlay guard-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guard-title"><div class="modal-card guard-card"><h2 id="guard-title" class="modal-title">⚠️ 再次確認</h2><p id="guard-desc" class="guard-desc"></p><div class="guard-progress"><div id="guard-progress-fill" class="guard-progress-fill"></div></div><div class="guard-actions"><button class="btn-util" type="button" onclick="cancelGuardConfirm()">取消</button><button id="btn-guard-ok" class="guard-confirm-btn" type="button" disabled onclick="executeGuardConfirm()">請等待 5 秒</button></div></div></div><div id="podium-reveal" class="podium-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後勝率前三名頒獎台"><div class="podium-champ-beam" aria-hidden="true"></div><div class="podium-checkered-bar"></div><div class="podium-shell"><div class="podium-top"><div class="podium-header"><div id="podium-kicker" class="podium-kicker">COURTSIDE GRAND PRIX · FINAL CLASSIFICATION</div><div id="podium-title" class="podium-title">FINAL PODIUM</div><div id="podium-subtitle" class="podium-subtitle">本次活動勝率前三名揭曉</div></div><div class="podium-controls"><button id="btn-podium-skip" class="podium-btn" type="button" onclick="skipPodiumReveal()">立即顯示全部</button><button id="btn-podium-replay" class="podium-btn hidden" type="button" onclick="replayPodiumReveal()">↻ 重播</button><button id="btn-podium-save-history" class="podium-btn save-hist" type="button" onclick="openSaveHistoryModal()">💾 存入紀錄</button><button class="podium-btn continue" type="button" onclick="continueFromPodium()">▶️ 繼續比賽</button><button class="podium-btn restart" type="button" onclick="requestGuardedRestartEvent()">🔄 重啟賽事</button></div></div><div id="special-awards-stage" class="special-awards-stage" aria-label="特別獎項頒獎"></div><div class="podium-stage"><section id="podium-slot-2" class="podium-slot p2"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-silver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7fbff"/><stop offset="50%" stop-color="#bccddd"/><stop offset="100%" stop-color="#6e8398"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#3a6b96"/><path d="M56 4H44l-8 24h12z" fill="#6495bf"/><circle cx="40" cy="48" r="26" fill="url(#medal-silver)" stroke="#eef6ff" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#53687d" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#1b2a38">2</text></svg></div><div class="podium-badge">2ND PLACE</div><div id="podium-name-2" class="podium-name">—</div><div id="podium-title-2" class="podium-title-tag hidden"></div><div id="podium-rate-2" class="podium-rate">0%</div><div id="podium-rec-2" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-2" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">2</div><div class="podium-pos-tag">RUNNER-UP</div></div></section><section id="podium-slot-1" class="podium-slot p1"><div class="podium-sparks" aria-hidden="true"><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span></div><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="medal-gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff7bf"/><stop offset="45%" stop-color="#ffd54a"/><stop offset="100%" stop-color="#b57d14"/></linearGradient></defs><path d="M32 6h13l9 28H41z" fill="#b8243f"/><path d="M64 6H51l-9 28h13z" fill="#e8425e"/><path d="M36 22l5-10 7 6 7-6 5 10z" fill="#ffe47a" stroke="#9e6d0b" stroke-width="1.4"/><circle cx="48" cy="58" r="30" fill="url(#medal-gold)" stroke="#fff3b0" stroke-width="3"/><circle cx="48" cy="58" r="23" fill="none" stroke="#8a5b08" stroke-width="2" stroke-dasharray="4 2.5"/><text x="48" y="68" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="31" fill="#3a2400">1</text></svg></div><div class="podium-badge">CHAMPION · 1ST</div><div id="podium-name-1" class="podium-name">—</div><div id="podium-title-1" class="podium-title-tag hidden"></div><div id="podium-rate-1" class="podium-rate">0%</div><div id="podium-rec-1" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-1" class="podium-tiebreak hidden"></div><div id="podium-quote-1" class="podium-champ-quote hidden"></div></div><div class="podium-step"><div class="podium-pos-num">1</div><div class="podium-pos-tag">CHAMPION</div></div></section><section id="podium-slot-3" class="podium-slot p3"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-bronze" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd7b8"/><stop offset="50%" stop-color="#d88952"/><stop offset="100%" stop-color="#7c421d"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#2d6352"/><path d="M56 4H44l-8 24h12z" fill="#469178"/><circle cx="40" cy="48" r="26" fill="url(#medal-bronze)" stroke="#ffdfca" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#613114" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#2c1406">3</text></svg></div><div class="podium-badge">3RD PLACE</div><div id="podium-name-3" class="podium-name">—</div><div id="podium-title-3" class="podium-title-tag hidden"></div><div id="podium-rate-3" class="podium-rate">0%</div><div id="podium-rec-3" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-3" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">3</div><div class="podium-pos-tag">THIRD PLACE</div></div></section></div><div id="podium-status" class="podium-status-line">PODIUM READY · 準備揭曉勝率前三名</div></div><div id="podium-special-strip" class="podium-special-strip hidden"></div><div id="podium-ticker-wrap" class="podium-ticker-wrap hidden"><div class="podium-ticker-label">FULL STANDINGS · #4+</div><div class="podium-ticker-viewport"><div id="podium-ticker-track" class="podium-ticker-track"></div></div></div><div id="podium-footer-note" class="podium-footer-note hidden">COURTSIDE LED PRO · ALL QUALIFIED PLAYERS ON PODIUM</div></div><div id="club-modal" class="modal-overlay club-modal hidden" role="dialog" aria-modal="true" aria-label="球友檔案與歷史戰績"><div class="modal-card club-card-wide"><h2 class="modal-title">🪪 球友檔案與歷史戰績</h2><div class="club-conn-bar"><div><span>雲端常用成員：</span><strong id="club-conn-id" class="club-conn-id">0 人</strong></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshClubFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="exportClubJson()">⬇️ 匯出備份</button><button type="button" class="btn-mini warn" onclick="triggerImportClubJson()">⬆️ 匯入</button><input id="club-import-file" type="file" accept=".json,application/json" class="hidden" onchange="handleImportClubJson(event)"></div></div><div class="club-tabs"><button type="button" id="club-tab-manage" class="club-tab-btn active" onclick="setClubTab('manage')">🪪 球友名片</button><button type="button" id="club-tab-career" class="club-tab-btn" onclick="setClubTab('career')">🏆 生涯總榜</button><button type="button" id="club-tab-honors" class="club-tab-btn" onclick="setClubTab('honors')">🏅 榮耀殿堂</button><button type="button" id="club-tab-sessions" class="club-tab-btn" onclick="setClubTab('sessions')">📅 球聚日誌</button></div><div id="club-pane-manage"><div class="lobby-section"><h3 id="modal-prof-form-title">✨ 建立 / 編輯球友名片</h3><p>填寫暱稱、稱號與名言即可加入常用成員；隨時點下方名片即可修改，歷史戰績會自動保留。</p><div class="profile-form-grid"><input id="modal-prof-name" type="text" maxlength="20" placeholder="暱稱（必填，如：阿凱）"><input id="modal-prof-title" type="text" maxlength="16" placeholder="稱號（選填，如：網前魔術師）"><input id="modal-prof-quote" class="full" type="text" maxlength="40" placeholder="個人名言（選填，如：這球一定界內！）"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="btn-modal-save-prof" class="btn-add-player" style="flex:1" onclick="saveProfileFromModal()">✓ 建立球友名片</button><button type="button" class="btn-mini" onclick="fillRandomProfileIdea('modal')">🎲 稱號靈感</button><button type="button" id="btn-modal-cancel-edit" class="btn-mini hidden" onclick="resetModalProfileForm()">取消編輯</button></div></div><div class="lobby-section" style="margin-bottom:0"><h3>⭐ 全部常用成員（<span id="club-member-count">0</span> 人）</h3><div id="club-members-list" class="club-scroll" style="max-height:32dvh"></div></div></div><div id="club-pane-career" class="hidden"><div class="stats-sort-bar" style="margin-top:0"><button type="button" class="btn-sort" data-csort="opsPlus" onclick="setCareerSort('opsPlus')">依 OPS+</button><button type="button" class="btn-sort active" data-csort="rate" onclick="setCareerSort('rate')">依勝率</button><button type="button" class="btn-sort" data-csort="avgPoints" onclick="setCareerSort('avgPoints')">依場均積分</button><button type="button" class="btn-sort" data-csort="gold" onclick="setCareerSort('gold')">依冠軍次數</button><button type="button" class="btn-sort" data-csort="special" onclick="setCareerSort('special')">依特別獎</button></div><div id="career-explain-slot"></div><div id="club-career-list" class="club-scroll"></div></div><div id="club-pane-honors" class="hidden"><div id="club-honors-body" class="club-scroll"></div></div><div id="club-pane-sessions" class="hidden"><div id="club-sessions-list" class="club-scroll"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeClubModal()">關閉</button></div></div><div id="save-history-modal" class="modal-overlay save-history-modal hidden" role="dialog" aria-modal="true" aria-label="存入本次球聚至球友歷史紀錄"><div class="modal-card"><h2 class="modal-title">💾 存入球友歷史紀錄</h2><div id="save-hist-body"><p id="save-hist-summary" class="hint"></p><div id="save-hist-update-note" class="hint hidden" style="color:#a8f5c8"></div><div id="save-hist-regulars-wrap"><strong style="font-size:13px;display:block;margin-bottom:6px">將寫入以下常用成員的生涯紀錄：</strong><div id="save-hist-regulars-list" class="club-scroll" style="max-height:26dvh"></div></div><div id="save-hist-guests-wrap" class="hidden" style="margin-top:10px"><strong style="font-size:13px;display:block;margin-bottom:6px;color:#ffd980">本次新朋友／臨打（勾選可順便建立球友名片並一併記錄）：</strong><div id="save-hist-guests-list" class="club-scroll" style="max-height:20dvh"></div></div><button type="button" id="btn-confirm-save-history" class="btn-primary" onclick="confirmSaveSessionToClub()">✓ 確認存入雲端歷史紀錄</button></div><button type="button" class="btn-util" style="width:100%;margin-top:8px" onclick="closeSaveHistoryModal()">關閉</button></div></div><div id="events-modal" class="modal-overlay events-modal hidden" role="dialog" aria-modal="true" aria-label="揪團或參戰"><div class="modal-card events-card-wide"><h2 id="events-modal-title" class="modal-title">📅 揪團或參戰</h2><div id="events-pane-list"><div class="ev-main-tabs" role="tablist"><button type="button" id="ev-kind-tab-event" class="ev-main-tab active" onclick="setEventsKindTab('event')">📅 正式揪團 <span id="ev-tab-cnt-event" class="ev-main-tab-cnt">0</span></button><button type="button" id="ev-kind-tab-poll" class="ev-main-tab poll-tab" onclick="setEventsKindTab('poll')">🗳️ 意願調查 <span id="ev-tab-cnt-poll" class="ev-main-tab-cnt">0</span></button></div><div class="ev-top-bar"><div class="ev-filter-tabs"><button type="button" id="ev-filter-open" class="btn-sort active" onclick="setEventsFilter('open')">開放中</button><button type="button" id="ev-filter-closed" class="btn-sort" onclick="setEventsFilter('closed')">已結團</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步</button><button type="button" id="btn-ev-create-poll" class="ev-btn-poll hidden" onclick="openEventForm(null,'poll')">＋ 發起意願調查</button><button type="button" id="btn-ev-create-new" class="btn-add-player" style="padding:7px 12px;font-size:12px" onclick="openEventForm(null,'event')">＋ 開新揪團</button></div></div><div id="events-list-box" class="club-scroll" style="max-height:55dvh"></div></div><div id="events-pane-form" class="hidden"><div class="lobby-section" style="margin-bottom:0"><h3 id="ev-form-heading">✨ 建立新揪團</h3><div id="ev-kind-switch" class="ev-kind-switch"><button type="button" id="ev-kind-btn-event" class="ev-kind-btn active" onclick="setEventFormKind('event')">📅 正式揪團<small>已確定日期與開打時間</small></button><button type="button" id="ev-kind-btn-poll" class="ev-kind-btn poll-tab" onclick="setEventFormKind('poll')">🗳️ 意願調查<small>先選候選日期與時段投票</small></button></div><div id="ev-convert-banner" class="poll-convert-banner hidden"></div><div id="ev-form-event-fields" class="ev-form-grid"><div class="full"><label for="ev-in-title">揪團名稱</label><input id="ev-in-title" type="text" maxlength="32" placeholder="例：週六下午匹克球歡樂局"></div><div><label for="ev-in-date">日期</label><input id="ev-in-date" type="date"></div><div><label for="ev-in-start">時間（開始 ～ 結束）</label><div class="ev-time-pair"><input id="ev-in-start" type="time" step="1800" value="14:00" onchange="syncEventDurationFromTimes()"><span class="ev-time-sep">～</span><input id="ev-in-end" type="time" step="1800" value="17:00" onchange="syncEventDurationFromTimes()"></div></div><div class="full"><label for="ev-in-location">場地地點（選填，尚未訂場可留空）</label><input id="ev-in-location" type="text" maxlength="36" placeholder="例：一一匹克（未填顯示「場地待定」）"></div><div class="full"><label for="ev-in-mapurl">地圖連結 URL（選填，如 Google Maps 網址）</label><input id="ev-in-mapurl" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/..."></div><div><label for="ev-in-courts">場地數</label><select id="ev-in-courts"><option value="1" selected>1 場</option><option value="2">2 場</option><option value="3">3 場</option><option value="4">4 場</option></select></div><div><label for="ev-in-hours">總時數（小時，隨時間自動計算）</label><input id="ev-in-hours" type="number" min="0.5" max="12" step="0.5" value="3"></div><div><label for="ev-in-max">人數上限（超過進候補）</label><input id="ev-in-max" type="number" min="4" max="60" value="10"></div><div><label for="ev-in-round">進位方式</label><select id="ev-in-round"><option value="1" selected>無條件進位到 1 元（預設）</option><option value="5">無條件進位到 5 元</option><option value="10">無條件進位到 10 元</option></select></div><div><label for="ev-in-courtfee">總場地費（元）</label><input id="ev-in-courtfee" type="number" min="0" max="999999" value="0"></div><div><label for="ev-in-ballfee">球費／雜支（元，選填）</label><input id="ev-in-ballfee" type="number" min="0" max="999999" value="0"></div><div class="full"><label for="ev-in-note">備註／收款帳號（選填）</label><textarea id="ev-in-note" style="min-height:60px" placeholder="例：LINE Pay 0912-345-678，歡迎帶朋友一起打！"></textarea></div></div><div id="ev-form-poll-fields" class="ev-form-grid hidden"><div class="full"><label for="poll-in-title">意願調查名稱</label><input id="poll-in-title" type="text" maxlength="32" placeholder="例：下週匹克球時間調查"></div><div class="full"><label>候選日期與時段（可複選時段一次加入多組）</label><div class="poll-builder"><div class="poll-builder-row"><input id="poll-pick-date" type="date"><button type="button" class="ev-btn-poll" onclick="addPollCandidateFromBuilder()">＋ 加入候選</button></div><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><div id="poll-slot-picks" class="poll-slot-picks"><button type="button" class="poll-slot-chip" data-pslot="morning" onclick="togglePollBuilderSlot('morning')">☀️ 早上</button><button type="button" class="poll-slot-chip selected" data-pslot="afternoon" onclick="togglePollBuilderSlot('afternoon')">🌤️ 下午</button><button type="button" class="poll-slot-chip" data-pslot="evening" onclick="togglePollBuilderSlot('evening')">🌙 晚上</button></div><button type="button" class="btn-mini" onclick="addUpcomingWeekendPollOptions()">＋ 快速加這週六日</button></div><div id="poll-draft-options" class="poll-opt-chips"></div></div></div><div class="full"><label for="poll-in-location">預計場地地點（選填，尚未訂場可留空）</label><input id="poll-in-location" type="text" maxlength="36" placeholder="選填，未填顯示「場地待定」"></div><div class="full"><label for="poll-in-mapurl">地圖連結 URL（選填）</label><input id="poll-in-mapurl" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/..."></div><div class="full"><label for="poll-in-min">成團門檻人數（達標會顯示 🔥 已達標）</label><input id="poll-in-min" type="number" min="2" max="60" value="4"></div><div class="full"><label for="poll-in-note">備註（選填）</label><textarea id="poll-in-note" style="min-height:56px" placeholder="例：先看哪天最多人可以打，再去訂場！"></textarea></div></div><div style="display:flex;gap:8px"><button type="button" class="btn-util" style="flex:1" onclick="cancelEventForm()">返回</button><button type="button" id="btn-save-event" class="btn-primary" style="flex:2;margin-top:0" onclick="saveEventFromForm()">✓ 建立揪團並同步</button></div></div></div><div id="events-pane-detail" class="hidden"><div class="ev-top-bar" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="backToEventsList()">← 所有揪團</button><span id="ev-detail-mode-tag" class="ev-mode-tag">🙋 我要報名</span></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="shareCurrentEventLink()">🔗 分享連結</button></div></div><div id="ev-detail-body" class="club-scroll" style="max-height:64dvh"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeEventsModal()">關閉</button></div></div><div id="toast" class="toast"></div>
 <script>
 'use strict';
 const FIREBASE_DB_URL='https://pickleball-score-8ec8a-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -1757,7 +1805,7 @@ let ROOM_ID=sanitizeRoomId(new URLSearchParams(location.search).get('room'));
 let INITIAL_EVENT_ID=sanitizeEventId(new URLSearchParams(location.search).get('event'));
 let CLUB_ID=sanitizeClubId(new URLSearchParams(location.search).get('club')||DEFAULT_CLUB_ID)||DEFAULT_CLUB_ID;
 let MY_MEMBER_ID=localStorage.getItem(STORAGE_MY_PROFILE_KEY)||'';
-let clubData={id:CLUB_ID,members:{},sessions:{},updatedAt:0},clubTab='manage',careerSortMode='rate',expandedSessionId=null,lobbyEditMemberId=null,modalEditMemberId=null;
+let clubData={id:CLUB_ID,members:{},sessions:{},updatedAt:0},clubTab='manage',careerSortMode='rate',expandedSessionId=null,lobbyEditMemberId=null,modalEditMemberId=null,honorGuideOpen=false,activeHonorExplain=null;
 let eventsMap={},eventsKindTab='event',eventsFilter='open',eventsRole='player',activeEventId=null,editingEventId=null,expandedAdjSignupId=null,pendingLaunchEventId='',eventsFetchSeq=0,lastEventSignupFeedback=null,pendingEventMemberIds=new Set();
 let eventFormKind='event',pollBuilderSlots=new Set(['afternoon']),pollDraftOptions=[],convertingFromPoll=null,pollVoteState={memberId:'',guestName:'',optionIds:new Set(),cantAttend:false,note:'',editingVoteId:''};
 let currentState=createEmptyState(),selectedSetupMode='standard',selectedSetupScoringMode='points',selectedSetupCourtCount=1,selectedCourtView=sanitizeCourtView(new URLSearchParams(location.search).get('court')||localStorage.getItem(STORAGE_COURT_KEY)||'A'),voiceEnabled=false,wakeLock=null,isSwapped=false,sideChangeNotified=false,isActionBusy=false,isSyncing=false,syncTimer=null,statsSortMode='order';
@@ -5187,6 +5235,11 @@ function updateClubHeaderButton(){
  const cnt=getClubMemberList(clubData).length;
  if(btn)btn.textContent=cnt?`🪪 球友檔案 (${cnt})`:'🪪 球友檔案';
 }
+function calcSessionPerf(wins,games,pf,pa){
+ if(!games)return 0;
+ const wr=wins/games;
+ return (pf+pa)>0?(wr*60+(pf/(pf+pa))*40):(wr*100);
+}
 function computeCareerSummary(club=clubData){
  if(!club)return[];
  const map=new Map();
@@ -5196,12 +5249,13 @@ function computeCareerSummary(club=clubData){
    sessions:0,games:0,wins:0,losses:0,
    pointsGames:0,totalPoints:0,pointsFor:0,pointsAgainst:0,
    gold:0,silver:0,bronze:0,upsetCount:0,beatEliteCount:0,closeLossCount:0,
-   upsetAwards:0,eliteAwards:0,closeAwards:0
+   upsetAwards:0,eliteAwards:0,closeAwards:0,sessionLogs:[]
   });
  });
- Object.values(club.sessions||{}).forEach(ses=>{
+ const sortedSessions=Object.values(club.sessions||{}).sort((a,b)=>(Number(a.savedAt)||0)-(Number(b.savedAt)||0));
+ sortedSessions.forEach(ses=>{
   const isPts=ses.scoringMode==='points';
-  const entries=Array.isArray(ses.entries)?ses.entries:[];
+  const entries=Array.isArray(ses.entries)?ses.entries:(ses.entries&&typeof ses.entries==='object'?Object.values(ses.entries):[]);
   const hasExplicitAwards=entries.some(e=>typeof e.wonUpsetAward==='boolean'||typeof e.wonEliteAward==='boolean'||typeof e.wonCloseAward==='boolean')||Array.isArray(ses.specialAwards);
   let legacyUpsetMax=0,legacyEliteMax=0,legacyCloseMax=0;
   if(isPts&&!hasExplicitAwards){
@@ -5216,8 +5270,9 @@ function computeCareerSummary(club=clubData){
    const mid=e.memberId;if(!mid||!map.has(mid))return;
    const st=map.get(mid);
    const g=Number(e.games)||0;if(g<=0)return;
-   st.sessions+=1;st.games+=g;st.wins+=Number(e.wins)||0;st.losses+=Number(e.losses)||0;
-   st.pointsFor+=Number(e.pointsFor)||0;st.pointsAgainst+=Number(e.pointsAgainst)||0;
+   const w=Number(e.wins)||0,l=Number(e.losses)||0,pf=Number(e.pointsFor)||0,pa=Number(e.pointsAgainst)||0;
+   st.sessions+=1;st.games+=g;st.wins+=w;st.losses+=l;
+   st.pointsFor+=pf;st.pointsAgainst+=pa;
    if(isPts){st.pointsGames+=g;st.totalPoints+=Number(e.totalPoints)||0}
    if(e.podiumPos===1)st.gold+=1;else if(e.podiumPos===2)st.silver+=1;else if(e.podiumPos===3)st.bronze+=1;
    st.upsetCount+=Number(e.upsetCount)||0;
@@ -5229,19 +5284,196 @@ function computeCareerSummary(club=clubData){
    if(wonUpset)st.upsetAwards+=1;
    if(wonElite)st.eliteAwards+=1;
    if(wonClose)st.closeAwards+=1;
+   st.sessionLogs.push({
+    sid:ses.id||'',dateText:ses.dateText||'',savedAt:Number(ses.savedAt)||0,
+    games:g,wins:w,losses:l,pointsFor:pf,pointsAgainst:pa,
+    avgPoints:isPts?(Number(e.totalPoints)||0)/g:null,isPts
+   });
   });
  });
- return[...map.values()].map(st=>{
+ const rawList=[...map.values()];
+ let sumGames=0,sumWins=0,sumPF=0,sumPA=0,sumPtsGames=0,sumTotalPts=0;
+ rawList.forEach(st=>{
+  if(st.games<=0)return;
+  sumGames+=st.games;sumWins+=st.wins;sumPF+=st.pointsFor;sumPA+=st.pointsAgainst;
+  sumPtsGames+=st.pointsGames;sumTotalPts+=st.totalPoints;
+ });
+ const lgRate=sumGames?Math.max(0.1,sumWins/sumGames):0.5;
+ const lgShare=(sumPF+sumPA)>0?Math.max(0.1,sumPF/(sumPF+sumPA)):lgRate;
+ const lgAvgPts=sumPtsGames>0?(sumTotalPts/sumPtsGames):0;
+ return rawList.map(st=>{
   const rate=st.games?st.wins/st.games:-1;
   const avgPoints=st.pointsGames?st.totalPoints/st.pointsGames:-1;
+  const hasPointScores=(st.pointsFor+st.pointsAgainst)>0;
+  const pointShare=hasPointScores?st.pointsFor/(st.pointsFor+st.pointsAgainst):(st.games?rate:0);
+  const pfPerGame=(st.games&&hasPointScores)?st.pointsFor/st.games:null;
+  const paPerGame=(st.games&&hasPointScores)?st.pointsAgainst/st.games:null;
+  const pfPaRatio=hasPointScores?(st.pointsFor/Math.max(1,st.pointsAgainst)):null;
+  const pfPaText=hasPointScores?(st.pointsAgainst>0?pfPaRatio.toFixed(2):`${st.pointsFor}.00`):'-';
+  const expectedWinRate=hasPointScores?((st.pointsFor*st.pointsFor)/(st.pointsFor*st.pointsFor+st.pointsAgainst*st.pointsAgainst)):null;
+  const clutchDiff=(st.games&&expectedWinRate!==null)?(rate-expectedWinRate):null;
+  let opsPlus=null;
+  if(st.games>0){
+   const usePts=st.pointsGames>0&&lgAvgPts>0;
+   const rawIdx=usePts
+    ?100*(0.40*(rate/lgRate)+0.35*(pointShare/lgShare)+0.25*(avgPoints/lgAvgPts))
+    :100*(0.55*(rate/lgRate)+0.45*(pointShare/lgShare));
+   opsPlus=Math.round((rawIdx*st.games+100*2)/(st.games+2));
+  }
+  let improveDelta=null,improveEarlyPerf=null,improveRecentPerf=null,improveEarlyRate=null,improveRecentRate=null;
+  if(st.sessionLogs.length>=2&&st.games>=3){
+   const mid=Math.floor(st.sessionLogs.length/2);
+   const agg=arr=>arr.reduce((a,x)=>({g:a.g+x.games,w:a.w+x.wins,pf:a.pf+x.pointsFor,pa:a.pa+x.pointsAgainst}),{g:0,w:0,pf:0,pa:0});
+   const early=agg(st.sessionLogs.slice(0,mid));
+   const recent=agg(st.sessionLogs.slice(mid));
+   if(early.g>=1&&recent.g>=1){
+    improveEarlyPerf=calcSessionPerf(early.w,early.g,early.pf,early.pa);
+    improveRecentPerf=calcSessionPerf(recent.w,recent.g,recent.pf,recent.pa);
+    improveEarlyRate=early.w/early.g;
+    improveRecentRate=recent.w/recent.g;
+    improveDelta=improveRecentPerf-improveEarlyPerf;
+   }
+  }
+  let breakoutDelta=null,breakoutDate='',breakoutPerf=null,breakoutCareerPerf=null,breakoutRate=null;
+  if(st.sessionLogs.length>=2&&st.games>=3){
+   const careerPerf=calcSessionPerf(st.wins,st.games,st.pointsFor,st.pointsAgainst);
+   breakoutCareerPerf=careerPerf;
+   st.sessionLogs.forEach(s=>{
+    if(s.games<2)return;
+    const sp=calcSessionPerf(s.wins,s.games,s.pointsFor,s.pointsAgainst);
+    const diff=sp-careerPerf;
+    if(breakoutDelta===null||diff>breakoutDelta){
+     breakoutDelta=diff;breakoutDate=s.dateText||'單次球聚';breakoutPerf=sp;breakoutRate=s.wins/s.games;
+    }
+   });
+  }
   return{
    ...st,rate,rateText:st.games?Math.round(100*rate)+'%':'-',
    avgPoints,avgPointsText:st.pointsGames?avgPoints.toFixed(1):'-',
-   pointDiff:st.pointsFor-st.pointsAgainst,
+   pointDiff:st.pointsFor-st.pointsAgainst,hasPointScores,pointShare,
+   pfPerGame,paPerGame,pfPaRatio,pfPaText,expectedWinRate,clutchDiff,opsPlus,
+   improveDelta,improveEarlyPerf,improveRecentPerf,improveEarlyRate,improveRecentRate,
+   breakoutDelta,breakoutDate,breakoutPerf,breakoutCareerPerf,breakoutRate,
    podiumTotal:st.gold+st.silver+st.bronze,
    specialAwardsTotal:st.upsetAwards+st.eliteAwards+st.closeAwards
   };
  });
+}
+const CLUB_HONOR_CATEGORIES=[
+ {key:'core',label:'🏆 實力核心組'},
+ {key:'combat',label:'⚔️ 攻防與硬仗組'},
+ {key:'growth',label:'✨ 成長、高光與球風組'}
+];
+const CLUB_HONOR_DEFS=[
+ {key:'mvp',cat:'core',emoji:'👑',name:'MVP',kicker:'MOST VALUABLE PLAYER',title:'👑 MVP',rule:'達出賽門檻且綜合戰力指數 OPS+ 全團最高',desc:'全團綜合實力最強的王牌！融合勝率、得失分占比與場均積分，以 100 為全團平均，高出越多代表宰制力越強。'},
+ {key:'wins',cat:'core',emoji:'🔥',name:'勝場王',kicker:'WINS LEADER',title:'🔥 勝場之王',rule:'生涯累計勝場數全團最多（至少 1 勝）',desc:'實戰收割機！累積拿下最多勝利場次，穩定為隊伍帶回勝利的常勝軍。'},
+ {key:'winrate',cat:'core',emoji:'🎯',name:'勝率王',kicker:'WIN RATE LEADER',title:'🎯 勝率王',rule:'達出賽門檻且生涯勝率全團最高',desc:'穩定度與效率天花板！只要上場就是最令人安心的勝利保證。'},
+ {key:'dominance',cat:'core',emoji:'🛡️',name:'統治王',kicker:'DOMINANCE KING',title:'🛡️ 球場統治者',rule:'達出賽門檻且生涯得失分比（PF/PA）全團最高',desc:'不只會贏，還贏得最具壓制力！攻守兩端全面壓過對手的球場支配者。'},
+ {key:'champ',cat:'core',emoji:'🏆',name:'冠軍王',kicker:'CHAMPIONSHIP KING',title:'🏆 冠軍王者',rule:'單次球聚 🥇 奪冠次數全團最多（至少 1 冠）',desc:'大場面王者！最多次在球聚結算時站上頒獎台最高點。'},
+ {key:'offense',cat:'combat',emoji:'⚔️',name:'進攻火力王',kicker:'SCORING MACHINE',title:'⚔️ 進攻砲手',rule:'達出賽門檻且場均得分（PF/G）全團最高',desc:'火力全開的進攻發動機！場均進帳分數最高，隨時能轟出一波得分雨。'},
+ {key:'defense',cat:'combat',emoji:'🧱',name:'銅牆鐵壁王',kicker:'IRON DEFENSE',title:'🧱 銅牆鐵壁',rule:'達出賽門檻且場均失分（PA/G）全團最低',desc:'最難突破的鋼鐵防線！場均失分最低，讓對手每一分都打得格外吃力。'},
+ {key:'slayer',cat:'combat',emoji:'🗡️',name:'王牌殺手',kicker:'ACE SLAYER',title:'🗡️ 王牌殺手',rule:'生涯累計擊敗強敵次數全團最多（至少 1 次）',desc:'遇強則強的強敵剋星！專挑高勝率／高積分對手正面硬剛並拿下勝利。'},
+ {key:'upset',cat:'combat',emoji:'⚡',name:'最強黑馬',kicker:'DARK HORSE',title:'⚡ 最強黑馬',rule:'生涯累計爆冷勝出次數全團最多（至少 1 次）',desc:'最會製造驚喜的逆襲專家！在被看衰的對戰組合中屢屢翻盤搶勝。'},
+ {key:'mip',cat:'growth',emoji:'🚀',name:'最佳進步獎',kicker:'MOST IMPROVED',title:'🚀 急速進化',rule:'出席 2 次以上球聚，近期戰力較早期進步幅度最大',desc:'肉眼可見的實力大躍進！把最近球聚與早期表現相比，進步幅度全團第一。'},
+ {key:'breakout',cat:'growth',emoji:'💫',name:'單日爆發獎',kicker:'BREAKOUT STAR',title:'💫 單日爆發王',rule:'出席 2 次以上球聚，單日表現超越個人生涯平均幅度最大',desc:'打出生涯代表作的高光之星！在某一次球聚徹底開無雙，超常發揮驚豔全場。'},
+ {key:'clutch',cat:'growth',emoji:'🧲',name:'關鍵先生',kicker:'MR. CLUTCH',title:'🧲 關鍵先生',rule:'達出賽門檻且實際勝率超越得失分預期勝率最多',desc:'大心臟終結者！比帳面得失分更會把握關鍵分，膠著戰局總能驚險收下勝利。'},
+ {key:'asksky',cat:'growth',emoji:'☁️',name:'問天',kicker:'ASK THE SKY',title:'☁️ 問天',rule:'達出賽門檻且得失分預期勝率高於實際勝率最多',desc:'實力遠勝帳面戰績的「問天」代表！明明得失分很漂亮卻總差那臨門一腳，運氣總在考驗你。'},
+ {key:'potsticker',cat:'growth',emoji:'🥟',name:'黃金鍋貼王',kicker:'NEVER GIVE UP',title:'🥟 黃金鍋貼王',rule:'生涯累計惜敗次數全團最多（至少 1 次）',desc:'永不放棄的纏鬥高手！次次都能把對手逼進膠著激戰，拼戰精神滿分。'}
+];
+function computeClubHonors(club=clubData){
+ const summary=computeCareerSummary(club);
+ const played=summary.filter(c=>c.games>0);
+ const maxGames=played.reduce((m,c)=>Math.max(m,c.games),0);
+ const avgGames=played.length?played.reduce((s,c)=>s+c.games,0)/played.length:0;
+ const minAwardGames=played.length?Math.min(maxGames,Math.max(2,Math.ceil(avgGames*0.45))):2;
+ const pickBest=(cands,valFn,mode='max')=>{
+  if(!cands.length)return{winners:[],bestVal:null};
+  let bestVal=mode==='min'?Infinity:-Infinity;
+  const scored=cands.map(c=>({c,v:valFn(c)})).filter(x=>Number.isFinite(x.v));
+  scored.forEach(x=>{if(mode==='min'?x.v<bestVal:x.v>bestVal)bestVal=x.v});
+  if(!Number.isFinite(bestVal))return{winners:[],bestVal:null};
+  return{winners:scored.filter(x=>Math.abs(x.v-bestVal)<=1e-9).map(x=>x.c),bestVal};
+ };
+ const qualified=played.filter(c=>c.games>=minAwardGames);
+ const qualPts=qualified.filter(c=>c.hasPointScores);
+ const evaluators={
+  mvp:()=>{
+   const res=pickBest(qualified.filter(c=>c.opsPlus!==null),c=>c.opsPlus,'max');
+   return{...res,fmt:c=>`OPS+ ${c.opsPlus}`,sub:c=>`勝率 ${c.rateText} · ${c.games}場`,vacantReason:`需至少出賽 ${minAwardGames} 場`};
+  },
+  wins:()=>{
+   const res=pickBest(played.filter(c=>c.wins>=1),c=>c.wins,'max');
+   return{...res,fmt:c=>`${c.wins} 勝`,sub:c=>`${c.wins}勝 ${c.losses}敗（${c.rateText}）`,vacantReason:'尚無勝場紀錄'};
+  },
+  winrate:()=>{
+   const res=pickBest(qualified,c=>c.rate,'max');
+   return{...res,fmt:c=>c.rateText,sub:c=>`${c.wins}勝 ${c.losses}敗 · ${c.games}場`,vacantReason:`需至少出賽 ${minAwardGames} 場`};
+  },
+  dominance:()=>{
+   const res=pickBest(qualPts.filter(c=>c.pfPaRatio!==null),c=>c.pfPaRatio,'max');
+   return{...res,fmt:c=>`比值 ${c.pfPaText}`,sub:c=>`得 ${c.pointsFor} / 失 ${c.pointsAgainst}（${c.pointDiff>=0?'+':''}${c.pointDiff}）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
+  },
+  champ:()=>{
+   const res=pickBest(played.filter(c=>c.gold>=1),c=>c.gold,'max');
+   return{...res,fmt:c=>`${c.gold} 冠`,sub:c=>`頒獎台累計 🥇${c.gold} 🥈${c.silver} 🥉${c.bronze}`,vacantReason:'尚無球聚奪冠紀錄'};
+  },
+  offense:()=>{
+   const res=pickBest(qualPts.filter(c=>c.pfPerGame!==null),c=>c.pfPerGame,'max');
+   return{...res,fmt:c=>`場均 ${c.pfPerGame.toFixed(1)} 分`,sub:c=>`累計得分 ${c.pointsFor}（${c.games}場）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
+  },
+  defense:()=>{
+   const res=pickBest(qualPts.filter(c=>c.paPerGame!==null),c=>c.paPerGame,'min');
+   return{...res,fmt:c=>`場均失 ${c.paPerGame.toFixed(1)} 分`,sub:c=>`累計失分 ${c.pointsAgainst}（${c.games}場）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
+  },
+  slayer:()=>{
+   const res=pickBest(played.filter(c=>c.beatEliteCount>=1),c=>c.beatEliteCount,'max');
+   return{...res,fmt:c=>`${c.beatEliteCount} 次`,sub:c=>`累計擊敗強敵 ${c.beatEliteCount} 次`,vacantReason:'尚無擊敗強敵紀錄'};
+  },
+  upset:()=>{
+   const res=pickBest(played.filter(c=>c.upsetCount>=1),c=>c.upsetCount,'max');
+   return{...res,fmt:c=>`${c.upsetCount} 次`,sub:c=>`累計爆冷勝出 ${c.upsetCount} 次`,vacantReason:'尚無爆冷勝出紀錄'};
+  },
+  mip:()=>{
+   const res=pickBest(played.filter(c=>c.improveDelta!==null&&c.improveDelta>0.5),c=>c.improveDelta,'max');
+   return{...res,fmt:c=>`+${c.improveDelta.toFixed(1)} 戰力`,sub:c=>`勝率 ${Math.round(c.improveEarlyRate*100)}% → ${Math.round(c.improveRecentRate*100)}%（出席 ${c.sessions} 次）`,vacantReason:'需有球友出席 2 次以上且呈正向成長'};
+  },
+  breakout:()=>{
+   const res=pickBest(played.filter(c=>c.breakoutDelta!==null&&c.breakoutDelta>1.0),c=>c.breakoutDelta,'max');
+   return{...res,fmt:c=>`+${c.breakoutDelta.toFixed(1)} 爆發`,sub:c=>`${c.breakoutDate} 單日勝率 ${Math.round(c.breakoutRate*100)}%（生涯 ${c.rateText}）`,vacantReason:'需有球友出席 2 次以上且單日超常發揮'};
+  },
+  clutch:()=>{
+   const res=pickBest(qualPts.filter(c=>c.clutchDiff!==null&&c.clutchDiff>0.005),c=>c.clutchDiff,'max');
+   return{...res,fmt:c=>`超預期 +${Math.round(c.clutchDiff*100)}%`,sub:c=>`實拿勝率 ${c.rateText} vs 預期 ${Math.round(c.expectedWinRate*100)}%`,vacantReason:`尚無實拿勝率高於預期者（門檻 ${minAwardGames} 場）`};
+  },
+  asksky:()=>{
+   const res=pickBest(qualPts.filter(c=>c.clutchDiff!==null&&c.clutchDiff<-0.005),c=>-c.clutchDiff,'max');
+   return{...res,fmt:c=>`預期高 ${Math.round(-c.clutchDiff*100)}%`,sub:c=>`預期勝率 ${Math.round(c.expectedWinRate*100)}% vs 實拿 ${c.rateText}`,vacantReason:`尚無預期高於實拿勝率者（門檻 ${minAwardGames} 場）`};
+  },
+  potsticker:()=>{
+   const res=pickBest(played.filter(c=>c.closeLossCount>=1),c=>c.closeLossCount,'max');
+   return{...res,fmt:c=>`${c.closeLossCount} 次`,sub:c=>`累計惜敗 ${c.closeLossCount} 次`,vacantReason:'尚無惜敗紀錄'};
+  }
+ };
+ const honorsByMember=new Map();
+ const awards=CLUB_HONOR_DEFS.map(def=>{
+  const ev=evaluators[def.key]();
+  const winners=ev.winners.map(c=>({id:c.id,name:c.name,statText:ev.fmt(c),subText:ev.sub(c)}));
+  winners.forEach(w=>{
+   if(!honorsByMember.has(w.id))honorsByMember.set(w.id,[]);
+   honorsByMember.get(w.id).push({
+    key:def.key,cat:def.cat,emoji:def.emoji,name:def.name,title:def.title,
+    desc:def.desc,rule:def.rule,statText:w.statText,subText:w.subText,tiedCount:winners.length
+   });
+  });
+  return{
+   ...def,
+   vacant:winners.length===0,
+   winners,
+   heroText:winners.length?winners[0].statText:'尚待解鎖',
+   subText:winners.length?(winners.length===1?winners[0].subText:`${winners.length} 人並列 · ${winners[0].subText}`):ev.vacantReason
+  };
+ });
+ return{summary,minAwardGames,awards,honorsByMember,sessionCount:Object.keys(club?.sessions||{}).length};
 }
 function buildCareerSeedMap(club=clubData){
  const map=new Map();
@@ -5426,8 +5658,9 @@ async function handleImportClubJson(ev){
  finally{if(ev?.target)ev.target.value=''}
 }
 function setClubTab(tab){
- clubTab=['career','sessions','manage'].includes(tab)?tab:'manage';
- ['career','sessions','manage'].forEach(t=>{
+ clubTab=['career','honors','sessions','manage'].includes(tab)?tab:'manage';
+ if(clubTab!=='career')activeHonorExplain=null;
+ ['career','honors','sessions','manage'].forEach(t=>{
   $('club-tab-'+t)?.classList.toggle('active',t===clubTab);
   $('club-pane-'+t)?.classList.toggle('hidden',t!==clubTab);
  });
@@ -5437,6 +5670,46 @@ function setCareerSort(mode){
  careerSortMode=mode;
  document.querySelectorAll('#club-pane-career [data-csort]').forEach(b=>b.classList.toggle('active',b.dataset.csort===mode));
  renderClubCareerTab();
+}
+function toggleHonorGuide(){
+ honorGuideOpen=!honorGuideOpen;
+ renderClubHonorsTab();
+}
+function jumpToCareerOpsSort(){
+ clubTab='career';
+ activeHonorExplain=null;
+ careerSortMode='opsPlus';
+ ['career','honors','sessions','manage'].forEach(t=>{
+  $('club-tab-'+t)?.classList.toggle('active',t===clubTab);
+  $('club-pane-'+t)?.classList.toggle('hidden',t!==clubTab);
+ });
+ document.querySelectorAll('#club-pane-career [data-csort]').forEach(b=>b.classList.toggle('active',b.dataset.csort==='opsPlus'));
+ renderClubModal();
+}
+function showHonorTitleExplain(key,memberId){
+ if(activeHonorExplain&&activeHonorExplain.key===key&&activeHonorExplain.memberId===memberId){
+  activeHonorExplain=null;
+ }else{
+  activeHonorExplain={key,memberId};
+ }
+ renderCareerExplainBox(computeClubHonors(clubData));
+ if(activeHonorExplain)$('career-explain-slot')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeHonorTitleExplain(){
+ activeHonorExplain=null;
+ renderCareerExplainBox(computeClubHonors(clubData));
+}
+function renderCareerExplainBox(hData){
+ const slot=$('career-explain-slot');if(!slot)return;
+ if(!activeHonorExplain){slot.innerHTML='';return}
+ const award=(hData?.awards||[]).find(a=>a.key===activeHonorExplain.key);
+ if(!award){activeHonorExplain=null;slot.innerHTML='';return}
+ const winner=award.winners.find(w=>w.id===activeHonorExplain.memberId)||award.winners[0];
+ const member=hData?.summary?.find(c=>c.id===activeHonorExplain.memberId);
+ const whoName=winner?.name||member?.name||'';
+ const tiedNote=award.winners.length>1?`（共 ${award.winners.length} 人並列）`:'';
+ const subLabel=award.title.includes(award.name)?award.kicker:award.name;
+ slot.innerHTML=`<div class="honor-explain-box" role="region" aria-label="稱號說明"><div class="honor-explain-head"><div class="honor-explain-title">${escapeHtml(award.title)} <span style="font-size:11.5px;color:#8cc8f2;font-weight:700">· ${escapeHtml(subLabel)}</span></div><button type="button" class="btn-mini" onclick="closeHonorTitleExplain()">✕ 關閉</button></div><div style="margin-bottom:5px">${escapeHtml(award.desc)}</div><div style="font-size:11.5px;color:#9fc0db"><strong>評選依據：</strong>${escapeHtml(award.rule)}</div>${winner?`<div style="font-size:11.5px;color:#e7ff9e;margin-top:3px"><strong>${escapeHtml(whoName)}</strong>${tiedNote}：${escapeHtml(winner.statText)}（${escapeHtml(winner.subText)}）</div>`:''}<div style="margin-top:8px;display:flex;justify-content:flex-end"><button type="button" class="btn-mini ok" onclick="setClubTab('honors')">🏅 前往榮耀殿堂看全部 14 獎</button></div></div>`;
 }
 function toggleSessionDetail(sid){
  expandedSessionId=expandedSessionId===sid?null:sid;
@@ -5449,9 +5722,13 @@ function openClubModal(tab=null){
  $('club-modal').classList.remove('hidden');
  refreshClubFromFirebase(false);
 }
-function closeClubModal(){$('club-modal')?.classList.add('hidden');if(!ROOM_ID)openLobbyModal();else if(!currentState.initialized)openSetupModal()}
+function closeClubModal(){activeHonorExplain=null;$('club-modal')?.classList.add('hidden');if(!ROOM_ID)openLobbyModal();else if(!currentState.initialized)openSetupModal()}
 function compareCareerStats(a,b,mode){
  const diffEps=(x,y)=>Math.abs(x-y)>RANK_EPS?(x-y):0;
+ if(mode==='opsPlus'){
+  const oa=a.opsPlus===null?-1:a.opsPlus,ob=b.opsPlus===null?-1:b.opsPlus;
+  return (ob-oa)||diffEps(b.rate,a.rate)||(b.games-a.games);
+ }
  if(mode==='avgPoints')return diffEps(b.avgPoints,a.avgPoints)||diffEps(b.rate,a.rate)||(b.games-a.games);
  if(mode==='sessions')return (b.sessions-a.sessions)||(b.games-a.games)||diffEps(b.rate,a.rate);
  if(mode==='gold')return (b.gold-a.gold)||(b.silver-a.silver)||(b.bronze-a.bronze)||diffEps(b.rate,a.rate);
@@ -5460,8 +5737,10 @@ function compareCareerStats(a,b,mode){
 }
 function renderClubCareerTab(){
  const box=$('club-career-list');if(!box)return;
- const list=computeCareerSummary(clubData);
- if(!list.length){box.innerHTML='<p class="hint" style="text-align:center;padding:24px 0">尚無註冊球友，請先到「🪪 球友名片與註冊」建立名片！</p>';return}
+ const hData=computeClubHonors(clubData);
+ renderCareerExplainBox(hData);
+ const list=[...hData.summary];
+ if(!list.length){box.innerHTML='<p class="hint" style="text-align:center;padding:24px 0">尚無註冊球友，請先到「🪪 球友名片」建立名片！</p>';return}
  list.sort((a,b)=>compareCareerStats(a,b,careerSortMode)||String(a.name).localeCompare(String(b.name)));
  const ranks=[];
  for(let i=0;i<list.length;i++){
@@ -5469,17 +5748,53 @@ function renderClubCareerTab(){
  }
  const rCounts=new Map();
  ranks.forEach(r=>rCounts.set(r,(rCounts.get(r)||0)+1));
- box.innerHTML=list.map((c,i)=>{
+ const hasAnyHonors=hData.honorsByMember.size>0;
+ const tipHtml=hasAnyHonors?'<div style="font-size:11.5px;color:#8fb6d6;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>💡 點擊球友身上的榮耀稱號，可查看稱號意思與評選依據（OPS+ 100 為全團平均）</span><button type="button" class="btn-mini" onclick="setClubTab(\'honors\')">🏅 榮耀殿堂</button></div>':'';
+ box.innerHTML=tipHtml+list.map((c,i)=>{
   const rk=ranks[i],isTied=(rCounts.get(rk)||0)>1&&c.games>0;
-  const hero=careerSortMode==='avgPoints'?(c.pointsGames?`${c.avgPointsText} PTS`:'-'):careerSortMode==='sessions'?`${c.sessions} 次`:careerSortMode==='gold'?`🥇 ${c.gold}`:careerSortMode==='special'?`🏆 ${c.specialAwardsTotal} 獎`:c.rateText;
+  const hero=careerSortMode==='opsPlus'?(c.opsPlus!==null?`OPS+ ${c.opsPlus}`:'-'):careerSortMode==='avgPoints'?(c.pointsGames?`${c.avgPointsText} PTS`:'-'):careerSortMode==='sessions'?`${c.sessions} 次`:careerSortMode==='gold'?`🥇 ${c.gold}`:careerSortMode==='special'?`🏆 ${c.specialAwardsTotal} 獎`:c.rateText;
   const titleTag=c.title?`<span class="profile-title-tag">${escapeHtml(c.title)}</span>`:'';
   const tiedTag=isTied?'<span class="badge-tied">並列</span>':'';
+  const opsCls=c.opsPlus!==null?(c.opsPlus>=110?'elite':(c.opsPlus>=100?'good':'')):'';
+  const opsBadge=c.opsPlus!==null?` <span class="ops-badge ${opsCls}" title="綜合戰力指數（100 為全團平均）">OPS+ ${c.opsPlus}</span>`:'';
   const quoteHtml=c.quote?`<div class="profile-quote-line">「${escapeHtml(c.quote)}」</div>`:'';
   const medals=(c.gold||c.silver||c.bronze)?`<span class="career-medals">${c.gold?`🥇${c.gold}`:''} ${c.silver?`🥈${c.silver}`:''} ${c.bronze?`🥉${c.bronze}`:''}</span>`:'';
+  const myHonors=hData.honorsByMember.get(c.id)||[];
+  const honorStrip=myHonors.length?`<div class="honor-badge-strip">${myHonors.map(h=>`<button type="button" class="honor-title-btn cat-${h.cat}" onclick="showHonorTitleExplain('${escapeHtml(h.key)}','${escapeHtml(c.id)}')" title="點擊查看「${escapeHtml(h.title)}」說明">${escapeHtml(h.title)}</button>`).join('')}</div>`:'';
   const specialAwardsHtml=(c.upsetAwards||c.eliteAwards||c.closeAwards)?`<div class="career-awards-strip">${c.upsetAwards?`<span class="career-pill award-upset">⚡ 最強黑馬 ×${c.upsetAwards}</span>`:''}${c.eliteAwards?`<span class="career-pill award-elite">🎯 王牌殺手 ×${c.eliteAwards}</span>`:''}${c.closeAwards?`<span class="career-pill award-close">🥟 鍋貼王 ×${c.closeAwards}</span>`:''}</div>`:'';
   const bonuses=(c.upsetCount||c.beatEliteCount||c.closeLossCount)?`<div class="career-bonus-strip">${c.upsetCount?`<span class="career-pill gold">⚡ 爆冷 ×${c.upsetCount}</span>`:''}${c.beatEliteCount?`<span class="career-pill gold">🎯 擊敗強敵 ×${c.beatEliteCount}</span>`:''}${c.closeLossCount?`<span class="career-pill">💪 惜敗 ×${c.closeLossCount}</span>`:''}</div>`:'';
-  return`<div class="career-row"><div class="career-row-top"><div><span class="career-rank">#${rk}</span><span class="career-name">${escapeHtml(c.name)}</span>${tiedTag}${titleTag} ${medals}</div><div class="career-hero">${hero}</div></div>${quoteHtml}<div class="career-meta"><span>出席 ${c.sessions} 次</span><span>共 ${c.games} 場（${c.wins}勝 ${c.losses}敗 · ${c.rateText}）</span>${c.pointsGames?`<span>積分均 ${c.avgPointsText} PTS（${c.pointsGames}場）</span>`:''}</div>${specialAwardsHtml}${bonuses}</div>`;
+  return`<div class="career-row"><div class="career-row-top"><div><span class="career-rank">#${rk}</span><span class="career-name">${escapeHtml(c.name)}</span>${tiedTag}${opsBadge}${titleTag} ${medals}</div><div class="career-hero">${hero}</div></div>${quoteHtml}<div class="career-meta"><span>出席 ${c.sessions} 次</span><span>共 ${c.games} 場（${c.wins}勝 ${c.losses}敗 · ${c.rateText}）</span>${c.hasPointScores?`<span>得失比 ${c.pfPaText}</span>`:''}${c.pointsGames?`<span>積分均 ${c.avgPointsText} PTS（${c.pointsGames}場）</span>`:''}</div>${honorStrip}${specialAwardsHtml}${bonuses}</div>`;
  }).join('');
+}
+function renderClubHonorsTab(){
+ const box=$('club-honors-body');if(!box)return;
+ const hData=computeClubHonors(clubData);
+ const unlockedCnt=hData.awards.filter(a=>!a.vacant).length;
+ const guideHtml=`<button type="button" class="honor-guide-toggle" onclick="toggleHonorGuide()"><span>📖 稱號與 OPS+ 計算說明（已解鎖 ${unlockedCnt} / ${hData.awards.length} 項）</span><span>${honorGuideOpen?'收合 ▲':'展開 ▼'}</span></button>${honorGuideOpen?`<div class="honor-guide-body"><div style="margin-bottom:6px"><strong>📊 什麼是 OPS+（綜合戰力指數）？</strong><br>參考職棒 OPS+ 概念，以 <strong>100 為全團平均水準</strong>：<strong>110 以上</strong>代表頂尖王牌、<strong>100～109</strong> 高於全團平均。公式綜合「勝率 + 得失分占比 + 場均積分」，並加入 2 場平滑修正避免單場樣本偏差。</div><div style="margin-bottom:6px"><strong>🧲 關鍵先生 vs ☁️ 問天怎麼算？</strong><br>參考棒球畢達哥拉斯預期勝率（得分² ÷ (得分² + 失分²)）。實拿勝率超越預期最多即為 <strong>🧲 關鍵先生</strong>；預期勝率遠高於實拿勝率則獲封 <strong>☁️ 問天</strong>。</div><div><strong>🎯 目前評選門檻：</strong>已累計 <strong>${hData.sessionCount} 次球聚</strong>。比例類獎項（MVP、勝率王、統治王、攻防王、關鍵先生、問天）門檻為 <strong>至少出賽 ${hData.minAwardGames} 場</strong>；累計類達 1 次即上榜；進步與單日爆發獎需出席 2 次以上球聚。</div></div>`:''}`;
+ const emptyBanner=hData.sessionCount===0?'<div class="honor-guide-body" style="border-color:#446482;color:#d6e9fa">尚未存入球聚紀錄，先來預覽全團 14 項榮耀稱號與解鎖條件！打完球聚後點「💾 存入紀錄」就會自動頒發。</div>':'';
+ const sectionsHtml=CLUB_HONOR_CATEGORIES.map(cat=>{
+  const cards=hData.awards.filter(a=>a.cat===cat.key).map(a=>{
+   const winnerHtml=a.vacant?'<span style="color:#7e98b0">尚待解鎖</span>':`${a.winners.map(w=>escapeHtml(w.name)).join(' & ')}${a.winners.length>1?'<span class="badge-tied" style="margin-left:6px">並列</span>':''}`;
+   return`<article class="honor-card cat-${a.cat}${a.vacant?' vacant':''}"><div class="honor-card-top"><div><div class="honor-kicker">${escapeHtml(a.kicker)}</div><div class="honor-award-name"><span>${a.emoji}</span><span>${escapeHtml(a.name)}</span></div></div><span class="honor-title-pill">${escapeHtml(a.title)}</span></div><div class="honor-winner-line"><div class="honor-winner-name">${winnerHtml}</div><div class="honor-winner-val">${escapeHtml(a.heroText)}</div></div><div style="font-size:11px;color:#b8d3e8;font-weight:700">${escapeHtml(a.subText)}</div><div class="honor-card-desc">${escapeHtml(a.desc)}</div></article>`;
+  }).join('');
+  return`<div class="honor-sec-head">${cat.label}</div><div class="honor-grid">${cards}</div>`;
+ }).join('');
+ const opsList=hData.summary.filter(c=>c.opsPlus!==null).sort((a,b)=>compareCareerStats(a,b,'opsPlus')||String(a.name).localeCompare(String(b.name)));
+ const unplayedCnt=hData.summary.length-opsList.length;
+ let opsTableHtml='';
+ if(opsList.length){
+  const maxOps=Math.max(140,...opsList.map(c=>c.opsPlus));
+  const opsRanks=[];
+  for(let i=0;i<opsList.length;i++){
+   opsRanks.push(i>0&&compareCareerStats(opsList[i-1],opsList[i],'opsPlus')===0?opsRanks[i-1]:i+1);
+  }
+  opsTableHtml=`<div class="honor-ops-table"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px"><strong style="font-size:13px;color:#eef6fc">📊 全團 OPS+ 戰力一覽（100 = 全團平均）</strong><button type="button" class="btn-mini" onclick="jumpToCareerOpsSort()">🏆 到生涯總榜排序</button></div>${opsList.map((c,i)=>{
+   const pct=Math.max(12,Math.min(100,Math.round((c.opsPlus/maxOps)*100)));
+   const cls=c.opsPlus>=110?'elite':(c.opsPlus>=100?'good':'');
+   return`<div class="honor-ops-row"><strong style="color:#ffd980">#${opsRanks[i]}</strong><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong>${escapeHtml(c.name)}</strong> <span style="font-size:11px;color:#8ba7be">${c.wins}勝${c.losses}敗 · ${c.rateText}</span></div><div class="honor-ops-bar"><div style="width:${pct}%"></div></div><span class="ops-badge ${cls}">OPS+ ${c.opsPlus}</span></div>`;
+  }).join('')}${unplayedCnt>0?`<div style="font-size:11px;color:#85a0b8;margin-top:6px">另有 ${unplayedCnt} 位已註冊球友尚無出賽紀錄</div>`:''}</div>`;
+ }
+ box.innerHTML=guideHtml+emptyBanner+sectionsHtml+opsTableHtml;
 }
 function renderClubSessionsTab(){
  const box=$('club-sessions-list');if(!box)return;
@@ -5514,13 +5829,13 @@ function renderClubManageTab(){
   const st=careerMap.get(m.id);
   const titleTag=m.title?`<span class="profile-title-tag">${escapeHtml(m.title)}</span>`:'';
   const quoteHtml=m.quote?`<div class="profile-quote-line">「${escapeHtml(m.quote)}」</div>`:'';
-  const sub=st&&st.games?`出席 ${st.sessions} 次 · ${st.wins}勝${st.losses}敗（${st.rateText}）`:'尚無歷史戰績';
+  const sub=st&&st.games?`出席 ${st.sessions} 次 · ${st.wins}勝${st.losses}敗（${st.rateText}${st.opsPlus!==null?` · OPS+ ${st.opsPlus}`:''}）`:'尚無歷史戰績';
   return`<div class="club-member-row"><div style="min-width:0;flex:1"><div><strong>${escapeHtml(m.name)}</strong>${titleTag}</div>${quoteHtml}<div class="roster-meta" style="margin-top:2px">${sub}</div></div><div style="display:flex;gap:5px;flex-shrink:0"><button type="button" class="btn-mini ok" onclick="startEditModalProfile('${escapeHtml(m.id)}')">✏️ 編輯</button><button type="button" class="btn-mini danger" onclick="deleteClubMember('${escapeHtml(m.id)}')">移除</button></div></div>`;
  }).join(''):'<p class="hint">尚無註冊球友，請在上方填寫暱稱、稱號與名言建立第一張名片。</p>';
 }
 function renderClubModal(){
  const idEl=$('club-conn-id');if(idEl)idEl.textContent=`${getClubMemberList(clubData).length} 人 · ${Object.keys(clubData?.sessions||{}).length} 次球聚`;
- renderClubCareerTab();renderClubSessionsTab();renderClubManageTab();
+ renderClubCareerTab();renderClubHonorsTab();renderClubSessionsTab();renderClubManageTab();
 }
 // Setup & Roster Quick-Import Regulars
 function getSetupPlayerNames(){return String($('opt-players')?.value||'').split(/[,，\n]+/).map(s=>s.trim()).filter(Boolean)}
