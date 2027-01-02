@@ -1648,6 +1648,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 .honor-title-btn{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:900;border:1px solid rgba(255,212,71,.48);background:linear-gradient(180deg,rgba(255,212,71,.16),rgba(170,120,20,.1));color:#ffe99e;cursor:pointer;transition:transform .12s,filter .15s}
 .honor-title-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
 .honor-title-btn.cat-combat{border-color:rgba(244,63,94,.52);background:rgba(244,63,94,.14);color:#ffc4d0}
+.honor-title-btn.cat-duo{border-color:rgba(52,211,153,.52);background:rgba(16,185,129,.15);color:#b7ffdf}
 .honor-title-btn.cat-growth{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.14);color:#c7efff}
 .honor-explain-box{background:linear-gradient(135deg,#122438,#0c1927);border:1px solid #4ca6dc;border-radius:10px;padding:11px 12px;margin-bottom:10px;font-size:12px;color:#d6ecfc;line-height:1.55;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .honor-explain-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
@@ -1664,6 +1665,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 .honor-card{background:linear-gradient(180deg,#0f1c2b,#09121c);border:1px solid #31485e;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden}
 .honor-card.cat-core{border-color:rgba(255,212,71,.42);background:linear-gradient(180deg,#1a1a12,#0b131d)}
 .honor-card.cat-combat{border-color:rgba(255,107,134,.38);background:linear-gradient(180deg,#1c1219,#0b121c)}
+.honor-card.cat-duo{border-color:rgba(52,211,153,.42);background:linear-gradient(180deg,#0d1f1b,#09131c)}
 .honor-card.cat-growth{border-color:rgba(56,189,248,.4);background:linear-gradient(180deg,#0e1e2e,#09121c)}
 .honor-card.vacant{opacity:.65;border-style:dashed}
 .honor-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -1671,11 +1673,13 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 .honor-award-name{font-size:14px;font-weight:900;color:#f4f9fd;display:flex;align-items:center;gap:5px}
 .honor-title-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:900;background:rgba(255,212,71,.16);border:1px solid rgba(255,212,71,.45);color:#ffe999;white-space:nowrap}
 .honor-card.cat-combat .honor-title-pill{background:rgba(244,63,94,.16);border-color:rgba(255,107,134,.48);color:#ffc4d0}
+.honor-card.cat-duo .honor-title-pill{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.5);color:#b7ffdf}
 .honor-card.cat-growth .honor-title-pill{background:rgba(56,189,248,.16);border-color:rgba(106,216,255,.48);color:#c7efff}
 .honor-winner-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07)}
 .honor-winner-name{font-size:16px;font-weight:900;color:#fff}
 .honor-winner-val{font:900 16px 'Barlow Condensed','Noto Sans TC',sans-serif;color:var(--lime);white-space:nowrap}
 .honor-card.cat-core .honor-winner-val{color:#ffe47a}
+.honor-card.cat-duo .honor-winner-val{color:#6ee7b7}
 .honor-card.cat-growth .honor-winner-val{color:#7dd3fc}
 .honor-card-desc{font-size:11px;color:#93adc4;line-height:1.45}
 .honor-ops-table{background:#08121d;border:1px solid #2b4258;border-radius:10px;padding:10px 11px;margin-top:12px}
@@ -1718,8 +1722,8 @@ const sanitizeRoomId=raw=>String(raw||'').trim().replace(/[.#$\[\]\/]/g,'-').sli
 const sanitizeEventId=raw=>String(raw||'').trim().replace(/[.#$\[\]\/\s]/g,'-').slice(0,64);
 const sanitizeClubId=raw=>String(raw||'').trim().toLowerCase().replace(/[.#$\[\]\/\s]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48);
 const sanitizeCourtView=raw=>{const v=String(raw||'').trim().toUpperCase();return(v==='ALL'||COURT_IDS.includes(v))?v:'A'};
-function createEmptyCourt(id='A'){return{id,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,openingServe:true,turnStartScore:0,swapStartA:false,swapStartB:false,teamAName:'藍隊',teamBName:'紅隊',courtSlots:[],setHistory:[],winner:null,history:[],matchContext:null,startedAt:Date.now(),updatedAt:0}}
-function createEmptyState(){return{initialized:false,sessionId:'',clubId:'',eventId:'',useCareerSeed:false,mode:'standard',scoringMode:'points',targetScore:11,winByTwo:true,sideChangeAt6:true,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',setHistory:[],players:[],courtSlots:[],activeCourts:['A'],courts:{A:createEmptyCourt('A')},priorityQueue:[],seqPointer:0,nextPreviewText:'',recentLineups:[],nextForced:[],rotationVersion:2,winner:null,history:[],updatedAt:0}}
+function createEmptyCourt(id='A'){return{id,scoreA:0,scoreB:0,maxTrailA:0,maxTrailB:0,servingTeam:'A',serverNumber:2,openingServe:true,turnStartScore:0,swapStartA:false,swapStartB:false,teamAName:'藍隊',teamBName:'紅隊',courtSlots:[],setHistory:[],winner:null,history:[],matchContext:null,startedAt:Date.now(),updatedAt:0}}
+function createEmptyState(){return{initialized:false,sessionId:'',clubId:'',eventId:'',useCareerSeed:false,mode:'standard',scoringMode:'points',targetScore:11,winByTwo:true,sideChangeAt6:true,scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,teamAName:'藍隊',teamBName:'紅隊',setHistory:[],players:[],courtSlots:[],activeCourts:['A'],courts:{A:createEmptyCourt('A')},priorityQueue:[],seqPointer:0,nextPreviewText:'',recentLineups:[],matchLogs:[],nextForced:[],rotationVersion:2,winner:null,history:[],updatedAt:0}}
 function isPointsMode(s){return !!(s&&s.mode!=='standard'&&s.scoringMode==='points')}
 function ensureCourts(s){
  if(!s||typeof s!=='object')return s;
@@ -3963,13 +3967,20 @@ function processCourtLogic(court,action,targetScore=11,winByTwo=true){
  const n=clone(court);n.history=n.history||[];
  if(typeof n.openingServe!=='boolean')n.openingServe=(n.servingTeam==='A'&&n.serverNumber===2&&n.scoreB===0);
  if(typeof n.turnStartScore!=='number')n.turnStartScore=n.servingTeam==='A'?n.scoreA:n.scoreB;
- if(action==='RESET'){Object.assign(n,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,openingServe:true,turnStartScore:0,winner:null,history:[]});return n}
+ if(typeof n.maxTrailA!=='number')n.maxTrailA=Math.max(0,(Number(n.scoreB)||0)-(Number(n.scoreA)||0));
+ if(typeof n.maxTrailB!=='number')n.maxTrailB=Math.max(0,(Number(n.scoreA)||0)-(Number(n.scoreB)||0));
+ if(action==='RESET'){Object.assign(n,{scoreA:0,scoreB:0,maxTrailA:0,maxTrailB:0,servingTeam:'A',serverNumber:2,openingServe:true,turnStartScore:0,winner:null,history:[]});return n}
  if(action==='UNDO'){const p=n.history.pop();if(p){Object.assign(n,p,{winner:null})}return n}
  if(n.winner)return n;
  if(!['SCORE','FAULT'].includes(action))return n;
- n.history.push({scoreA:n.scoreA,scoreB:n.scoreB,servingTeam:n.servingTeam,serverNumber:n.serverNumber,openingServe:n.openingServe,turnStartScore:n.turnStartScore});
+ n.history.push({scoreA:n.scoreA,scoreB:n.scoreB,maxTrailA:n.maxTrailA,maxTrailB:n.maxTrailB,servingTeam:n.servingTeam,serverNumber:n.serverNumber,openingServe:n.openingServe,turnStartScore:n.turnStartScore});
  if(n.history.length>30)n.history.shift();
- if(action==='SCORE'){n[n.servingTeam==='A'?'scoreA':'scoreB']++;n.winner=checkWinner(n,targetScore,winByTwo)}
+ if(action==='SCORE'){
+  n[n.servingTeam==='A'?'scoreA':'scoreB']++;
+  n.maxTrailA=Math.max(n.maxTrailA,n.scoreB-n.scoreA);
+  n.maxTrailB=Math.max(n.maxTrailB,n.scoreA-n.scoreB);
+  n.winner=checkWinner(n,targetScore,winByTwo);
+ }
  else if(n.serverNumber===1)n.serverNumber=2;
  else{n.servingTeam=n.servingTeam==='A'?'B':'A';n.serverNumber=1;n.openingServe=false;n.turnStartScore=n.servingTeam==='A'?n.scoreA:n.scoreB}
  return n;
@@ -4636,6 +4647,26 @@ async function dispatchAction(action,targetCourtId=null){
  }finally{setTimeout(()=>setBusyLock(false),350)}
 }
 function confirmReset(){const c=getCourtObj(currentState);if(confirm(`確定要將${isMultiCourt(currentState)?` ${c.id} 場`:'本局'}比分歸零重新開始嗎？`))dispatchAction('RESET',c.id)}
+function buildMatchLogRecord(state,court,winner,slots,ts=Date.now()){
+ const sA=Number(court?.scoreA)||0,sB=Number(court?.scoreB)||0;
+ const winScore=winner==='A'?sA:sB,loseScore=winner==='A'?sB:sA;
+ const target=Math.max(1,Number(state?.targetScore)||7);
+ const closeWin=(winScore-loseScore===1)||(!!state?.winByTwo&&winScore>target);
+ const shutout=loseScore<=1;
+ const winMaxTrail=winner==='A'?(Number(court?.maxTrailA)||0):(Number(court?.maxTrailB)||0);
+ const comeback=winMaxTrail>=3;
+ return{
+  ts,
+  teamA:slots.slice(0,2),
+  teamB:slots.slice(2,4),
+  winner,
+  scoreA:sA,
+  scoreB:sB,
+  closeWin,
+  shutout,
+  comeback
+ };
+}
 async function handleNextMatch(targetCourtId=null){
  if(isActionBusy||!ROOM_ID)return;setBusyLock(true);
  try{
@@ -4651,6 +4682,11 @@ async function handleNextMatch(targetCourtId=null){
   const bonusTags={};
   if(court.winner||court.scoreA||court.scoreB){court.setHistory.push({scoreA:court.scoreA,scoreB:court.scoreB});if(court.setHistory.length>6)court.setHistory.shift()}
   if(n.mode!=='standard'&&n.players?.length>=4&&finishedSlots.length===4){
+   if(winner){
+    n.matchLogs=Array.isArray(n.matchLogs)?n.matchLogs:[];
+    n.matchLogs.push(buildMatchLogRecord(n,court,winner,finishedSlots,Date.now()));
+    if(n.matchLogs.length>200)n.matchLogs.shift();
+   }
    const awards=ptsMode&&winner?computeMatchAwards(n,court,winner):[];
    const awardMap=new Map(awards.map(a=>[a.idx,a]));
    finishedSlots.forEach((idx,pos)=>{
@@ -4678,7 +4714,7 @@ async function handleNextMatch(targetCourtId=null){
    });
   }
   if(n.mode==='casual_rand'&&n.rotationVersion===2)recordSmartMatch(n,finishedSlots);
-  Object.assign(court,{scoreA:0,scoreB:0,servingTeam:'A',serverNumber:2,openingServe:true,turnStartScore:0,swapStartA:false,swapStartB:false,winner:null,history:[],matchContext:null,startedAt:Date.now()});
+  Object.assign(court,{scoreA:0,scoreB:0,maxTrailA:0,maxTrailB:0,servingTeam:'A',serverNumber:2,openingServe:true,turnStartScore:0,swapStartA:false,swapStartB:false,winner:null,history:[],matchContext:null,startedAt:Date.now()});
   delete n.podiumReveal;sideChangeNotified=false;
   if(n.mode==='casual_rand'&&n.rotationVersion===2){
    court.courtSlots=[];
@@ -5146,7 +5182,9 @@ function normalizeClubData(raw,id=CLUB_ID){
     targetScore:Number(v.targetScore)||7,winByTwo:!!v.winByTwo,
     totalMatches:Number(v.totalMatches)||0,playerCount:Number(v.playerCount)||0,
     podiumTop3:Array.isArray(v.podiumTop3)?v.podiumTop3:[],
-    entries:Array.isArray(v.entries)?v.entries:[]
+    specialAwards:Array.isArray(v.specialAwards)?v.specialAwards:[],
+    entries:Array.isArray(v.entries)?v.entries:(v.entries&&typeof v.entries==='object'?Object.values(v.entries):[]),
+    matchLogs:Array.isArray(v.matchLogs)?v.matchLogs:(v.matchLogs&&typeof v.matchLogs==='object'?Object.values(v.matchLogs):[])
    };
   });
  }
@@ -5272,16 +5310,31 @@ function computeCareerSummary(club=clubData){
    pointsGames:0,totalPoints:0,pointsFor:0,pointsAgainst:0,
    normPF7:0,normPA7:0,
    gold:0,officialGold:0,silver:0,bronze:0,upsetCount:0,beatEliteCount:0,closeLossCount:0,
-   upsetAwards:0,eliteAwards:0,closeAwards:0,sessionLogs:[]
+   upsetAwards:0,eliteAwards:0,closeAwards:0,
+   closeWinCount:0,shutoutCount:0,comebackCount:0,
+   curStreak:0,bestStreak:0,mlGames:0,mlWins:0,
+   teammateLift:null,teammateLiftGames:0,
+   sessionLogs:[]
   });
  });
  const sortedSessions=Object.values(club.sessions||{}).sort((a,b)=>(Number(a.savedAt)||0)-(Number(b.savedAt)||0));
  const parsedSessions=[];
+ const pairStats=new Map();
+ const addPairStat=(a,b,won)=>{
+  if(!a||!b||a===b||!map.has(a)||!map.has(b))return;
+  const id1=a<b?a:b,id2=a<b?b:a;
+  const key=`${id1}|${id2}`;
+  const cur=pairStats.get(key)||{key,id1,id2,games:0,wins:0};
+  cur.games+=1;
+  if(won)cur.wins+=1;
+  pairStats.set(key,cur);
+ };
  sortedSessions.forEach(ses=>{
   const isPts=ses.scoringMode==='points';
   const targetScore=Math.max(1,Number(ses.targetScore)||7);
   const scale7=7/targetScore;
   const entries=Array.isArray(ses.entries)?ses.entries:(ses.entries&&typeof ses.entries==='object'?Object.values(ses.entries):[]);
+  const mLogs=Array.isArray(ses.matchLogs)?ses.matchLogs:(ses.matchLogs&&typeof ses.matchLogs==='object'?Object.values(ses.matchLogs):[]);
   const pCnt=Math.max(Number(ses.playerCount)||0,entries.length);
   const sizeW=getSessionSizeWeight(pCnt);
   const isOfficialSize=pCnt>=6;
@@ -5336,8 +5389,53 @@ function computeCareerSummary(club=clubData){
     avgPoints:isPts?(Number(e.totalPoints)||0)/g:null,isPts
    });
   });
+  // Process chronological per-match logs for streaks, pairs, teammate lift, close wins, shutouts & comebacks
+  [...mLogs].sort((a,b)=>(Number(a.ts)||0)-(Number(b.ts)||0)).forEach(ml=>{
+   const tA=Array.isArray(ml.teamA)?ml.teamA:[],tB=Array.isArray(ml.teamB)?ml.teamB:[];
+   const winA=ml.winner==='A';
+   const winners=winA?tA:tB,losers=winA?tB:tA;
+   if(tA.length===2)addPairStat(tA[0],tA[1],winA);
+   if(tB.length===2)addPairStat(tB[0],tB[1],!winA);
+   winners.forEach(mid=>{
+    if(!mid||!map.has(mid))return;
+    const st=map.get(mid);
+    st.mlGames+=1;st.mlWins+=1;
+    st.curStreak+=1;
+    if(st.curStreak>st.bestStreak)st.bestStreak=st.curStreak;
+    if(ml.closeWin)st.closeWinCount+=1;
+    if(ml.shutout)st.shutoutCount+=1;
+    if(ml.comeback)st.comebackCount+=1;
+   });
+   losers.forEach(mid=>{
+    if(!mid||!map.has(mid))return;
+    const st=map.get(mid);
+    st.mlGames+=1;
+    st.curStreak=0;
+   });
+  });
  });
  const rawList=[...map.values()];
+ // Compute teammate lift (✨ 古亭妹) from pairStats
+ rawList.forEach(stA=>{
+  let liftSum=0,liftGames=0;
+  pairStats.forEach(p=>{
+   if(p.id1!==stA.id&&p.id2!==stA.id)return;
+   const otherId=p.id1===stA.id?p.id2:p.id1;
+   const stB=map.get(otherId);if(!stB)return;
+   const gWithout=stB.mlGames-p.games;
+   let baseRateB=null;
+   if(gWithout>=1)baseRateB=(stB.mlWins-p.wins)/gWithout;
+   else if(stB.games>p.games)baseRateB=stB.wins/stB.games;
+   if(baseRateB===null)return;
+   const rateWith=p.wins/p.games;
+   liftSum+=(rateWith-baseRateB)*p.games;
+   liftGames+=p.games;
+  });
+  if(liftGames>=3){
+   stA.teammateLift=liftSum/liftGames;
+   stA.teammateLiftGames=liftGames;
+  }
+ });
  // Pass 1 baseline player strength for field-strength (SOS) calculation
  const baseRatingMap=new Map();
  let sumRatingW=0,sumRatingVal=0;
@@ -5372,7 +5470,7 @@ function computeCareerSummary(club=clubData){
  const lgRate=sumWGames>0?Math.max(0.1,sumWWins/sumWGames):0.5;
  const lgShare=(sumWNormPF7+sumWNormPA7)>0?Math.max(0.1,sumWNormPF7/(sumWNormPF7+sumWNormPA7)):lgRate;
  const lgAvgPts=sumWPtsGames>0?(sumWTotalPts/sumWPtsGames):0;
- return rawList.map(st=>{
+ const summary=rawList.map(st=>{
   const rate=st.games?st.wins/st.games:-1;
   const wRate=st.wGames>0?st.wWins/st.wGames:-1;
   const avgPoints=st.pointsGames?st.totalPoints/st.pointsGames:-1;
@@ -5422,6 +5520,12 @@ function computeCareerSummary(club=clubData){
     }
    });
   }
+  let steadyStdDev=null;
+  const steadyPerfs=st.sessionLogs.filter(s=>s.games>=2).map(s=>calcSessionPerf(s.wins,s.games,s.normPF7,s.normPA7));
+  if(steadyPerfs.length>=2&&wRate>=0.5){
+   const mean=steadyPerfs.reduce((a,b)=>a+b,0)/steadyPerfs.length;
+   steadyStdDev=Math.sqrt(steadyPerfs.reduce((s,v)=>s+(v-mean)*(v-mean),0)/steadyPerfs.length);
+  }
   return{
    ...st,rate,rateText:st.games?Math.round(100*rate)+'%':'-',
    wRate,wRateText:st.wGames>0?Math.round(100*wRate)+'%':'-',
@@ -5430,16 +5534,24 @@ function computeCareerSummary(club=clubData){
    pointDiff:st.pointsFor-st.pointsAgainst,hasPointScores,pointShare,
    pfPerGame:pfPer7,paPerGame:paPer7,pfPer7,paPer7,pfPaRatio,pfPaText,expectedWinRate,clutchDiff,opsPlus,
    improveDelta,improveEarlyPerf,improveRecentPerf,improveEarlyRate,improveRecentRate,
-   breakoutDelta,breakoutDate,breakoutPerf,breakoutCareerPerf,breakoutRate,
+   breakoutDelta,breakoutDate,breakoutPerf,breakoutCareerPerf,breakoutRate,steadyStdDev,
    podiumTotal:st.gold+st.silver+st.bronze,
    specialAwardsTotal:st.upsetAwards+st.eliteAwards+st.closeAwards
   };
  });
+ summary._pairList=[...pairStats.values()].map(p=>({
+  ...p,
+  name1:map.get(p.id1)?.name||'',
+  name2:map.get(p.id2)?.name||'',
+  rate:p.games?p.wins/p.games:0
+ }));
+ return summary;
 }
 const CLUB_HONOR_CATEGORIES=[
  {key:'core',label:'🏆 實力核心組'},
  {key:'combat',label:'⚔️ 攻防與硬仗組'},
- {key:'growth',label:'✨ 成長、高光與球風組'}
+ {key:'duo',label:'🤝 默契與連勝組'},
+ {key:'growth',label:'✨ 成長、球風與特別榮耀組'}
 ];
 const CLUB_HONOR_DEFS=[
  {key:'mvp',cat:'core',emoji:'👑',name:'MVP',kicker:'MOST VALUABLE PLAYER',title:'👑 MVP',rule:'達出賽門檻且綜合戰力指數 PWR+（含人數權重與同場強度修正）全團最高',desc:'全團綜合實力最強的王牌！融合加權勝率、7 分制得失分占比、場均積分與同場對手強度，以 100 為全團平均。'},
@@ -5447,12 +5559,22 @@ const CLUB_HONOR_DEFS=[
  {key:'winrate',cat:'core',emoji:'🎯',name:'勝率王',kicker:'WIN RATE LEADER',title:'🎯 勝率王',rule:'達出賽門檻且生涯加權勝率全團最高',desc:'穩定度與效率天花板！只要上場就是最令人安心的勝利保證。'},
  {key:'dominance',cat:'core',emoji:'🛡️',name:'統治王',kicker:'DOMINANCE KING',title:'🛡️ 球場統治者',rule:'達出賽門檻且標準化得失分比（7 分制＋人數加權）全團最高',desc:'不只會贏，還贏得最具壓制力！跨 5／7／11 分制與人數權重公平換算後，攻守壓制力全團第一。'},
  {key:'champ',cat:'core',emoji:'🏆',name:'冠軍王',kicker:'CHAMPIONSHIP KING',title:'🏆 冠軍王者',rule:'6 人以上正式球聚 🥇 奪冠次數全團最多（至少 1 冠）',desc:'大場面王者！最多次在 6 人以上球聚結算時站上頒獎台最高點。'},
+ {key:'podiumKing',cat:'core',emoji:'🏅',name:'頒獎台常客',kicker:'ALL-CLUB PODIUM',title:'🏅 頒獎台常客',rule:'生涯累計站上頒獎台（🥇＋🥈＋🥉）總次數全團最多',desc:'長期高檔輸出的常駐強者！不管拿金拿銀拿銅，頒獎台上永遠少不了他的身影。'},
+ {key:'allRounder',cat:'core',emoji:'💎',name:'全能之王',kicker:'ALL-AROUND LEGEND',title:'💎 全能戰神',rule:'同時持有最多其他榮耀殿堂獎項（至少持有 2 項）',desc:'六邊形全能戰士！不只單項突出，更是橫跨各項數據的獎項收割機。'},
  {key:'offense',cat:'combat',emoji:'⚔️',name:'得分王',kicker:'SCORING MACHINE',title:'⚔️ 進攻砲手',rule:'達出賽門檻且標準化場均得分（換算 7 分制＋人數加權）全團最高',desc:'火力全開的進攻發動機！將 5／7／11 分制統一換算為標準 7 分制後，場均得分全團最高。'},
  {key:'defense',cat:'combat',emoji:'🧱',name:'防禦王',kicker:'IRON DEFENSE',title:'🧱 銅牆鐵壁',rule:'達出賽門檻且標準化場均失分（換算 7 分制＋人數加權）全團最低',desc:'最難突破的鋼鐵防線！將 5／7／11 分制統一換算為標準 7 分制後，場均失分全團最低。'},
  {key:'slayer',cat:'combat',emoji:'🗡️',name:'王牌殺手',kicker:'ACE SLAYER',title:'🗡️ 王牌殺手',rule:'生涯累計擊敗強敵次數全團最多（至少 1 次）',desc:'遇強則強的強敵剋星！專挑高勝率／高積分對手正面硬剛並拿下勝利。'},
  {key:'upset',cat:'combat',emoji:'⚡',name:'最強黑馬',kicker:'DARK HORSE',title:'⚡ 最強黑馬',rule:'生涯累計爆冷勝出次數全團最多（至少 1 次）',desc:'最會製造驚喜的逆襲專家！在被看衰的對戰組合中屢屢翻盤搶勝。'},
+ {key:'closer',cat:'combat',emoji:'❤️‍🔥',name:'強心臟',kicker:'ICE IN VEINS',title:'❤️‍🔥 強心臟',rule:'1 分差或 Deuce 延長賽獲勝次數全團最多（至少 1 次，自單場紀錄起累計）',desc:'賽末點絕不手軟！越到 1 分差與 Deuce 生死關頭越冷靜，專收膠著大戰的強心臟。'},
+ {key:'shutout',cat:'combat',emoji:'🥒',name:'完封王',kicker:'PICKLE MASTER',title:'🥒 醃黃瓜大師',rule:'單場讓對手僅得 0～1 分獲勝次數全團最多（至少 1 次，自單場紀錄起累計）',desc:'匹克球界傳說中的「Pickled！」壓制大師，用滴水不漏的節奏送對手醃黃瓜。'},
+ {key:'comeback',cat:'combat',emoji:'🔄',name:'逆轉王',kicker:'COMEBACK MAGICIAN',title:'🔄 逆轉魔術師',rule:'單場曾落後 3 分以上最終翻盤獲勝次數全團最多（至少 1 次，自單場紀錄起累計）',desc:'比賽還沒結束就別想慶祝！落後 3 分以上照樣絕地大反攻的逆轉魔術師。'},
+ {key:'bestDuo',cat:'duo',emoji:'🤝',name:'最佳拍檔',kicker:'DREAM DUO',title:'🤝 黃金拍檔',rule:'兩人搭檔滿 3 場以上勝率最高組合（兩人合得，自單場紀錄起累計）',desc:'默契拉滿的天選雙打！只要這兩位站到同一邊，化學反應直接起飛。'},
+ {key:'bestTeammate',cat:'duo',emoji:'✨',name:'最佳隊友',kicker:'ULTIMATE PARTNER',title:'✨ 古亭妹',rule:'搭檔場數 ≥ 3 場且讓身邊隊友勝率提升幅度全團最高（自單場紀錄起累計）',desc:'人見人愛的神隊友！不管誰跟他搭檔，勝率都比平常更亮眼，自帶吸勝光環。'},
+ {key:'winStreak',cat:'duo',emoji:'☄️',name:'連勝王',kicker:'UNSTOPPABLE STREAK',title:'☄️ 連勝怪獸',rule:'歷史最長連勝場數全團最高（至少 2 連勝，可跨球聚延續）',desc:'手感一來誰都擋不住！創下全團最長連勝傳說的連勝怪獸。'},
  {key:'mip',cat:'growth',emoji:'🚀',name:'最佳進步獎',kicker:'MOST IMPROVED',title:'🚀 急速進化',rule:'出席 2 次以上球聚，近期戰力較早期進步幅度最大',desc:'肉眼可見的實力大躍進！把最近球聚與早期表現相比，進步幅度全團第一。'},
  {key:'breakout',cat:'growth',emoji:'💫',name:'單日爆發獎',kicker:'BREAKOUT STAR',title:'💫 單日爆發王',rule:'出席 2 次以上球聚，單日表現超越個人生涯平均幅度最大（含人數加權）',desc:'打出生涯代表作的高光之星！在某一次球聚徹底開無雙，超常發揮驚豔全場。'},
+ {key:'steady',cat:'growth',emoji:'🧭',name:'穩定先生',kicker:'QUALITY START',title:'🧭 穩定發揮',rule:'出席 2 次以上球聚且生涯勝率 ≥ 50%，各次球聚表現起伏最小',desc:'最讓人放心的優質輸出！不管哪天來打都不會失常，次次維持穩定高水準。'},
+ {key:'rookie',cat:'growth',emoji:'🌱',name:'新人王',kicker:'ROOKIE OF THE CLUB',title:'🌱 新人王',rule:'出席次數較少的新加入球友（1～3 次且至少 2 場）中 PWR+ 最高',desc:'初登場就驚豔全場的超新星！給剛加入球團的新朋友最閃亮的專屬榮耀。'},
  {key:'clutch',cat:'growth',emoji:'🧲',name:'關鍵先生',kicker:'MR. CLUTCH',title:'🧲 關鍵先生',rule:'達出賽門檻且實際勝率超越標準化得失分預期勝率最多',desc:'大心臟終結者！比帳面得失分更會把握關鍵分，膠著戰局總能驚險收下勝利。'},
  {key:'asksky',cat:'growth',emoji:'☁️',name:'問天',kicker:'ASK THE SKY',title:'☁️ 問天',rule:'達出賽門檻且標準化得失分預期勝率高於實際勝率最多',desc:'實力遠勝帳面戰績的「問天」代表！明明得失分很漂亮卻總差那臨門一腳，運氣總在考驗你。'},
  {key:'potsticker',cat:'growth',emoji:'🥟',name:'黃金鍋貼王',kicker:'NEVER GIVE UP',title:'🥟 黃金鍋貼王',rule:'生涯累計惜敗次數全團最多（至少 1 次）',desc:'永不放棄的纏鬥高手！次次都能把對手逼進膠著激戰，拼戰精神滿分。'},
@@ -5460,10 +5582,13 @@ const CLUB_HONOR_DEFS=[
 ];
 function computeClubHonors(club=clubData){
  const summary=computeCareerSummary(club);
+ const pairList=Array.isArray(summary._pairList)?summary._pairList:[];
  const played=summary.filter(c=>c.games>0);
  const maxWGames=played.reduce((m,c)=>Math.max(m,c.wGames),0);
  const avgWGames=played.length?played.reduce((s,c)=>s+c.wGames,0)/played.length:0;
  const minAwardGames=played.length?Math.min(Math.max(1,Math.floor(maxWGames)),Math.max(2,Math.ceil(avgWGames*0.45))):2;
+ const maxSessions=played.reduce((m,c)=>Math.max(m,c.sessions),0);
+ const rookieMaxSess=maxSessions>=3?Math.min(3,maxSessions-1):(maxSessions===2?1:0);
  const pickBest=(cands,valFn,mode='max')=>{
   if(!cands.length)return{winners:[],bestVal:null};
   let bestVal=mode==='min'?Infinity:-Infinity;
@@ -5495,6 +5620,10 @@ function computeClubHonors(club=clubData){
    const res=pickBest(played.filter(c=>c.officialGold>=1),c=>c.officialGold,'max');
    return{...res,fmt:c=>`${c.officialGold} 冠`,sub:c=>c.gold>c.officialGold?`6人+球聚奪冠 ${c.officialGold} 次（另含小局 ${c.gold-c.officialGold} 次）`:`頒獎台累計 🥇${c.officialGold} 🥈${c.silver} 🥉${c.bronze}`,vacantReason:'尚無 6 人以上球聚奪冠紀錄'};
   },
+  podiumKing:()=>{
+   const res=pickBest(played.filter(c=>c.podiumTotal>=1),c=>c.podiumTotal,'max');
+   return{...res,fmt:c=>`${c.podiumTotal} 次上台`,sub:c=>`🥇${c.gold} 🥈${c.silver} 🥉${c.bronze}（出席 ${c.sessions} 次）`,vacantReason:'尚無頒獎台上台紀錄'};
+  },
   offense:()=>{
    const res=pickBest(qualPts.filter(c=>c.pfPer7!==null),c=>c.pfPer7,'max');
    return{...res,fmt:c=>`場均 ${c.pfPer7.toFixed(1)} 分`,sub:c=>`換算標準 7 分制 · 實得 ${c.pointsFor} 分（${c.scoredGames}場）`,vacantReason:`需至少有效出賽 ${minAwardGames} 場且含得失分紀錄`};
@@ -5511,6 +5640,38 @@ function computeClubHonors(club=clubData){
    const res=pickBest(played.filter(c=>c.upsetCount>=1),c=>c.upsetCount,'max');
    return{...res,fmt:c=>`${c.upsetCount} 次`,sub:c=>`累計爆冷勝出 ${c.upsetCount} 次`,vacantReason:'尚無爆冷勝出紀錄'};
   },
+  closer:()=>{
+   const res=pickBest(played.filter(c=>c.closeWinCount>=1),c=>c.closeWinCount,'max');
+   return{...res,fmt:c=>`${c.closeWinCount} 勝`,sub:c=>`1分差／Deuce 獲勝 ${c.closeWinCount} 次`,vacantReason:'將於下次球聚起自動累計單場紀錄'};
+  },
+  shutout:()=>{
+   const res=pickBest(played.filter(c=>c.shutoutCount>=1),c=>c.shutoutCount,'max');
+   return{...res,fmt:c=>`${c.shutoutCount} 次`,sub:c=>`讓對手 ≤ 1 分完封勝 ${c.shutoutCount} 次`,vacantReason:'將於下次球聚起自動累計單場紀錄'};
+  },
+  comeback:()=>{
+   const res=pickBest(played.filter(c=>c.comebackCount>=1),c=>c.comebackCount,'max');
+   return{...res,fmt:c=>`${c.comebackCount} 次`,sub:c=>`落後 3 分以上大逆轉 ${c.comebackCount} 次`,vacantReason:'將於下次球聚起自動累計單場紀錄'};
+  },
+  bestDuo:()=>{
+   const elig=pairList.filter(p=>p.games>=3&&p.wins>=1);
+   const r1=pickBest(elig,p=>p.rate,'max');
+   const r2=r1.winners.length>1?pickBest(r1.winners,p=>p.wins*1000+p.games,'max'):r1;
+   return{
+    isDuo:true,
+    winners:r2.winners,
+    fmt:p=>`${Math.round(p.rate*100)}% 勝率`,
+    sub:p=>`搭檔 ${p.wins}勝 ${p.games-p.wins}敗（共 ${p.games} 場）`,
+    vacantReason:'需兩人搭檔滿 3 場（將於下次球聚起自動累計）'
+   };
+  },
+  bestTeammate:()=>{
+   const res=pickBest(played.filter(c=>c.teammateLift!==null&&c.teammateLift>0.005),c=>c.teammateLift,'max');
+   return{...res,fmt:c=>`隊友 +${Math.round(c.teammateLift*100)}%`,sub:c=>`共搭檔 ${c.teammateLiftGames} 場，讓隊友勝率明顯上升`,vacantReason:'需累積 3 場以上搭檔紀錄（自下次球聚起累計）'};
+  },
+  winStreak:()=>{
+   const res=pickBest(played.filter(c=>c.bestStreak>=2),c=>c.bestStreak,'max');
+   return{...res,fmt:c=>`${c.bestStreak} 連勝`,sub:c=>c.curStreak===c.bestStreak?`目前 ${c.curStreak} 連勝火熱進行中 🔥`:`歷史最高 ${c.bestStreak} 連勝紀錄`,vacantReason:'需達 2 連勝以上（將於下次球聚起自動累計）'};
+  },
   mip:()=>{
    const res=pickBest(played.filter(c=>c.improveDelta!==null&&c.improveDelta>0.5),c=>c.improveDelta,'max');
    return{...res,fmt:c=>`+${c.improveDelta.toFixed(1)} 戰力`,sub:c=>`勝率 ${Math.round(c.improveEarlyRate*100)}% → ${Math.round(c.improveRecentRate*100)}%（出席 ${c.sessions} 次）`,vacantReason:'需有球友出席 2 次以上且呈正向成長'};
@@ -5518,6 +5679,15 @@ function computeClubHonors(club=clubData){
   breakout:()=>{
    const res=pickBest(played.filter(c=>c.breakoutDelta!==null&&c.breakoutDelta>1.0),c=>c.breakoutDelta,'max');
    return{...res,fmt:c=>`+${c.breakoutDelta.toFixed(1)} 爆發`,sub:c=>`${c.breakoutDate} 單日勝率 ${Math.round(c.breakoutRate*100)}%（生涯 ${c.wRateText}）`,vacantReason:'需有球友出席 2 次以上且單日超常發揮'};
+  },
+  steady:()=>{
+   const res=pickBest(played.filter(c=>c.steadyStdDev!==null),c=>c.steadyStdDev,'min');
+   return{...res,fmt:c=>`波動 ±${c.steadyStdDev.toFixed(1)}`,sub:c=>`出席 ${c.sessions} 次 · 勝率 ${c.wRateText} 穩定輸出`,vacantReason:'需出席 2 次以上且生涯勝率達 50%'};
+  },
+  rookie:()=>{
+   const cands=rookieMaxSess>=1?played.filter(c=>c.sessions>=1&&c.sessions<=rookieMaxSess&&c.games>=2&&c.opsPlus!==null):[];
+   const res=pickBest(cands,c=>c.opsPlus,'max');
+   return{...res,fmt:c=>`PWR+ ${c.opsPlus}`,sub:c=>`新朋友出席 ${c.sessions} 次 · ${c.wins}勝 ${c.losses}敗（${c.wRateText}）`,vacantReason:'尚無新加入球友（出席較少的新朋友達 2 場即入榜）'};
   },
   clutch:()=>{
    const res=pickBest(qualPts.filter(c=>c.clutchDiff!==null&&c.clutchDiff>0.005),c=>c.clutchDiff,'max');
@@ -5537,24 +5707,55 @@ function computeClubHonors(club=clubData){
   }
  };
  const honorsByMember=new Map();
- const awards=CLUB_HONOR_DEFS.map(def=>{
+ const awardMap=new Map();
+ // Evaluate all non-allRounder awards first
+ CLUB_HONOR_DEFS.forEach(def=>{
+  if(def.key==='allRounder')return;
   const ev=evaluators[def.key]();
-  const winners=ev.winners.map(c=>({id:c.id,name:c.name,statText:ev.fmt(c),subText:ev.sub(c)}));
+  const winners=ev.isDuo
+   ?ev.winners.map(p=>({id:p.key,memberIds:[p.id1,p.id2],name:`${p.name1} & ${p.name2}`,statText:ev.fmt(p),subText:ev.sub(p)}))
+   :ev.winners.map(c=>({id:c.id,memberIds:[c.id],name:c.name,statText:ev.fmt(c),subText:ev.sub(c)}));
   winners.forEach(w=>{
-   if(!honorsByMember.has(w.id))honorsByMember.set(w.id,[]);
-   honorsByMember.get(w.id).push({
-    key:def.key,cat:def.cat,emoji:def.emoji,name:def.name,title:def.title,
-    desc:def.desc,rule:def.rule,statText:w.statText,subText:w.subText,tiedCount:winners.length
+   (w.memberIds||[w.id]).forEach(mid=>{
+    if(!honorsByMember.has(mid))honorsByMember.set(mid,[]);
+    honorsByMember.get(mid).push({
+     key:def.key,cat:def.cat,emoji:def.emoji,name:def.name,title:def.title,
+     desc:def.desc,rule:def.rule,statText:w.statText,subText:w.subText,tiedCount:winners.length
+    });
    });
   });
-  return{
+  awardMap.set(def.key,{
    ...def,
    vacant:winners.length===0,
    winners,
    heroText:winners.length?winners[0].statText:'尚待解鎖',
-   subText:winners.length?(winners.length===1?winners[0].subText:`${winners.length} 人並列 · ${winners[0].subText}`):ev.vacantReason
-  };
+   subText:winners.length?(winners.length===1?winners[0].subText:`${winners.length} 組並列 · ${winners[0].subText}`):ev.vacantReason
+  });
  });
+ // Evaluate allRounder (💎 全能戰神) from count of other awards held
+ const arDef=CLUB_HONOR_DEFS.find(d=>d.key==='allRounder');
+ const arCands=played.map(c=>({c,cnt:(honorsByMember.get(c.id)||[]).length})).filter(x=>x.cnt>=2);
+ const arRes=pickBest(arCands,x=>x.cnt,'max');
+ const arWinners=arRes.winners.map(x=>({
+  id:x.c.id,memberIds:[x.c.id],name:x.c.name,
+  statText:`橫掃 ${x.cnt} 獎`,
+  subText:`同時持有 ${x.cnt} 項榮耀稱號`
+ }));
+ arWinners.forEach(w=>{
+  if(!honorsByMember.has(w.id))honorsByMember.set(w.id,[]);
+  honorsByMember.get(w.id).unshift({
+   key:arDef.key,cat:arDef.cat,emoji:arDef.emoji,name:arDef.name,title:arDef.title,
+   desc:arDef.desc,rule:arDef.rule,statText:w.statText,subText:w.subText,tiedCount:arWinners.length
+  });
+ });
+ awardMap.set('allRounder',{
+  ...arDef,
+  vacant:arWinners.length===0,
+  winners:arWinners,
+  heroText:arWinners.length?arWinners[0].statText:'尚待解鎖',
+  subText:arWinners.length?(arWinners.length===1?arWinners[0].subText:`${arWinners.length} 人並列 · ${arWinners[0].subText}`):'需同時持有 2 項以上榮耀稱號'
+ });
+ const awards=CLUB_HONOR_DEFS.map(def=>awardMap.get(def.key));
  return{summary,minAwardGames,awards,honorsByMember,sessionCount:Object.keys(club?.sessions||{}).length};
 }
 function buildCareerSeedMap(club=clubData){
@@ -5822,7 +6023,7 @@ async function copyHonorsLineSummary(){
    if(!list.length)return;
    lines.push('',cat.label);
    list.forEach(a=>{
-    const names=a.winners.map(w=>w.name).join(' & ');
+    const names=a.winners.map(w=>w.name).join(a.key==='bestDuo'?' / ':' & ');
     lines.push(`${a.title}：${names}（${a.heroText}）`);
    });
   });
@@ -5849,10 +6050,11 @@ function renderCareerExplainBox(hData){
  if(!activeHonorExplain){slot.innerHTML='';return}
  const award=(hData?.awards||[]).find(a=>a.key===activeHonorExplain.key);
  if(!award){activeHonorExplain=null;slot.innerHTML='';return}
- const winner=award.winners.find(w=>w.id===activeHonorExplain.memberId)||award.winners[0];
+ const winner=award.winners.find(w=>w.id===activeHonorExplain.memberId||(Array.isArray(w.memberIds)&&w.memberIds.includes(activeHonorExplain.memberId)))||award.winners[0];
  const member=hData?.summary?.find(c=>c.id===activeHonorExplain.memberId);
  const whoName=winner?.name||member?.name||'';
- const tiedNote=award.winners.length>1?`（共 ${award.winners.length} 人並列）`:'';
+ const tiedUnit=award.key==='bestDuo'?'組':'人';
+ const tiedNote=award.winners.length>1?`（共 ${award.winners.length} ${tiedUnit}並列）`:'';
  const subLabel=award.title.includes(award.name)?award.kicker:award.name;
  slot.innerHTML=`<div class="honor-explain-box" role="region" aria-label="稱號說明"><div class="honor-explain-head"><div class="honor-explain-title">${escapeHtml(award.title)} <span style="font-size:11.5px;color:#8cc8f2;font-weight:700">· ${escapeHtml(subLabel)}</span></div><button type="button" class="btn-mini" onclick="closeHonorTitleExplain()">✕ 關閉</button></div><div style="margin-bottom:5px">${escapeHtml(award.desc)}</div><div style="font-size:11.5px;color:#9fc0db"><strong>評選依據：</strong>${escapeHtml(award.rule)}</div>${winner?`<div style="font-size:11.5px;color:#e7ff9e;margin-top:3px"><strong>${escapeHtml(whoName)}</strong>${tiedNote}：${escapeHtml(winner.statText)}（${escapeHtml(winner.subText)}）</div>`:''}<div style="margin-top:8px;display:flex;justify-content:flex-end"><button type="button" class="btn-mini ok" onclick="setClubTab('honors')">🏅 前往榮耀殿堂看全部 ${hData.awards.length} 獎</button></div></div>`;
 }
@@ -5931,11 +6133,11 @@ function renderClubHonorsTab(){
  const hData=computeClubHonors(clubData);
  const unlockedCnt=hData.awards.filter(a=>!a.vacant).length;
  const shareBarHtml=`<div class="honor-share-bar"><button type="button" class="honor-share-btn" onclick="shareHonorsLink()">🔗 分享榮耀殿堂連結</button><button type="button" class="honor-share-btn secondary" onclick="copyHonorsLineSummary()">💬 複製群組戰報</button></div>`;
- const guideHtml=`<button type="button" class="honor-guide-toggle" onclick="toggleHonorGuide()"><span>📖 稱號與 PWR+ 計算說明（已解鎖 ${unlockedCnt} / ${hData.awards.length} 項）</span><span>${honorGuideOpen?'收合 ▲':'展開 ▼'}</span></button>${honorGuideOpen?`<div class="honor-guide-body"><div style="margin-bottom:6px"><strong>📊 什麼是 PWR+（Power Index+｜匹克球綜合戰力指數）？</strong><br>致敬職棒 OPS+ 概念，以 <strong>100 為全團平均水準</strong>：<strong>110 以上</strong>代表頂尖王牌、<strong>100～109</strong> 高於全團平均。公式綜合「加權勝率 + 7 分制得失分占比 + 場均積分」，再乘上<strong>同場對手強度修正（SOS）</strong>並加入 2 場平滑修正避免單場樣本偏差。</div><div style="margin-bottom:6px"><strong>⚖️ 防刷分機制（人數權重 + 同場對手強度修正）：</strong><br>・<strong>人數權重</strong>：6 人以上球聚 × <strong>1.0</strong>、5 人局 × <strong>0.7</strong>、4 人小局 × <strong>0.5</strong>；且 <strong>🏆 冠軍王</strong>僅計入 6 人以上球聚奪冠。<br>・<strong>同場強度修正（SOS）</strong>：系統會比對當天同場其他球友的歷史平均戰力（範圍 0.75×～1.25×）——高手雲集的硬仗局表現會加分，一強三弱的小局則自動打折，防止少人局刷數據！</div><div style="margin-bottom:6px"><strong>📏 跨 5／7／11 分制公平換算（標準 7 分制）：</strong><br>比照棒球防禦率換算每 9 局，系統會自動依每次球聚設定的目標分數，將得失分統一換算為 <strong>標準 7 分制</strong>（× 7 ÷ 目標分）再計算得分王、防禦王、統治王、PWR+ 與預期勝率。</div><div style="margin-bottom:6px"><strong>🧲 關鍵先生 vs ☁️ 問天怎麼算？</strong><br>參考棒球畢達哥拉斯預期勝率（得分² ÷ (得分² + 失分²)）。實拿勝率超越預期最多即為 <strong>🧲 關鍵先生</strong>；預期勝率遠高於實拿勝率則獲封 <strong>☁️ 問天</strong>。</div><div><strong>🎯 目前評選門檻：</strong>已累計 <strong>${hData.sessionCount} 次球聚</strong>。比例類獎項（MVP、勝率王、統治王、攻防王、關鍵先生、問天）門檻為 <strong>至少有效出賽 ${hData.minAwardGames} 場</strong>；累計類達標即上榜；進步與單日爆發獎需出席 2 次以上球聚。</div></div>`:''}`;
+ const guideHtml=`<button type="button" class="honor-guide-toggle" onclick="toggleHonorGuide()"><span>📖 稱號與 PWR+ 計算說明（已解鎖 ${unlockedCnt} / ${hData.awards.length} 項）</span><span>${honorGuideOpen?'收合 ▲':'展開 ▼'}</span></button>${honorGuideOpen?`<div class="honor-guide-body"><div style="margin-bottom:6px"><strong>📊 什麼是 PWR+（Power Index+｜匹克球綜合戰力指數）？</strong><br>致敬職棒 OPS+ 概念，以 <strong>100 為全團平均水準</strong>：<strong>110 以上</strong>代表頂尖王牌、<strong>100～109</strong> 高於全團平均。公式綜合「加權勝率 + 7 分制得失分占比 + 場均積分」，再乘上<strong>同場對手強度修正（SOS）</strong>並加入 2 場平滑修正避免單場樣本偏差。</div><div style="margin-bottom:6px"><strong>⚖️ 防刷分機制（人數權重 + 同場對手強度修正）：</strong><br>・<strong>人數權重</strong>：6 人以上球聚 × <strong>1.0</strong>、5 人局 × <strong>0.7</strong>、4 人小局 × <strong>0.5</strong>；且 <strong>🏆 冠軍王</strong>僅計入 6 人以上球聚奪冠。<br>・<strong>同場強度修正（SOS）</strong>：系統會比對當天同場其他球友的歷史平均戰力（範圍 0.75×～1.25×）——高手雲集的硬仗局表現會加分，一強三弱的小局則自動打折，防止少人局刷數據！</div><div style="margin-bottom:6px"><strong>📏 跨 5／7／11 分制公平換算（標準 7 分制）：</strong><br>比照棒球防禦率換算每 9 局，系統會自動依每次球聚設定的目標分數，將得失分統一換算為 <strong>標準 7 分制</strong>（× 7 ÷ 目標分）再計算得分王、防禦王、統治王、PWR+ 與預期勝率。</div><div style="margin-bottom:6px"><strong>🧲 關鍵先生 vs ☁️ 問天怎麼算？</strong><br>參考棒球畢達哥拉斯預期勝率（得分² ÷ (得分² + 失分²)）。實拿勝率超越預期最多即為 <strong>🧲 關鍵先生</strong>；預期勝率遠高於實拿勝率則獲封 <strong>☁️ 問天</strong>。</div><div style="margin-bottom:6px"><strong>📝 單場明細自動累計獎項（6 項）：</strong><br><strong>❤️‍🔥 強心臟</strong>（1分差／Deuce 勝）、<strong>🥒 醃黃瓜大師</strong>（完封對手 ≤ 1 分）、<strong>🔄 逆轉魔術師</strong>（落後 3 分以上翻盤）、<strong>🤝 黃金拍檔</strong>（兩人搭檔 ≥ 3 場勝率最高）、<strong>✨ 古亭妹</strong>（讓隊友勝率提升最多）與 <strong>☄️ 連勝怪獸</strong>（跨球聚最長連勝），皆會在往後每次存入球聚紀錄時自動記錄與累計。</div><div><strong>🎯 目前評選門檻：</strong>已累計 <strong>${hData.sessionCount} 次球聚</strong>。比例類獎項（MVP、勝率王、統治王、攻防王、關鍵先生、問天）門檻為 <strong>至少有效出賽 ${hData.minAwardGames} 場</strong>；累計類達標即上榜；進步、單日爆發與穩定發揮需出席 2 次以上球聚。</div></div>`:''}`;
  const emptyBanner=hData.sessionCount===0?`<div class="honor-guide-body" style="border-color:#446482;color:#d6e9fa">尚未存入球聚紀錄，先來預覽全團 ${hData.awards.length} 項榮耀稱號與解鎖條件！打完球聚後點「💾 存入紀錄」就會自動頒發。</div>`:'';
  const sectionsHtml=CLUB_HONOR_CATEGORIES.map(cat=>{
   const cards=hData.awards.filter(a=>a.cat===cat.key).map(a=>{
-   const winnerHtml=a.vacant?'<span style="color:#7e98b0">尚待解鎖</span>':`${a.winners.map(w=>escapeHtml(w.name)).join(' & ')}${a.winners.length>1?'<span class="badge-tied" style="margin-left:6px">並列</span>':''}`;
+   const winnerHtml=a.vacant?'<span style="color:#7e98b0">尚待解鎖</span>':`${a.winners.map(w=>escapeHtml(w.name)).join(a.key==='bestDuo'?' / ':' & ')}${a.winners.length>1?'<span class="badge-tied" style="margin-left:6px">並列</span>':''}`;
    return`<article class="honor-card cat-${a.cat}${a.vacant?' vacant':''}"><div class="honor-card-top"><div><div class="honor-kicker">${escapeHtml(a.kicker)}</div><div class="honor-award-name"><span>${a.emoji}</span><span>${escapeHtml(a.name)}</span></div></div><span class="honor-title-pill">${escapeHtml(a.title)}</span></div><div class="honor-winner-line"><div class="honor-winner-name">${winnerHtml}</div><div class="honor-winner-val">${escapeHtml(a.heroText)}</div></div><div style="font-size:11px;color:#b8d3e8;font-weight:700">${escapeHtml(a.subText)}</div><div class="honor-card-desc">${escapeHtml(a.desc)}</div></article>`;
   }).join('');
   return`<div class="honor-sec-head">${cat.label}</div><div class="honor-grid">${cards}</div>`;
@@ -6160,6 +6362,32 @@ async function confirmSaveSessionToClub(){
  const sid=getSessionIdForState(currentState);
  const now=new Date();
  const dateText=`${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+ const pidToMemberId=new Map();
+ (currentState.players||[]).forEach((pl,idx)=>{
+  if(!pl)return;
+  const m=(pl.memberId&&clubData.members?.[pl.memberId])?clubData.members[pl.memberId]:findClubMemberByName(clubData,pl.name);
+  if(m)pidToMemberId.set(idx,m.id);
+ });
+ const rawLogs=Array.isArray(currentState.matchLogs)?[...currentState.matchLogs]:[];
+ if(currentState.mode!=='standard'){
+  for(const cid of currentState.activeCourts||['A']){
+   const c=currentState.courts?.[cid];
+   if(c?.winner&&Array.isArray(c.courtSlots)&&c.courtSlots.length===4){
+    rawLogs.push(buildMatchLogRecord(currentState,c,c.winner,c.courtSlots,Date.now()));
+   }
+  }
+ }
+ const savedMatchLogs=rawLogs.map(ml=>({
+  ts:Number(ml.ts)||0,
+  teamA:(Array.isArray(ml.teamA)?ml.teamA:[]).map(i=>pidToMemberId.get(i)||null),
+  teamB:(Array.isArray(ml.teamB)?ml.teamB:[]).map(i=>pidToMemberId.get(i)||null),
+  winner:ml.winner==='A'?'A':'B',
+  scoreA:Number(ml.scoreA)||0,
+  scoreB:Number(ml.scoreB)||0,
+  closeWin:!!ml.closeWin,
+  shutout:!!ml.shutout,
+  comeback:!!ml.comeback
+ })).filter(ml=>ml.teamA.length===2&&ml.teamB.length===2);
  const sessionObj={
   id:sid,savedAt:Date.now(),dateText,
   mode:currentState.mode,scoringMode:standings.pointsMode?'points':'winrate',
@@ -6170,7 +6398,8 @@ async function confirmSaveSessionToClub(){
    key:a.key,name:a.name,vacant:!!a.vacant,count:a.count||0,
    winners:(a.winners||[]).map(w=>({name:w.name,memberId:currentState.players?.[w.id]?.memberId||null}))
   })),
-  entries
+  entries,
+  matchLogs:savedMatchLogs
  };
  const ok=await saveSessionToFirebase(sessionObj);
  if(ok){
