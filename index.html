@@ -5246,8 +5246,9 @@ function computeCareerSummary(club=clubData){
  getClubMemberList(club).forEach(m=>{
   map.set(m.id,{
    id:m.id,name:m.name,title:m.title||'',quote:m.quote||'',
-   sessions:0,games:0,wins:0,losses:0,
+   sessions:0,games:0,wins:0,losses:0,scoredGames:0,
    pointsGames:0,totalPoints:0,pointsFor:0,pointsAgainst:0,
+   normPF11:0,normPA11:0,
    gold:0,silver:0,bronze:0,upsetCount:0,beatEliteCount:0,closeLossCount:0,
    upsetAwards:0,eliteAwards:0,closeAwards:0,sessionLogs:[]
   });
@@ -5255,6 +5256,8 @@ function computeCareerSummary(club=clubData){
  const sortedSessions=Object.values(club.sessions||{}).sort((a,b)=>(Number(a.savedAt)||0)-(Number(b.savedAt)||0));
  sortedSessions.forEach(ses=>{
   const isPts=ses.scoringMode==='points';
+  const targetScore=Math.max(1,Number(ses.targetScore)||7);
+  const scale11=11/targetScore;
   const entries=Array.isArray(ses.entries)?ses.entries:(ses.entries&&typeof ses.entries==='object'?Object.values(ses.entries):[]);
   const hasExplicitAwards=entries.some(e=>typeof e.wonUpsetAward==='boolean'||typeof e.wonEliteAward==='boolean'||typeof e.wonCloseAward==='boolean')||Array.isArray(ses.specialAwards);
   let legacyUpsetMax=0,legacyEliteMax=0,legacyCloseMax=0;
@@ -5271,8 +5274,10 @@ function computeCareerSummary(club=clubData){
    const st=map.get(mid);
    const g=Number(e.games)||0;if(g<=0)return;
    const w=Number(e.wins)||0,l=Number(e.losses)||0,pf=Number(e.pointsFor)||0,pa=Number(e.pointsAgainst)||0;
+   const pf11=pf*scale11,pa11=pa*scale11;
    st.sessions+=1;st.games+=g;st.wins+=w;st.losses+=l;
    st.pointsFor+=pf;st.pointsAgainst+=pa;
+   if((pf+pa)>0){st.scoredGames+=g;st.normPF11+=pf11;st.normPA11+=pa11}
    if(isPts){st.pointsGames+=g;st.totalPoints+=Number(e.totalPoints)||0}
    if(e.podiumPos===1)st.gold+=1;else if(e.podiumPos===2)st.silver+=1;else if(e.podiumPos===3)st.bronze+=1;
    st.upsetCount+=Number(e.upsetCount)||0;
@@ -5286,31 +5291,32 @@ function computeCareerSummary(club=clubData){
    if(wonClose)st.closeAwards+=1;
    st.sessionLogs.push({
     sid:ses.id||'',dateText:ses.dateText||'',savedAt:Number(ses.savedAt)||0,
-    games:g,wins:w,losses:l,pointsFor:pf,pointsAgainst:pa,
+    targetScore,games:g,wins:w,losses:l,pointsFor:pf,pointsAgainst:pa,
+    normPF11:pf11,normPA11:pa11,
     avgPoints:isPts?(Number(e.totalPoints)||0)/g:null,isPts
    });
   });
  });
  const rawList=[...map.values()];
- let sumGames=0,sumWins=0,sumPF=0,sumPA=0,sumPtsGames=0,sumTotalPts=0;
+ let sumGames=0,sumWins=0,sumNormPF11=0,sumNormPA11=0,sumPtsGames=0,sumTotalPts=0;
  rawList.forEach(st=>{
   if(st.games<=0)return;
-  sumGames+=st.games;sumWins+=st.wins;sumPF+=st.pointsFor;sumPA+=st.pointsAgainst;
+  sumGames+=st.games;sumWins+=st.wins;sumNormPF11+=st.normPF11;sumNormPA11+=st.normPA11;
   sumPtsGames+=st.pointsGames;sumTotalPts+=st.totalPoints;
  });
  const lgRate=sumGames?Math.max(0.1,sumWins/sumGames):0.5;
- const lgShare=(sumPF+sumPA)>0?Math.max(0.1,sumPF/(sumPF+sumPA)):lgRate;
+ const lgShare=(sumNormPF11+sumNormPA11)>0?Math.max(0.1,sumNormPF11/(sumNormPF11+sumNormPA11)):lgRate;
  const lgAvgPts=sumPtsGames>0?(sumTotalPts/sumPtsGames):0;
  return rawList.map(st=>{
   const rate=st.games?st.wins/st.games:-1;
   const avgPoints=st.pointsGames?st.totalPoints/st.pointsGames:-1;
-  const hasPointScores=(st.pointsFor+st.pointsAgainst)>0;
-  const pointShare=hasPointScores?st.pointsFor/(st.pointsFor+st.pointsAgainst):(st.games?rate:0);
-  const pfPerGame=(st.games&&hasPointScores)?st.pointsFor/st.games:null;
-  const paPerGame=(st.games&&hasPointScores)?st.pointsAgainst/st.games:null;
-  const pfPaRatio=hasPointScores?(st.pointsFor/Math.max(1,st.pointsAgainst)):null;
-  const pfPaText=hasPointScores?(st.pointsAgainst>0?pfPaRatio.toFixed(2):`${st.pointsFor}.00`):'-';
-  const expectedWinRate=hasPointScores?((st.pointsFor*st.pointsFor)/(st.pointsFor*st.pointsFor+st.pointsAgainst*st.pointsAgainst)):null;
+  const hasPointScores=(st.normPF11+st.normPA11)>0&&st.scoredGames>0;
+  const pointShare=hasPointScores?st.normPF11/(st.normPF11+st.normPA11):(st.games?rate:0);
+  const pfPer11=hasPointScores?st.normPF11/st.scoredGames:null;
+  const paPer11=hasPointScores?st.normPA11/st.scoredGames:null;
+  const pfPaRatio=hasPointScores?(st.normPA11>0?st.normPF11/st.normPA11:st.normPF11):null;
+  const pfPaText=hasPointScores?(st.normPA11>0?pfPaRatio.toFixed(2):pfPer11.toFixed(1)):'-';
+  const expectedWinRate=hasPointScores?((st.normPF11*st.normPF11)/(st.normPF11*st.normPF11+st.normPA11*st.normPA11)):null;
   const clutchDiff=(st.games&&expectedWinRate!==null)?(rate-expectedWinRate):null;
   let opsPlus=null;
   if(st.games>0){
@@ -5323,7 +5329,7 @@ function computeCareerSummary(club=clubData){
   let improveDelta=null,improveEarlyPerf=null,improveRecentPerf=null,improveEarlyRate=null,improveRecentRate=null;
   if(st.sessionLogs.length>=2&&st.games>=3){
    const mid=Math.floor(st.sessionLogs.length/2);
-   const agg=arr=>arr.reduce((a,x)=>({g:a.g+x.games,w:a.w+x.wins,pf:a.pf+x.pointsFor,pa:a.pa+x.pointsAgainst}),{g:0,w:0,pf:0,pa:0});
+   const agg=arr=>arr.reduce((a,x)=>({g:a.g+x.games,w:a.w+x.wins,pf:a.pf+x.normPF11,pa:a.pa+x.normPA11}),{g:0,w:0,pf:0,pa:0});
    const early=agg(st.sessionLogs.slice(0,mid));
    const recent=agg(st.sessionLogs.slice(mid));
    if(early.g>=1&&recent.g>=1){
@@ -5336,11 +5342,11 @@ function computeCareerSummary(club=clubData){
   }
   let breakoutDelta=null,breakoutDate='',breakoutPerf=null,breakoutCareerPerf=null,breakoutRate=null;
   if(st.sessionLogs.length>=2&&st.games>=3){
-   const careerPerf=calcSessionPerf(st.wins,st.games,st.pointsFor,st.pointsAgainst);
+   const careerPerf=calcSessionPerf(st.wins,st.games,st.normPF11,st.normPA11);
    breakoutCareerPerf=careerPerf;
    st.sessionLogs.forEach(s=>{
     if(s.games<2)return;
-    const sp=calcSessionPerf(s.wins,s.games,s.pointsFor,s.pointsAgainst);
+    const sp=calcSessionPerf(s.wins,s.games,s.normPF11,s.normPA11);
     const diff=sp-careerPerf;
     if(breakoutDelta===null||diff>breakoutDelta){
      breakoutDelta=diff;breakoutDate=s.dateText||'單次球聚';breakoutPerf=sp;breakoutRate=s.wins/s.games;
@@ -5351,7 +5357,7 @@ function computeCareerSummary(club=clubData){
    ...st,rate,rateText:st.games?Math.round(100*rate)+'%':'-',
    avgPoints,avgPointsText:st.pointsGames?avgPoints.toFixed(1):'-',
    pointDiff:st.pointsFor-st.pointsAgainst,hasPointScores,pointShare,
-   pfPerGame,paPerGame,pfPaRatio,pfPaText,expectedWinRate,clutchDiff,opsPlus,
+   pfPerGame:pfPer11,paPerGame:paPer11,pfPer11,paPer11,pfPaRatio,pfPaText,expectedWinRate,clutchDiff,opsPlus,
    improveDelta,improveEarlyPerf,improveRecentPerf,improveEarlyRate,improveRecentRate,
    breakoutDelta,breakoutDate,breakoutPerf,breakoutCareerPerf,breakoutRate,
    podiumTotal:st.gold+st.silver+st.bronze,
@@ -5365,19 +5371,19 @@ const CLUB_HONOR_CATEGORIES=[
  {key:'growth',label:'✨ 成長、高光與球風組'}
 ];
 const CLUB_HONOR_DEFS=[
- {key:'mvp',cat:'core',emoji:'👑',name:'MVP',kicker:'MOST VALUABLE PLAYER',title:'👑 MVP',rule:'達出賽門檻且綜合戰力指數 OPS+ 全團最高',desc:'全團綜合實力最強的王牌！融合勝率、得失分占比與場均積分，以 100 為全團平均，高出越多代表宰制力越強。'},
+ {key:'mvp',cat:'core',emoji:'👑',name:'MVP',kicker:'MOST VALUABLE PLAYER',title:'👑 MVP',rule:'達出賽門檻且綜合戰力指數 OPS+ 全團最高',desc:'全團綜合實力最強的王牌！融合勝率、11 分制標準化得失分占比與場均積分，以 100 為全團平均，高出越多代表宰制力越強。'},
  {key:'wins',cat:'core',emoji:'🔥',name:'勝場王',kicker:'WINS LEADER',title:'🔥 勝場之王',rule:'生涯累計勝場數全團最多（至少 1 勝）',desc:'實戰收割機！累積拿下最多勝利場次，穩定為隊伍帶回勝利的常勝軍。'},
  {key:'winrate',cat:'core',emoji:'🎯',name:'勝率王',kicker:'WIN RATE LEADER',title:'🎯 勝率王',rule:'達出賽門檻且生涯勝率全團最高',desc:'穩定度與效率天花板！只要上場就是最令人安心的勝利保證。'},
- {key:'dominance',cat:'core',emoji:'🛡️',name:'統治王',kicker:'DOMINANCE KING',title:'🛡️ 球場統治者',rule:'達出賽門檻且生涯得失分比（PF/PA）全團最高',desc:'不只會贏，還贏得最具壓制力！攻守兩端全面壓過對手的球場支配者。'},
+ {key:'dominance',cat:'core',emoji:'🛡️',name:'統治王',kicker:'DOMINANCE KING',title:'🛡️ 球場統治者',rule:'達出賽門檻且標準化得失分比（11 分制加權）全團最高',desc:'不只會贏，還贏得最具壓制力！跨 5／7／11 分制公平換算後，攻守壓制力全團第一。'},
  {key:'champ',cat:'core',emoji:'🏆',name:'冠軍王',kicker:'CHAMPIONSHIP KING',title:'🏆 冠軍王者',rule:'單次球聚 🥇 奪冠次數全團最多（至少 1 冠）',desc:'大場面王者！最多次在球聚結算時站上頒獎台最高點。'},
- {key:'offense',cat:'combat',emoji:'⚔️',name:'進攻火力王',kicker:'SCORING MACHINE',title:'⚔️ 進攻砲手',rule:'達出賽門檻且場均得分（PF/G）全團最高',desc:'火力全開的進攻發動機！場均進帳分數最高，隨時能轟出一波得分雨。'},
- {key:'defense',cat:'combat',emoji:'🧱',name:'銅牆鐵壁王',kicker:'IRON DEFENSE',title:'🧱 銅牆鐵壁',rule:'達出賽門檻且場均失分（PA/G）全團最低',desc:'最難突破的鋼鐵防線！場均失分最低，讓對手每一分都打得格外吃力。'},
+ {key:'offense',cat:'combat',emoji:'⚔️',name:'進攻火力王',kicker:'SCORING MACHINE',title:'⚔️ 進攻砲手',rule:'達出賽門檻且標準化場均得分（換算 11 分制）全團最高',desc:'火力全開的進攻發動機！將 5／7／11 分制統一換算為標準 11 分制後，場均得分全團最高。'},
+ {key:'defense',cat:'combat',emoji:'🧱',name:'銅牆鐵壁王',kicker:'IRON DEFENSE',title:'🧱 銅牆鐵壁',rule:'達出賽門檻且標準化場均失分（換算 11 分制）全團最低',desc:'最難突破的鋼鐵防線！將 5／7／11 分制統一換算為標準 11 分制後，場均失分全團最低。'},
  {key:'slayer',cat:'combat',emoji:'🗡️',name:'王牌殺手',kicker:'ACE SLAYER',title:'🗡️ 王牌殺手',rule:'生涯累計擊敗強敵次數全團最多（至少 1 次）',desc:'遇強則強的強敵剋星！專挑高勝率／高積分對手正面硬剛並拿下勝利。'},
  {key:'upset',cat:'combat',emoji:'⚡',name:'最強黑馬',kicker:'DARK HORSE',title:'⚡ 最強黑馬',rule:'生涯累計爆冷勝出次數全團最多（至少 1 次）',desc:'最會製造驚喜的逆襲專家！在被看衰的對戰組合中屢屢翻盤搶勝。'},
  {key:'mip',cat:'growth',emoji:'🚀',name:'最佳進步獎',kicker:'MOST IMPROVED',title:'🚀 急速進化',rule:'出席 2 次以上球聚，近期戰力較早期進步幅度最大',desc:'肉眼可見的實力大躍進！把最近球聚與早期表現相比，進步幅度全團第一。'},
  {key:'breakout',cat:'growth',emoji:'💫',name:'單日爆發獎',kicker:'BREAKOUT STAR',title:'💫 單日爆發王',rule:'出席 2 次以上球聚，單日表現超越個人生涯平均幅度最大',desc:'打出生涯代表作的高光之星！在某一次球聚徹底開無雙，超常發揮驚豔全場。'},
- {key:'clutch',cat:'growth',emoji:'🧲',name:'關鍵先生',kicker:'MR. CLUTCH',title:'🧲 關鍵先生',rule:'達出賽門檻且實際勝率超越得失分預期勝率最多',desc:'大心臟終結者！比帳面得失分更會把握關鍵分，膠著戰局總能驚險收下勝利。'},
- {key:'asksky',cat:'growth',emoji:'☁️',name:'問天',kicker:'ASK THE SKY',title:'☁️ 問天',rule:'達出賽門檻且得失分預期勝率高於實際勝率最多',desc:'實力遠勝帳面戰績的「問天」代表！明明得失分很漂亮卻總差那臨門一腳，運氣總在考驗你。'},
+ {key:'clutch',cat:'growth',emoji:'🧲',name:'關鍵先生',kicker:'MR. CLUTCH',title:'🧲 關鍵先生',rule:'達出賽門檻且實際勝率超越標準化得失分預期勝率最多',desc:'大心臟終結者！比帳面得失分更會把握關鍵分，膠著戰局總能驚險收下勝利。'},
+ {key:'asksky',cat:'growth',emoji:'☁️',name:'問天',kicker:'ASK THE SKY',title:'☁️ 問天',rule:'達出賽門檻且標準化得失分預期勝率高於實際勝率最多',desc:'實力遠勝帳面戰績的「問天」代表！明明得失分很漂亮卻總差那臨門一腳，運氣總在考驗你。'},
  {key:'potsticker',cat:'growth',emoji:'🥟',name:'黃金鍋貼王',kicker:'NEVER GIVE UP',title:'🥟 黃金鍋貼王',rule:'生涯累計惜敗次數全團最多（至少 1 次）',desc:'永不放棄的纏鬥高手！次次都能把對手逼進膠著激戰，拼戰精神滿分。'}
 ];
 function computeClubHonors(club=clubData){
@@ -5411,19 +5417,19 @@ function computeClubHonors(club=clubData){
   },
   dominance:()=>{
    const res=pickBest(qualPts.filter(c=>c.pfPaRatio!==null),c=>c.pfPaRatio,'max');
-   return{...res,fmt:c=>`比值 ${c.pfPaText}`,sub:c=>`得 ${c.pointsFor} / 失 ${c.pointsAgainst}（${c.pointDiff>=0?'+':''}${c.pointDiff}）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
+   return{...res,fmt:c=>`比值 ${c.pfPaText}`,sub:c=>`11分制 均得 ${c.pfPer11.toFixed(1)} / 失 ${c.paPer11.toFixed(1)}（${c.scoredGames}場）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
   },
   champ:()=>{
    const res=pickBest(played.filter(c=>c.gold>=1),c=>c.gold,'max');
    return{...res,fmt:c=>`${c.gold} 冠`,sub:c=>`頒獎台累計 🥇${c.gold} 🥈${c.silver} 🥉${c.bronze}`,vacantReason:'尚無球聚奪冠紀錄'};
   },
   offense:()=>{
-   const res=pickBest(qualPts.filter(c=>c.pfPerGame!==null),c=>c.pfPerGame,'max');
-   return{...res,fmt:c=>`場均 ${c.pfPerGame.toFixed(1)} 分`,sub:c=>`累計得分 ${c.pointsFor}（${c.games}場）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
+   const res=pickBest(qualPts.filter(c=>c.pfPer11!==null),c=>c.pfPer11,'max');
+   return{...res,fmt:c=>`場均 ${c.pfPer11.toFixed(1)} 分`,sub:c=>`換算標準 11 分制 · 實得 ${c.pointsFor} 分（${c.scoredGames}場）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
   },
   defense:()=>{
-   const res=pickBest(qualPts.filter(c=>c.paPerGame!==null),c=>c.paPerGame,'min');
-   return{...res,fmt:c=>`場均失 ${c.paPerGame.toFixed(1)} 分`,sub:c=>`累計失分 ${c.pointsAgainst}（${c.games}場）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
+   const res=pickBest(qualPts.filter(c=>c.paPer11!==null),c=>c.paPer11,'min');
+   return{...res,fmt:c=>`場均失 ${c.paPer11.toFixed(1)} 分`,sub:c=>`換算標準 11 分制 · 實失 ${c.pointsAgainst} 分（${c.scoredGames}場）`,vacantReason:`需至少出賽 ${minAwardGames} 場且含得失分紀錄`};
   },
   slayer:()=>{
    const res=pickBest(played.filter(c=>c.beatEliteCount>=1),c=>c.beatEliteCount,'max');
@@ -5770,7 +5776,7 @@ function renderClubHonorsTab(){
  const box=$('club-honors-body');if(!box)return;
  const hData=computeClubHonors(clubData);
  const unlockedCnt=hData.awards.filter(a=>!a.vacant).length;
- const guideHtml=`<button type="button" class="honor-guide-toggle" onclick="toggleHonorGuide()"><span>📖 稱號與 OPS+ 計算說明（已解鎖 ${unlockedCnt} / ${hData.awards.length} 項）</span><span>${honorGuideOpen?'收合 ▲':'展開 ▼'}</span></button>${honorGuideOpen?`<div class="honor-guide-body"><div style="margin-bottom:6px"><strong>📊 什麼是 OPS+（綜合戰力指數）？</strong><br>參考職棒 OPS+ 概念，以 <strong>100 為全團平均水準</strong>：<strong>110 以上</strong>代表頂尖王牌、<strong>100～109</strong> 高於全團平均。公式綜合「勝率 + 得失分占比 + 場均積分」，並加入 2 場平滑修正避免單場樣本偏差。</div><div style="margin-bottom:6px"><strong>🧲 關鍵先生 vs ☁️ 問天怎麼算？</strong><br>參考棒球畢達哥拉斯預期勝率（得分² ÷ (得分² + 失分²)）。實拿勝率超越預期最多即為 <strong>🧲 關鍵先生</strong>；預期勝率遠高於實拿勝率則獲封 <strong>☁️ 問天</strong>。</div><div><strong>🎯 目前評選門檻：</strong>已累計 <strong>${hData.sessionCount} 次球聚</strong>。比例類獎項（MVP、勝率王、統治王、攻防王、關鍵先生、問天）門檻為 <strong>至少出賽 ${hData.minAwardGames} 場</strong>；累計類達 1 次即上榜；進步與單日爆發獎需出席 2 次以上球聚。</div></div>`:''}`;
+ const guideHtml=`<button type="button" class="honor-guide-toggle" onclick="toggleHonorGuide()"><span>📖 稱號與 OPS+ 計算說明（已解鎖 ${unlockedCnt} / ${hData.awards.length} 項）</span><span>${honorGuideOpen?'收合 ▲':'展開 ▼'}</span></button>${honorGuideOpen?`<div class="honor-guide-body"><div style="margin-bottom:6px"><strong>📊 什麼是 OPS+（綜合戰力指數）？</strong><br>參考職棒 OPS+ 概念，以 <strong>100 為全團平均水準</strong>：<strong>110 以上</strong>代表頂尖王牌、<strong>100～109</strong> 高於全團平均。公式綜合「勝率 + 標準化得失分占比 + 場均積分」，並加入 2 場平滑修正避免單場樣本偏差。</div><div style="margin-bottom:6px"><strong>⚖️ 跨 5／7／11 分制公平換算（標準 11 分制）：</strong><br>比照棒球防禦率換算每 9 局，系統會自動依每次球聚設定的目標分數，將得失分統一換算為 <strong>標準 11 分制</strong>（× 11 ÷ 目標分）再計算進攻火力王、銅牆鐵壁王、統治王、OPS+ 與預期勝率，打 5 分局或 7 分局完全公平不吃虧。</div><div style="margin-bottom:6px"><strong>🧲 關鍵先生 vs ☁️ 問天怎麼算？</strong><br>參考棒球畢達哥拉斯預期勝率（得分² ÷ (得分² + 失分²)）。實拿勝率超越預期最多即為 <strong>🧲 關鍵先生</strong>；預期勝率遠高於實拿勝率則獲封 <strong>☁️ 問天</strong>。</div><div><strong>🎯 目前評選門檻：</strong>已累計 <strong>${hData.sessionCount} 次球聚</strong>。比例類獎項（MVP、勝率王、統治王、攻防王、關鍵先生、問天）門檻為 <strong>至少出賽 ${hData.minAwardGames} 場</strong>；累計類達 1 次即上榜；進步與單日爆發獎需出席 2 次以上球聚。</div></div>`:''}`;
  const emptyBanner=hData.sessionCount===0?'<div class="honor-guide-body" style="border-color:#446482;color:#d6e9fa">尚未存入球聚紀錄，先來預覽全團 14 項榮耀稱號與解鎖條件！打完球聚後點「💾 存入紀錄」就會自動頒發。</div>':'';
  const sectionsHtml=CLUB_HONOR_CATEGORIES.map(cat=>{
   const cards=hData.awards.filter(a=>a.cat===cat.key).map(a=>{
