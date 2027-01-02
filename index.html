@@ -1574,6 +1574,54 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 .career-pill.award-elite{background:rgba(244,63,94,.16);border-color:rgba(255,107,134,.52);color:#ffc0cd}
 .career-pill.award-close{background:rgba(56,189,248,.16);border-color:rgba(106,216,255,.52);color:#c2ecff}
 .session-special-line{font-size:11px;color:#b8d4ea;margin-top:4px;display:flex;flex-wrap:wrap;gap:5px}
+.ev-form-grid input[type=date],.ev-form-grid input[type=time],.poll-builder input[type=date]{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #3b5165;background:#07101b;color:#fff;color-scheme:dark;font-size:13px;font-weight:700;min-width:0}
+.ev-time-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.ev-time-sep{color:#8fa6bb;font-weight:900;font-size:13px;text-align:center}
+.ev-kind-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.ev-kind-btn{border:1px solid #364d63;background:#0b1623;color:#bfd2e3;border-radius:9px;padding:9px 10px;font-size:13px;font-weight:900;text-align:center;transition:all .15s}
+.ev-kind-btn small{display:block;font-size:10.5px;font-weight:600;color:#89a1b8;margin-top:2px}
+.ev-kind-btn.active{background:linear-gradient(180deg,#1a3320,#112416);border-color:var(--lime);color:#ecff9e}
+.ev-kind-btn.active small{color:#c9e684}
+.ev-kind-btn.poll-tab.active{background:linear-gradient(180deg,#112e45,#0b1e30);border-color:#38bdf8;color:#d0f2ff}
+.ev-kind-btn.poll-tab.active small{color:#92d8f8}
+.ev-pill.poll{background:rgba(56,189,248,.16);border-color:rgba(82,202,255,.55);color:#b7ecff}
+.ev-pill.decided{background:rgba(163,230,53,.16);border-color:rgba(182,240,74,.55);color:#e4ff9c}
+.ev-card.is-poll{border-color:#2a4f6e;background:linear-gradient(180deg,#0b1726,#08111c)}
+.ev-card.is-poll:hover{border-color:#4ba6d8}
+.ev-btn-poll{background:linear-gradient(180deg,#184366,#102f4a);border:1px solid #3ea6db;color:#d5f3ff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:900}
+.ev-btn-poll:hover{filter:brightness(1.1)}
+.poll-builder{background:#081320;border:1px solid #2b4a64;border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:9px}
+.poll-builder-row{display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:8px;align-items:center}
+.poll-slot-picks{display:flex;flex-wrap:wrap;gap:6px}
+.poll-slot-chip{border:1px solid #365068;background:#0e1d2c;color:#c3d7e8;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:800;transition:all .12s}
+.poll-slot-chip.selected{background:#123754;border-color:#38bdf8;color:#e0f7ff;box-shadow:0 0 10px rgba(56,189,248,.28)}
+.poll-opt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.poll-opt-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:7px;background:#102234;border:1px solid #335b7a;color:#e2f2ff;font-size:12px;font-weight:800}
+.poll-opt-tag button{border:0;background:transparent;color:#93b4ce;font-size:13px;font-weight:900;padding:0 2px;line-height:1}
+.poll-opt-tag button:hover{color:#ff8099}
+.poll-convert-banner{background:linear-gradient(90deg,#122d42,#162b1c);border:1px solid #48b8e8;border-radius:9px;padding:10px 12px;margin-bottom:10px;font-size:12px;color:#d6f2ff;line-height:1.55}
+.poll-convert-banner strong{color:#f2ffd0}
+.poll-opt-card{background:#091320;border:1px solid #2b4157;border-radius:10px;padding:10px 12px;margin-bottom:8px;transition:border-color .15s,background .15s}
+.poll-opt-card.clickable{cursor:pointer}
+.poll-opt-card.clickable:hover{border-color:#4b86b4;background:#0d1c2e}
+.poll-opt-card.picked{border-color:#38bdf8;background:linear-gradient(180deg,#0f2a42,#0a1d2e);box-shadow:0 0 0 1px rgba(56,189,248,.35)}
+.poll-opt-card.top-choice{border-color:#c9a13b}
+.poll-opt-card.decided{border-color:var(--lime);background:linear-gradient(180deg,#182b14,#0d1a0d)}
+.poll-opt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.poll-opt-title{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:900;color:#f0f7fd;flex-wrap:wrap}
+.poll-check-box{width:20px;height:20px;border-radius:6px;border:2px solid #4c6982;background:#07101b;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#08131d;flex-shrink:0}
+.poll-opt-card.picked .poll-check-box{background:#38bdf8;border-color:#7dd3fc}
+.poll-bar-track{height:6px;border-radius:99px;background:#162433;overflow:hidden;margin-top:7px}
+.poll-bar-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#c9ef36);transition:width .25s ease}
+.poll-voters-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.poll-voter-chip{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;background:#122233;border:1px solid #2f4b66;color:#d2e6f7}
+.poll-cant-btn{width:100%;border:1px dashed #4a5f73;background:#0a131e;color:#a8bfd4;border-radius:8px;padding:9px 11px;font-size:12px;font-weight:800;text-align:center;margin-top:2px}
+.poll-cant-btn.active{border-style:solid;border-color:#f59e0b;background:#2b1f0d;color:#ffe2a8}
+.poll-decided-banner{background:linear-gradient(90deg,#18351c,#102536);border:1px solid var(--lime);border-radius:10px;padding:11px 13px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#e6ffd1}
+@media(max-width:560px){
+  .poll-builder-row{grid-template-columns:1fr}
+  .ev-kind-switch{grid-template-columns:1fr 1fr}
+}
 </style>
 
 </head>
@@ -1589,7 +1637,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,select:foc
 <div id="watch-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">⌚ Apple Watch 捷徑</h2><p class="hint">iOS 捷徑可透過 HTTP PUT 傳送 JSON 至以下網址，內容格式為 {"action":"SCORE"}。</p><div id="watch-cmd-url" class="watch-code-box"></div><button class="btn-primary" onclick="copyWatchCommandUrl()">📋 複製指令網址</button><ul class="watch-step-list"><li>SCORE：發球方得分</li><li>FAULT：失誤／換發</li><li>UNDO：復原</li><li>NEXT_MATCH：進入下一場</li></ul><button class="btn-util" style="width:100%" onclick="closeWatchModal()">關閉</button></div></div>
 <div id="stats-modal" class="modal-overlay hidden"><div class="modal-card"><h2 id="stats-modal-title" class="modal-title">📊 選手場數與勝率</h2><div class="stats-sort-bar"><button id="sort-order-btn" class="btn-sort active" onclick="setStatsSort('order')">依名單順序</button><button id="sort-winrate-btn" class="btn-sort" onclick="setStatsSort('winrate')">依勝率排序</button></div><div id="stats-table" class="stats-table"></div><button id="btn-stats-podium" class="btn-stats-podium" onclick="requestGuardedPodium()">🏁 結算頒獎台（勝率前三名）</button><button id="btn-stats-save-history" class="btn-save-history" onclick="openSaveHistoryModal()">💾 存入常客歷史紀錄</button><button class="btn-primary" onclick="openRosterFromStats()">👥 調整選手名單</button><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeStatsModal()">關閉</button></div></div>
 <div id="roster-modal" class="modal-overlay hidden"><div class="modal-card"><h2 class="modal-title">👥 選手名單管理</h2><div id="roster-not-casual-hint" class="hint hidden">正規賽模式不使用輪替名單。</div><div id="roster-casual-body"><div id="court-mgr-panel" class="court-mgr-panel hidden"><div class="court-mgr-head"><strong>🏟️ 場地管理（<span id="court-mgr-count">1</span> / 4 場）</strong><button id="btn-add-court" class="btn-mini ok" type="button" onclick="addCourtMidSession()">＋ 臨時加開場地</button></div><div id="court-mgr-chips" class="court-mgr-chips"></div><p id="court-mgr-hint" class="hint" style="margin:6px 0 0"></p></div><div class="add-player-bar"><input id="new-player-name" type="text" placeholder="新增球員"><button class="btn-add-player" onclick="addLatePlayer()">＋ 加入</button></div><div id="roster-regulars-box" class="regular-pick-box hidden" style="margin-top:8px"><div class="regular-pick-head"><span>⭐ 點選常客快速加入</span></div><div id="roster-regulars-chips" class="regular-chips"></div></div><div id="smart-next-panel" class="smart-next-panel hidden"><strong>🎯 指定下一場優先上場</strong><p class="hint">可指定 1～4 人，其餘名額智慧抽選。指定連打 3 場者會顯示提醒；儲存後立即更新雲端預告。</p><div id="smart-next-picks" class="smart-next-picks"></div><div id="smart-next-warning" class="hint"></div><button class="btn-mini" type="button" onclick="clearNextPicks()">清除指定</button><button class="btn-mini warn" type="button" onclick="rerollSmartNext()">🎲 重抽下一場</button><div id="smart-next-result" class="hint"></div></div><div id="roster-list" class="roster-list"></div><button class="btn-primary" onclick="saveRosterChanges()">💾 儲存並同步</button></div><button class="btn-util" style="width:100%;margin-top:8px" onclick="closeRosterModal()">關閉</button></div></div><div id="sub-picker-box" class="modal-overlay sub-picker-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sub-picker-title"><div class="modal-card sub-picker-card"><h2 id="sub-picker-title" class="modal-title" style="font-size:18px;margin-bottom:8px">🔄 選擇替補球員</h2><p id="sub-picker-desc" class="hint" style="text-align:center"></p><button type="button" id="btn-auto-sub" class="btn-auto-sub">🎲 系統自動挑選補位</button><div style="font-size:12px;font-weight:800;color:#9eb3c6;margin:4px 0 6px">或手動指定場下球員（少打優先排序）：</div><div id="sub-picker-buttons" class="sub-picker-buttons" style="max-height:36dvh;overflow:auto"></div><div style="display:flex;gap:8px;margin-top:12px"><button type="button" id="btn-leave-after-match" class="btn-mini warn" style="flex:1;padding:10px" onclick="confirmLeaveAfterCurrentMatch()">本局打完再離場</button><button type="button" class="btn-util" style="flex:1" onclick="cancelPendingSub()">取消</button></div></div></div>
-<div id="victory-overlay" class="victory-overlay hidden"><div class="trophy">🏆</div><div id="victory-title" class="victory-title">獲勝！</div><div id="victory-sub" class="victory-sub"></div><div class="victory-actions"><button id="btn-next-match" class="victory-primary-btn" onclick="handleNextMatch()">▶️ 下一場</button><div class="victory-secondary-row"><button id="btn-victory-podium" class="btn-victory-podium hidden" onclick="requestGuardedPodium()">🏁 結算頒獎台</button><button id="btn-undo-victory" class="btn-victory-undo" onclick="requestGuardedUndo()">↩️ 復原最後一分</button><button onclick="openSetupModal()">⚙️ 開局設定</button></div></div></div><div id="rank-reveal" class="rank-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後排行榜名次變動"><div class="rank-shell"><button type="button" class="rank-skip" onclick="skipRankReveal()">跳過排行 ✕</button><header class="rank-header"><div class="rank-kicker">COURTSIDE · RACE FOR POSITION</div><div class="rank-title">POSITION BATTLE</div><div id="rank-subtitle" class="rank-subtitle">賽後名次更新</div></header><div id="rank-list" class="rank-list"></div><div class="rank-footer"><span id="rank-status">LIVE STANDINGS</span><span>PLAYER RANKINGS · COURTSIDE</span></div></div></div><div id="match-reveal" class="match-reveal hidden" role="dialog" aria-modal="true" aria-label="下一場對戰預告"><div class="match-reveal-edge-glow" aria-hidden="true"></div><button class="match-reveal-skip" type="button" onclick="closeMatchReveal()">⏭️ 跳過進場 ✕</button><div class="match-reveal-inner"><div class="match-reveal-kicker">COURTSIDE · LIVE MATCH PRESENTATION</div><div class="match-reveal-heading">NEXT MATCH</div><div class="match-reveal-rule"></div><div id="match-reveal-court" class="tc-stage" aria-label="2.5D 立體球場球員站位"></div><div class="match-reveal-grid"><section class="match-reveal-team team-a"><div class="match-reveal-team-label">TEAM A</div><div class="match-reveal-names" id="reveal-team-a"></div></section><div class="match-reveal-vs">VS</div><section class="match-reveal-team team-b"><div class="match-reveal-team-label">TEAM B</div><div class="match-reveal-names" id="reveal-team-b"></div></section></div><div class="match-reveal-footer">COURT READY · 準備迎接下一場對決</div></div></div><div id="draw-reveal" class="draw-reveal hidden" role="dialog" aria-modal="true" aria-label="隨機模式全員抽籤動畫"><div class="draw-shell"><div class="draw-top"><span>COURTSIDE · OFFICIAL PLAYER DRAW</span><button class="draw-skip" type="button" onclick="skipDrawReveal()">⏭️ 跳過抽籤 ✕</button></div><div class="draw-kicker">RANDOM MODE · OPENING CEREMONY</div><div class="draw-heading">OFFICIAL DRAW</div><div id="draw-status" class="draw-status" aria-live="polite">全員抽籤準備中</div><div class="draw-focus"><span id="draw-focus-number" class="draw-focus-number">#--</span><span id="draw-focus-name" class="draw-focus-name">PLAYER DRAW</span></div><div id="draw-single-grid" class="draw-single-court-wrap"></div><div id="draw-multi-grid" class="draw-multi-grid hidden"></div><div id="draw-bench" class="draw-bench"></div><div class="draw-progress"><div id="draw-progress-fill"></div></div></div></div><div id="guard-confirm-modal" class="modal-overlay guard-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guard-title"><div class="modal-card guard-card"><h2 id="guard-title" class="modal-title">⚠️ 再次確認</h2><p id="guard-desc" class="guard-desc"></p><div class="guard-progress"><div id="guard-progress-fill" class="guard-progress-fill"></div></div><div class="guard-actions"><button class="btn-util" type="button" onclick="cancelGuardConfirm()">取消</button><button id="btn-guard-ok" class="guard-confirm-btn" type="button" disabled onclick="executeGuardConfirm()">請等待 5 秒</button></div></div></div><div id="podium-reveal" class="podium-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後勝率前三名頒獎台"><div class="podium-champ-beam" aria-hidden="true"></div><div class="podium-checkered-bar"></div><div class="podium-shell"><div class="podium-top"><div class="podium-header"><div id="podium-kicker" class="podium-kicker">COURTSIDE GRAND PRIX · FINAL CLASSIFICATION</div><div id="podium-title" class="podium-title">FINAL PODIUM</div><div id="podium-subtitle" class="podium-subtitle">本次活動勝率前三名揭曉</div></div><div class="podium-controls"><button id="btn-podium-skip" class="podium-btn" type="button" onclick="skipPodiumReveal()">立即顯示全部</button><button id="btn-podium-replay" class="podium-btn hidden" type="button" onclick="replayPodiumReveal()">↻ 重播</button><button id="btn-podium-save-history" class="podium-btn save-hist" type="button" onclick="openSaveHistoryModal()">💾 存入紀錄</button><button class="podium-btn continue" type="button" onclick="continueFromPodium()">▶️ 繼續比賽</button><button class="podium-btn restart" type="button" onclick="requestGuardedRestartEvent()">🔄 重啟賽事</button></div></div><div id="special-awards-stage" class="special-awards-stage" aria-label="特別獎項頒獎"></div><div class="podium-stage"><section id="podium-slot-2" class="podium-slot p2"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-silver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7fbff"/><stop offset="50%" stop-color="#bccddd"/><stop offset="100%" stop-color="#6e8398"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#3a6b96"/><path d="M56 4H44l-8 24h12z" fill="#6495bf"/><circle cx="40" cy="48" r="26" fill="url(#medal-silver)" stroke="#eef6ff" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#53687d" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#1b2a38">2</text></svg></div><div class="podium-badge">2ND PLACE</div><div id="podium-name-2" class="podium-name">—</div><div id="podium-title-2" class="podium-title-tag hidden"></div><div id="podium-rate-2" class="podium-rate">0%</div><div id="podium-rec-2" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-2" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">2</div><div class="podium-pos-tag">RUNNER-UP</div></div></section><section id="podium-slot-1" class="podium-slot p1"><div class="podium-sparks" aria-hidden="true"><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span></div><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="medal-gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff7bf"/><stop offset="45%" stop-color="#ffd54a"/><stop offset="100%" stop-color="#b57d14"/></linearGradient></defs><path d="M32 6h13l9 28H41z" fill="#b8243f"/><path d="M64 6H51l-9 28h13z" fill="#e8425e"/><path d="M36 22l5-10 7 6 7-6 5 10z" fill="#ffe47a" stroke="#9e6d0b" stroke-width="1.4"/><circle cx="48" cy="58" r="30" fill="url(#medal-gold)" stroke="#fff3b0" stroke-width="3"/><circle cx="48" cy="58" r="23" fill="none" stroke="#8a5b08" stroke-width="2" stroke-dasharray="4 2.5"/><text x="48" y="68" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="31" fill="#3a2400">1</text></svg></div><div class="podium-badge">CHAMPION · 1ST</div><div id="podium-name-1" class="podium-name">—</div><div id="podium-title-1" class="podium-title-tag hidden"></div><div id="podium-rate-1" class="podium-rate">0%</div><div id="podium-rec-1" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-1" class="podium-tiebreak hidden"></div><div id="podium-quote-1" class="podium-champ-quote hidden"></div></div><div class="podium-step"><div class="podium-pos-num">1</div><div class="podium-pos-tag">CHAMPION</div></div></section><section id="podium-slot-3" class="podium-slot p3"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-bronze" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd7b8"/><stop offset="50%" stop-color="#d88952"/><stop offset="100%" stop-color="#7c421d"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#2d6352"/><path d="M56 4H44l-8 24h12z" fill="#469178"/><circle cx="40" cy="48" r="26" fill="url(#medal-bronze)" stroke="#ffdfca" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#613114" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#2c1406">3</text></svg></div><div class="podium-badge">3RD PLACE</div><div id="podium-name-3" class="podium-name">—</div><div id="podium-title-3" class="podium-title-tag hidden"></div><div id="podium-rate-3" class="podium-rate">0%</div><div id="podium-rec-3" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-3" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">3</div><div class="podium-pos-tag">THIRD PLACE</div></div></section></div><div id="podium-status" class="podium-status-line">PODIUM READY · 準備揭曉勝率前三名</div></div><div id="podium-special-strip" class="podium-special-strip hidden"></div><div id="podium-ticker-wrap" class="podium-ticker-wrap hidden"><div class="podium-ticker-label">FULL STANDINGS · #4+</div><div class="podium-ticker-viewport"><div id="podium-ticker-track" class="podium-ticker-track"></div></div></div><div id="podium-footer-note" class="podium-footer-note hidden">COURTSIDE LED PRO · ALL QUALIFIED PLAYERS ON PODIUM</div></div><div id="club-modal" class="modal-overlay club-modal hidden" role="dialog" aria-modal="true" aria-label="球友檔案與歷史戰績"><div class="modal-card club-card-wide"><h2 class="modal-title">🪪 球友檔案與歷史戰績</h2><div class="club-conn-bar"><div><span>雲端常用成員：</span><strong id="club-conn-id" class="club-conn-id">0 人</strong></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshClubFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="exportClubJson()">⬇️ 匯出備份</button><button type="button" class="btn-mini warn" onclick="triggerImportClubJson()">⬆️ 匯入</button><input id="club-import-file" type="file" accept=".json,application/json" class="hidden" onchange="handleImportClubJson(event)"></div></div><div class="club-tabs"><button type="button" id="club-tab-manage" class="club-tab-btn active" onclick="setClubTab('manage')">🪪 球友名片與註冊</button><button type="button" id="club-tab-career" class="club-tab-btn" onclick="setClubTab('career')">🏆 生涯總榜</button><button type="button" id="club-tab-sessions" class="club-tab-btn" onclick="setClubTab('sessions')">📅 歷次球聚日誌</button></div><div id="club-pane-manage"><div class="lobby-section"><h3 id="modal-prof-form-title">✨ 建立 / 編輯球友名片</h3><p>填寫暱稱、稱號與名言即可加入常用成員；隨時點下方名片即可修改，歷史戰績會自動保留。</p><div class="profile-form-grid"><input id="modal-prof-name" type="text" maxlength="20" placeholder="暱稱（必填，如：阿凱）"><input id="modal-prof-title" type="text" maxlength="16" placeholder="稱號（選填，如：網前魔術師）"><input id="modal-prof-quote" class="full" type="text" maxlength="40" placeholder="個人名言（選填，如：這球一定界內！）"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="btn-modal-save-prof" class="btn-add-player" style="flex:1" onclick="saveProfileFromModal()">✓ 建立球友名片</button><button type="button" class="btn-mini" onclick="fillRandomProfileIdea('modal')">🎲 稱號靈感</button><button type="button" id="btn-modal-cancel-edit" class="btn-mini hidden" onclick="resetModalProfileForm()">取消編輯</button></div></div><div class="lobby-section" style="margin-bottom:0"><h3>⭐ 全部常用成員（<span id="club-member-count">0</span> 人）</h3><div id="club-members-list" class="club-scroll" style="max-height:32dvh"></div></div></div><div id="club-pane-career" class="hidden"><div class="stats-sort-bar" style="margin-top:0"><button type="button" class="btn-sort active" data-csort="rate" onclick="setCareerSort('rate')">依生涯勝率</button><button type="button" class="btn-sort" data-csort="avgPoints" onclick="setCareerSort('avgPoints')">依生涯場均積分</button><button type="button" class="btn-sort" data-csort="sessions" onclick="setCareerSort('sessions')">依出席次數</button><button type="button" class="btn-sort" data-csort="gold" onclick="setCareerSort('gold')">依冠軍次數</button><button type="button" class="btn-sort" data-csort="special" onclick="setCareerSort('special')">依特別獎</button></div><div id="club-career-list" class="club-scroll"></div></div><div id="club-pane-sessions" class="hidden"><div id="club-sessions-list" class="club-scroll"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeClubModal()">關閉</button></div></div><div id="save-history-modal" class="modal-overlay save-history-modal hidden" role="dialog" aria-modal="true" aria-label="存入本次球聚至球友歷史紀錄"><div class="modal-card"><h2 class="modal-title">💾 存入球友歷史紀錄</h2><div id="save-hist-body"><p id="save-hist-summary" class="hint"></p><div id="save-hist-update-note" class="hint hidden" style="color:#a8f5c8"></div><div id="save-hist-regulars-wrap"><strong style="font-size:13px;display:block;margin-bottom:6px">將寫入以下常用成員的生涯紀錄：</strong><div id="save-hist-regulars-list" class="club-scroll" style="max-height:26dvh"></div></div><div id="save-hist-guests-wrap" class="hidden" style="margin-top:10px"><strong style="font-size:13px;display:block;margin-bottom:6px;color:#ffd980">本次新朋友／臨打（勾選可順便建立球友名片並一併記錄）：</strong><div id="save-hist-guests-list" class="club-scroll" style="max-height:20dvh"></div></div><button type="button" id="btn-confirm-save-history" class="btn-primary" onclick="confirmSaveSessionToClub()">✓ 確認存入雲端歷史紀錄</button></div><button type="button" class="btn-util" style="width:100%;margin-top:8px" onclick="closeSaveHistoryModal()">關閉</button></div></div><div id="events-modal" class="modal-overlay events-modal hidden" role="dialog" aria-modal="true" aria-label="揪團或參戰"><div class="modal-card events-card-wide"><h2 id="events-modal-title" class="modal-title">📅 揪團或參戰</h2><div id="events-pane-list"><div class="ev-top-bar"><div class="ev-filter-tabs"><button type="button" id="ev-filter-open" class="btn-sort active" onclick="setEventsFilter('open')">開放中</button><button type="button" id="ev-filter-closed" class="btn-sort" onclick="setEventsFilter('closed')">已結團</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步最新</button><button type="button" id="btn-ev-create-new" class="btn-add-player" style="padding:7px 12px;font-size:12px" onclick="openEventForm(null)">＋ 開新揪團</button></div></div><div id="events-list-box" class="club-scroll" style="max-height:58dvh"></div></div><div id="events-pane-form" class="hidden"><div class="lobby-section" style="margin-bottom:0"><h3 id="ev-form-heading">✨ 建立新揪團</h3><div class="ev-form-grid"><div class="full"><label for="ev-in-title">揪團名稱</label><input id="ev-in-title" type="text" maxlength="32" placeholder="例：週六下午匹克球歡樂局"></div><div><label for="ev-in-date">日期</label><input id="ev-in-date" type="text" maxlength="20" placeholder="例：2026-12-26"></div><div><label for="ev-in-time">時段</label><input id="ev-in-time" type="text" maxlength="24" placeholder="例：14:00-17:00"></div><div class="full"><label for="ev-in-location">場地地點</label><input id="ev-in-location" type="text" maxlength="36" value="一一匹克" placeholder="例：一一匹克"></div><div class="full"><label for="ev-in-mapurl">地圖連結 URL（選填，如 Google Maps 網址）</label><input id="ev-in-mapurl" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/..."></div><div><label for="ev-in-courts">場地數</label><select id="ev-in-courts"><option value="1" selected>1 場</option><option value="2">2 場</option><option value="3">3 場</option><option value="4">4 場</option></select></div><div><label for="ev-in-hours">總時數（小時）</label><input id="ev-in-hours" type="number" min="0.5" max="12" step="0.5" value="3"></div><div><label for="ev-in-max">人數上限（超過進候補）</label><input id="ev-in-max" type="number" min="4" max="60" value="10"></div><div><label for="ev-in-round">進位方式</label><select id="ev-in-round"><option value="1" selected>無條件進位到 1 元（預設）</option><option value="5">無條件進位到 5 元</option><option value="10">無條件進位到 10 元</option></select></div><div><label for="ev-in-courtfee">總場地費（元）</label><input id="ev-in-courtfee" type="number" min="0" max="999999" value="0"></div><div><label for="ev-in-ballfee">球費／雜支（元，選填）</label><input id="ev-in-ballfee" type="number" min="0" max="999999" value="0"></div><div class="full"><label for="ev-in-note">備註／收款帳號（選填）</label><textarea id="ev-in-note" style="min-height:60px" placeholder="例：LINE Pay 0912-345-678，歡迎帶朋友一起打！"></textarea></div></div><div style="display:flex;gap:8px"><button type="button" class="btn-util" style="flex:1" onclick="cancelEventForm()">返回</button><button type="button" id="btn-save-event" class="btn-primary" style="flex:2;margin-top:0" onclick="saveEventFromForm()">✓ 建立揪團並同步</button></div></div></div><div id="events-pane-detail" class="hidden"><div class="ev-top-bar" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="backToEventsList()">← 所有揪團</button><span id="ev-detail-mode-tag" class="ev-mode-tag">🙋 我要報名</span></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="shareCurrentEventLink()">🔗 分享連結</button></div></div><div id="ev-detail-body" class="club-scroll" style="max-height:64dvh"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeEventsModal()">關閉</button></div></div><div id="toast" class="toast"></div>
+<div id="victory-overlay" class="victory-overlay hidden"><div class="trophy">🏆</div><div id="victory-title" class="victory-title">獲勝！</div><div id="victory-sub" class="victory-sub"></div><div class="victory-actions"><button id="btn-next-match" class="victory-primary-btn" onclick="handleNextMatch()">▶️ 下一場</button><div class="victory-secondary-row"><button id="btn-victory-podium" class="btn-victory-podium hidden" onclick="requestGuardedPodium()">🏁 結算頒獎台</button><button id="btn-undo-victory" class="btn-victory-undo" onclick="requestGuardedUndo()">↩️ 復原最後一分</button><button onclick="openSetupModal()">⚙️ 開局設定</button></div></div></div><div id="rank-reveal" class="rank-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後排行榜名次變動"><div class="rank-shell"><button type="button" class="rank-skip" onclick="skipRankReveal()">跳過排行 ✕</button><header class="rank-header"><div class="rank-kicker">COURTSIDE · RACE FOR POSITION</div><div class="rank-title">POSITION BATTLE</div><div id="rank-subtitle" class="rank-subtitle">賽後名次更新</div></header><div id="rank-list" class="rank-list"></div><div class="rank-footer"><span id="rank-status">LIVE STANDINGS</span><span>PLAYER RANKINGS · COURTSIDE</span></div></div></div><div id="match-reveal" class="match-reveal hidden" role="dialog" aria-modal="true" aria-label="下一場對戰預告"><div class="match-reveal-edge-glow" aria-hidden="true"></div><button class="match-reveal-skip" type="button" onclick="closeMatchReveal()">⏭️ 跳過進場 ✕</button><div class="match-reveal-inner"><div class="match-reveal-kicker">COURTSIDE · LIVE MATCH PRESENTATION</div><div class="match-reveal-heading">NEXT MATCH</div><div class="match-reveal-rule"></div><div id="match-reveal-court" class="tc-stage" aria-label="2.5D 立體球場球員站位"></div><div class="match-reveal-grid"><section class="match-reveal-team team-a"><div class="match-reveal-team-label">TEAM A</div><div class="match-reveal-names" id="reveal-team-a"></div></section><div class="match-reveal-vs">VS</div><section class="match-reveal-team team-b"><div class="match-reveal-team-label">TEAM B</div><div class="match-reveal-names" id="reveal-team-b"></div></section></div><div class="match-reveal-footer">COURT READY · 準備迎接下一場對決</div></div></div><div id="draw-reveal" class="draw-reveal hidden" role="dialog" aria-modal="true" aria-label="隨機模式全員抽籤動畫"><div class="draw-shell"><div class="draw-top"><span>COURTSIDE · OFFICIAL PLAYER DRAW</span><button class="draw-skip" type="button" onclick="skipDrawReveal()">⏭️ 跳過抽籤 ✕</button></div><div class="draw-kicker">RANDOM MODE · OPENING CEREMONY</div><div class="draw-heading">OFFICIAL DRAW</div><div id="draw-status" class="draw-status" aria-live="polite">全員抽籤準備中</div><div class="draw-focus"><span id="draw-focus-number" class="draw-focus-number">#--</span><span id="draw-focus-name" class="draw-focus-name">PLAYER DRAW</span></div><div id="draw-single-grid" class="draw-single-court-wrap"></div><div id="draw-multi-grid" class="draw-multi-grid hidden"></div><div id="draw-bench" class="draw-bench"></div><div class="draw-progress"><div id="draw-progress-fill"></div></div></div></div><div id="guard-confirm-modal" class="modal-overlay guard-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guard-title"><div class="modal-card guard-card"><h2 id="guard-title" class="modal-title">⚠️ 再次確認</h2><p id="guard-desc" class="guard-desc"></p><div class="guard-progress"><div id="guard-progress-fill" class="guard-progress-fill"></div></div><div class="guard-actions"><button class="btn-util" type="button" onclick="cancelGuardConfirm()">取消</button><button id="btn-guard-ok" class="guard-confirm-btn" type="button" disabled onclick="executeGuardConfirm()">請等待 5 秒</button></div></div></div><div id="podium-reveal" class="podium-reveal hidden" role="dialog" aria-modal="true" aria-label="賽後勝率前三名頒獎台"><div class="podium-champ-beam" aria-hidden="true"></div><div class="podium-checkered-bar"></div><div class="podium-shell"><div class="podium-top"><div class="podium-header"><div id="podium-kicker" class="podium-kicker">COURTSIDE GRAND PRIX · FINAL CLASSIFICATION</div><div id="podium-title" class="podium-title">FINAL PODIUM</div><div id="podium-subtitle" class="podium-subtitle">本次活動勝率前三名揭曉</div></div><div class="podium-controls"><button id="btn-podium-skip" class="podium-btn" type="button" onclick="skipPodiumReveal()">立即顯示全部</button><button id="btn-podium-replay" class="podium-btn hidden" type="button" onclick="replayPodiumReveal()">↻ 重播</button><button id="btn-podium-save-history" class="podium-btn save-hist" type="button" onclick="openSaveHistoryModal()">💾 存入紀錄</button><button class="podium-btn continue" type="button" onclick="continueFromPodium()">▶️ 繼續比賽</button><button class="podium-btn restart" type="button" onclick="requestGuardedRestartEvent()">🔄 重啟賽事</button></div></div><div id="special-awards-stage" class="special-awards-stage" aria-label="特別獎項頒獎"></div><div class="podium-stage"><section id="podium-slot-2" class="podium-slot p2"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-silver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7fbff"/><stop offset="50%" stop-color="#bccddd"/><stop offset="100%" stop-color="#6e8398"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#3a6b96"/><path d="M56 4H44l-8 24h12z" fill="#6495bf"/><circle cx="40" cy="48" r="26" fill="url(#medal-silver)" stroke="#eef6ff" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#53687d" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#1b2a38">2</text></svg></div><div class="podium-badge">2ND PLACE</div><div id="podium-name-2" class="podium-name">—</div><div id="podium-title-2" class="podium-title-tag hidden"></div><div id="podium-rate-2" class="podium-rate">0%</div><div id="podium-rec-2" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-2" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">2</div><div class="podium-pos-tag">RUNNER-UP</div></div></section><section id="podium-slot-1" class="podium-slot p1"><div class="podium-sparks" aria-hidden="true"><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span><span class="podium-spark"></span></div><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="medal-gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff7bf"/><stop offset="45%" stop-color="#ffd54a"/><stop offset="100%" stop-color="#b57d14"/></linearGradient></defs><path d="M32 6h13l9 28H41z" fill="#b8243f"/><path d="M64 6H51l-9 28h13z" fill="#e8425e"/><path d="M36 22l5-10 7 6 7-6 5 10z" fill="#ffe47a" stroke="#9e6d0b" stroke-width="1.4"/><circle cx="48" cy="58" r="30" fill="url(#medal-gold)" stroke="#fff3b0" stroke-width="3"/><circle cx="48" cy="58" r="23" fill="none" stroke="#8a5b08" stroke-width="2" stroke-dasharray="4 2.5"/><text x="48" y="68" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="31" fill="#3a2400">1</text></svg></div><div class="podium-badge">CHAMPION · 1ST</div><div id="podium-name-1" class="podium-name">—</div><div id="podium-title-1" class="podium-title-tag hidden"></div><div id="podium-rate-1" class="podium-rate">0%</div><div id="podium-rec-1" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-1" class="podium-tiebreak hidden"></div><div id="podium-quote-1" class="podium-champ-quote hidden"></div></div><div class="podium-step"><div class="podium-pos-num">1</div><div class="podium-pos-tag">CHAMPION</div></div></section><section id="podium-slot-3" class="podium-slot p3"><div class="podium-card"><div class="podium-medal-wrap"><svg class="podium-medal-svg" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="medal-bronze" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd7b8"/><stop offset="50%" stop-color="#d88952"/><stop offset="100%" stop-color="#7c421d"/></linearGradient></defs><path d="M24 4h12l8 24H32z" fill="#2d6352"/><path d="M56 4H44l-8 24h12z" fill="#469178"/><circle cx="40" cy="48" r="26" fill="url(#medal-bronze)" stroke="#ffdfca" stroke-width="2.5"/><circle cx="40" cy="48" r="20" fill="none" stroke="#613114" stroke-width="1.8" stroke-dasharray="3 2"/><text x="40" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="25" fill="#2c1406">3</text></svg></div><div class="podium-badge">3RD PLACE</div><div id="podium-name-3" class="podium-name">—</div><div id="podium-title-3" class="podium-title-tag hidden"></div><div id="podium-rate-3" class="podium-rate">0%</div><div id="podium-rec-3" class="podium-rec">0勝 0敗</div><div id="podium-tiebreak-3" class="podium-tiebreak hidden"></div></div><div class="podium-step"><div class="podium-pos-num">3</div><div class="podium-pos-tag">THIRD PLACE</div></div></section></div><div id="podium-status" class="podium-status-line">PODIUM READY · 準備揭曉勝率前三名</div></div><div id="podium-special-strip" class="podium-special-strip hidden"></div><div id="podium-ticker-wrap" class="podium-ticker-wrap hidden"><div class="podium-ticker-label">FULL STANDINGS · #4+</div><div class="podium-ticker-viewport"><div id="podium-ticker-track" class="podium-ticker-track"></div></div></div><div id="podium-footer-note" class="podium-footer-note hidden">COURTSIDE LED PRO · ALL QUALIFIED PLAYERS ON PODIUM</div></div><div id="club-modal" class="modal-overlay club-modal hidden" role="dialog" aria-modal="true" aria-label="球友檔案與歷史戰績"><div class="modal-card club-card-wide"><h2 class="modal-title">🪪 球友檔案與歷史戰績</h2><div class="club-conn-bar"><div><span>雲端常用成員：</span><strong id="club-conn-id" class="club-conn-id">0 人</strong></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshClubFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="exportClubJson()">⬇️ 匯出備份</button><button type="button" class="btn-mini warn" onclick="triggerImportClubJson()">⬆️ 匯入</button><input id="club-import-file" type="file" accept=".json,application/json" class="hidden" onchange="handleImportClubJson(event)"></div></div><div class="club-tabs"><button type="button" id="club-tab-manage" class="club-tab-btn active" onclick="setClubTab('manage')">🪪 球友名片與註冊</button><button type="button" id="club-tab-career" class="club-tab-btn" onclick="setClubTab('career')">🏆 生涯總榜</button><button type="button" id="club-tab-sessions" class="club-tab-btn" onclick="setClubTab('sessions')">📅 歷次球聚日誌</button></div><div id="club-pane-manage"><div class="lobby-section"><h3 id="modal-prof-form-title">✨ 建立 / 編輯球友名片</h3><p>填寫暱稱、稱號與名言即可加入常用成員；隨時點下方名片即可修改，歷史戰績會自動保留。</p><div class="profile-form-grid"><input id="modal-prof-name" type="text" maxlength="20" placeholder="暱稱（必填，如：阿凱）"><input id="modal-prof-title" type="text" maxlength="16" placeholder="稱號（選填，如：網前魔術師）"><input id="modal-prof-quote" class="full" type="text" maxlength="40" placeholder="個人名言（選填，如：這球一定界內！）"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="btn-modal-save-prof" class="btn-add-player" style="flex:1" onclick="saveProfileFromModal()">✓ 建立球友名片</button><button type="button" class="btn-mini" onclick="fillRandomProfileIdea('modal')">🎲 稱號靈感</button><button type="button" id="btn-modal-cancel-edit" class="btn-mini hidden" onclick="resetModalProfileForm()">取消編輯</button></div></div><div class="lobby-section" style="margin-bottom:0"><h3>⭐ 全部常用成員（<span id="club-member-count">0</span> 人）</h3><div id="club-members-list" class="club-scroll" style="max-height:32dvh"></div></div></div><div id="club-pane-career" class="hidden"><div class="stats-sort-bar" style="margin-top:0"><button type="button" class="btn-sort active" data-csort="rate" onclick="setCareerSort('rate')">依生涯勝率</button><button type="button" class="btn-sort" data-csort="avgPoints" onclick="setCareerSort('avgPoints')">依生涯場均積分</button><button type="button" class="btn-sort" data-csort="sessions" onclick="setCareerSort('sessions')">依出席次數</button><button type="button" class="btn-sort" data-csort="gold" onclick="setCareerSort('gold')">依冠軍次數</button><button type="button" class="btn-sort" data-csort="special" onclick="setCareerSort('special')">依特別獎</button></div><div id="club-career-list" class="club-scroll"></div></div><div id="club-pane-sessions" class="hidden"><div id="club-sessions-list" class="club-scroll"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeClubModal()">關閉</button></div></div><div id="save-history-modal" class="modal-overlay save-history-modal hidden" role="dialog" aria-modal="true" aria-label="存入本次球聚至球友歷史紀錄"><div class="modal-card"><h2 class="modal-title">💾 存入球友歷史紀錄</h2><div id="save-hist-body"><p id="save-hist-summary" class="hint"></p><div id="save-hist-update-note" class="hint hidden" style="color:#a8f5c8"></div><div id="save-hist-regulars-wrap"><strong style="font-size:13px;display:block;margin-bottom:6px">將寫入以下常用成員的生涯紀錄：</strong><div id="save-hist-regulars-list" class="club-scroll" style="max-height:26dvh"></div></div><div id="save-hist-guests-wrap" class="hidden" style="margin-top:10px"><strong style="font-size:13px;display:block;margin-bottom:6px;color:#ffd980">本次新朋友／臨打（勾選可順便建立球友名片並一併記錄）：</strong><div id="save-hist-guests-list" class="club-scroll" style="max-height:20dvh"></div></div><button type="button" id="btn-confirm-save-history" class="btn-primary" onclick="confirmSaveSessionToClub()">✓ 確認存入雲端歷史紀錄</button></div><button type="button" class="btn-util" style="width:100%;margin-top:8px" onclick="closeSaveHistoryModal()">關閉</button></div></div><div id="events-modal" class="modal-overlay events-modal hidden" role="dialog" aria-modal="true" aria-label="揪團或參戰"><div class="modal-card events-card-wide"><h2 id="events-modal-title" class="modal-title">📅 揪團或參戰</h2><div id="events-pane-list"><div class="ev-top-bar"><div class="ev-filter-tabs"><button type="button" id="ev-filter-open" class="btn-sort active" onclick="setEventsFilter('open')">開放中</button><button type="button" id="ev-filter-closed" class="btn-sort" onclick="setEventsFilter('closed')">已結團</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步最新</button><button type="button" id="btn-ev-create-poll" class="ev-btn-poll" onclick="openEventForm(null,'poll')">＋ 意願調查</button><button type="button" id="btn-ev-create-new" class="btn-add-player" style="padding:7px 12px;font-size:12px" onclick="openEventForm(null,'event')">＋ 開新揪團</button></div></div><div id="events-list-box" class="club-scroll" style="max-height:58dvh"></div></div><div id="events-pane-form" class="hidden"><div class="lobby-section" style="margin-bottom:0"><h3 id="ev-form-heading">✨ 建立新揪團</h3><div id="ev-kind-switch" class="ev-kind-switch"><button type="button" id="ev-kind-btn-event" class="ev-kind-btn active" onclick="setEventFormKind('event')">📅 正式揪團<small>已確定日期與開打時間</small></button><button type="button" id="ev-kind-btn-poll" class="ev-kind-btn poll-tab" onclick="setEventFormKind('poll')">🗳️ 意願調查<small>先選候選日期與時段投票</small></button></div><div id="ev-convert-banner" class="poll-convert-banner hidden"></div><div id="ev-form-event-fields" class="ev-form-grid"><div class="full"><label for="ev-in-title">揪團名稱</label><input id="ev-in-title" type="text" maxlength="32" placeholder="例：週六下午匹克球歡樂局"></div><div><label for="ev-in-date">日期</label><input id="ev-in-date" type="date"></div><div><label for="ev-in-start">時間（開始 ～ 結束）</label><div class="ev-time-pair"><input id="ev-in-start" type="time" step="1800" value="14:00" onchange="syncEventDurationFromTimes()"><span class="ev-time-sep">～</span><input id="ev-in-end" type="time" step="1800" value="17:00" onchange="syncEventDurationFromTimes()"></div></div><div class="full"><label for="ev-in-location">場地地點（選填，尚未訂場可留空）</label><input id="ev-in-location" type="text" maxlength="36" placeholder="例：一一匹克（未填顯示「場地待定」）"></div><div class="full"><label for="ev-in-mapurl">地圖連結 URL（選填，如 Google Maps 網址）</label><input id="ev-in-mapurl" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/..."></div><div><label for="ev-in-courts">場地數</label><select id="ev-in-courts"><option value="1" selected>1 場</option><option value="2">2 場</option><option value="3">3 場</option><option value="4">4 場</option></select></div><div><label for="ev-in-hours">總時數（小時，隨時間自動計算）</label><input id="ev-in-hours" type="number" min="0.5" max="12" step="0.5" value="3"></div><div><label for="ev-in-max">人數上限（超過進候補）</label><input id="ev-in-max" type="number" min="4" max="60" value="10"></div><div><label for="ev-in-round">進位方式</label><select id="ev-in-round"><option value="1" selected>無條件進位到 1 元（預設）</option><option value="5">無條件進位到 5 元</option><option value="10">無條件進位到 10 元</option></select></div><div><label for="ev-in-courtfee">總場地費（元）</label><input id="ev-in-courtfee" type="number" min="0" max="999999" value="0"></div><div><label for="ev-in-ballfee">球費／雜支（元，選填）</label><input id="ev-in-ballfee" type="number" min="0" max="999999" value="0"></div><div class="full"><label for="ev-in-note">備註／收款帳號（選填）</label><textarea id="ev-in-note" style="min-height:60px" placeholder="例：LINE Pay 0912-345-678，歡迎帶朋友一起打！"></textarea></div></div><div id="ev-form-poll-fields" class="ev-form-grid hidden"><div class="full"><label for="poll-in-title">意願調查名稱</label><input id="poll-in-title" type="text" maxlength="32" placeholder="例：下週匹克球時間調查"></div><div class="full"><label>候選日期與時段（可複選時段一次加入多組）</label><div class="poll-builder"><div class="poll-builder-row"><input id="poll-pick-date" type="date"><button type="button" class="ev-btn-poll" onclick="addPollCandidateFromBuilder()">＋ 加入候選</button></div><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><div id="poll-slot-picks" class="poll-slot-picks"><button type="button" class="poll-slot-chip" data-pslot="morning" onclick="togglePollBuilderSlot('morning')">☀️ 早上</button><button type="button" class="poll-slot-chip selected" data-pslot="afternoon" onclick="togglePollBuilderSlot('afternoon')">🌤️ 下午</button><button type="button" class="poll-slot-chip" data-pslot="evening" onclick="togglePollBuilderSlot('evening')">🌙 晚上</button></div><button type="button" class="btn-mini" onclick="addUpcomingWeekendPollOptions()">＋ 快速加這週六日</button></div><div id="poll-draft-options" class="poll-opt-chips"></div></div></div><div class="full"><label for="poll-in-location">預計場地地點（選填，尚未訂場可留空）</label><input id="poll-in-location" type="text" maxlength="36" placeholder="選填，未填顯示「場地待定」"></div><div class="full"><label for="poll-in-mapurl">地圖連結 URL（選填）</label><input id="poll-in-mapurl" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/..."></div><div class="full"><label for="poll-in-min">成團門檻人數（達標會顯示 🔥 已達標）</label><input id="poll-in-min" type="number" min="2" max="60" value="4"></div><div class="full"><label for="poll-in-note">備註（選填）</label><textarea id="poll-in-note" style="min-height:56px" placeholder="例：先看哪天最多人可以打，再去訂場！"></textarea></div></div><div style="display:flex;gap:8px"><button type="button" class="btn-util" style="flex:1" onclick="cancelEventForm()">返回</button><button type="button" id="btn-save-event" class="btn-primary" style="flex:2;margin-top:0" onclick="saveEventFromForm()">✓ 建立揪團並同步</button></div></div></div><div id="events-pane-detail" class="hidden"><div class="ev-top-bar" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="backToEventsList()">← 所有揪團</button><span id="ev-detail-mode-tag" class="ev-mode-tag">🙋 我要報名</span></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="btn-mini" onclick="refreshEventsFromFirebase(true)">↻ 同步最新</button><button type="button" class="btn-mini ok" onclick="shareCurrentEventLink()">🔗 分享連結</button></div></div><div id="ev-detail-body" class="club-scroll" style="max-height:64dvh"></div></div><button type="button" class="btn-util" style="width:100%;margin-top:10px" onclick="closeEventsModal()">關閉</button></div></div><div id="toast" class="toast"></div>
 <script>
 'use strict';
 const FIREBASE_DB_URL='https://pickleball-score-8ec8a-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -1704,6 +1752,7 @@ let CLUB_ID=sanitizeClubId(new URLSearchParams(location.search).get('club')||DEF
 let MY_MEMBER_ID=localStorage.getItem(STORAGE_MY_PROFILE_KEY)||'';
 let clubData={id:CLUB_ID,members:{},sessions:{},updatedAt:0},clubTab='manage',careerSortMode='rate',expandedSessionId=null,lobbyEditMemberId=null,modalEditMemberId=null;
 let eventsMap={},eventsFilter='open',eventsRole='player',activeEventId=null,editingEventId=null,expandedAdjSignupId=null,pendingLaunchEventId='',eventsFetchSeq=0,lastEventSignupFeedback=null,pendingEventMemberIds=new Set();
+let eventFormKind='event',pollBuilderSlots=new Set(['afternoon']),pollDraftOptions=[],convertingFromPoll=null,pollVoteState={memberId:'',guestName:'',optionIds:new Set(),cantAttend:false,note:'',editingVoteId:''};
 let currentState=createEmptyState(),selectedSetupMode='standard',selectedSetupScoringMode='points',selectedSetupCourtCount=1,selectedCourtView=sanitizeCourtView(new URLSearchParams(location.search).get('court')||localStorage.getItem(STORAGE_COURT_KEY)||'A'),voiceEnabled=false,wakeLock=null,isSwapped=false,sideChangeNotified=false,isActionBusy=false,isSyncing=false,syncTimer=null,statsSortMode='order';
 let draftPlayers=[],draftCourts={},draftActiveCourts=['A'],draftPriorityQueue=[],draftNextForced=[],draftSmartReroll=false,pendingSubCourtId=null,pendingSubSlotPos=null,pendingSubMode=null;
 
@@ -5645,6 +5694,49 @@ async function confirmSaveSessionToClub(){
 // GROUP EVENTS — SIGNUP, AUTO-WAITLIST & HOURLY COST SPLIT
 // Conflict-free per-signup Firebase sync under /events/{id}
 // =====================================================
+const POLL_SLOTS=[
+ {id:'morning',icon:'☀️',label:'早上',order:1,defaultRange:['09:00','12:00']},
+ {id:'afternoon',icon:'🌤️',label:'下午',order:2,defaultRange:['14:00','17:00']},
+ {id:'evening',icon:'🌙',label:'晚上',order:3,defaultRange:['19:00','22:00']}
+];
+const createPollOptionId=()=>`po-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,5)}`;
+const createVoteId=()=>`vt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}`;
+function isPollEvent(ev){return ev?.meta?.kind==='poll'}
+function formatPollSlotLabel(slotId){
+ const hit=POLL_SLOTS.find(s=>s.id===slotId);
+ return hit?`${hit.icon} ${hit.label}`:String(slotId||'時段');
+}
+function formatPollDateLabel(dateStr){
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr||'').trim());
+ if(!m)return String(dateStr||'日期待定');
+ const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+ const wd=['日','一','二','三','四','五','六'][d.getDay()]||'';
+ return`${m[2]}/${m[3]} (${wd})`;
+}
+function formatPollOptionText(opt){
+ if(!opt)return'';
+ return`${formatPollDateLabel(opt.date)} ${formatPollSlotLabel(opt.slot)}`;
+}
+function sortPollOptions(list){
+ const orderOf=s=>POLL_SLOTS.find(x=>x.id===s)?.order||99;
+ return[...(list||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(orderOf(a.slot)-orderOf(b.slot))||String(a.id||'').localeCompare(String(b.id||'')));
+}
+function parseTimeRangeToPair(raw){
+ const m=/(\d{1,2}:\d{2})\s*[-~～]\s*(\d{1,2}:\d{2})/.exec(String(raw||''));
+ if(!m)return['14:00','17:00'];
+ const pad=t=>{const[h,mm]=t.split(':');return`${String(Math.min(23,Math.max(0,Number(h)||0))).padStart(2,'0')}:${String(Math.min(59,Math.max(0,Number(mm)||0))).padStart(2,'0')}`};
+ return[pad(m[1]),pad(m[2])];
+}
+function computeDurationHoursFromPair(start,end){
+ const toMin=t=>{const m=/^(\d{2}):(\d{2})$/.exec(String(t||''));return m?Number(m[1])*60+Number(m[2]):null};
+ const a=toMin(start),b=toMin(end);
+ if(a===null||b===null||b<=a)return null;
+ return Math.max(0.5,Math.min(12,Math.round(((b-a)/60)*2)/2));
+}
+function syncEventDurationFromTimes(){
+ const hrs=computeDurationHoursFromPair($('ev-in-start')?.value,$('ev-in-end')?.value);
+ if(hrs!==null&&$('ev-in-hours'))$('ev-in-hours').value=String(hrs);
+}
 function sanitizeMapUrl(raw){
  const s=String(raw||'').trim().slice(0,400);
  if(!s||(/^[a-z][a-z0-9+.-]*:/i.test(s)&&!/^https?:\/\//i.test(s)))return'';
@@ -5658,12 +5750,21 @@ function normalizeEventItem(raw,id=''){
  const m=(raw.meta&&typeof raw.meta==='object')?raw.meta:raw;
  const eid=sanitizeEventId(m.id||id);
  if(!eid)return null;
+ const kind=m.kind==='poll'?'poll':'event';
  const durationHours=Math.max(0.5,Math.min(12,Math.round((Number(m.durationHours)||3)*2)/2));
  const maxPlayers=Math.max(4,Math.min(60,Math.round(Number(m.maxPlayers)||10)));
+ const minPlayers=Math.max(2,Math.min(60,Math.round(Number(m.minPlayers)||4)));
  const roundingStep=[1,5,10].includes(Number(m.roundingStep))?Number(m.roundingStep):1;
+ const rawOpts=Array.isArray(m.pollOptions)?m.pollOptions:(m.pollOptions&&typeof m.pollOptions==='object'?Object.values(m.pollOptions):[]);
+ const pollOptions=sortPollOptions(rawOpts.filter(o=>o&&String(o.date||'').trim()).map((o,idx)=>({
+  id:String(o.id||`po-${idx+1}`).trim().slice(0,32),
+  date:String(o.date).trim().slice(0,16),
+  slot:POLL_SLOTS.some(s=>s.id===o.slot)?o.slot:String(o.slot||'afternoon').trim().slice(0,16)
+ })));
  const meta={
   id:eid,
-  title:String(m.title||'未命名揪團').trim().slice(0,32)||'未命名揪團',
+  kind,
+  title:String(m.title||(kind==='poll'?'未命名意願調查':'未命名揪團')).trim().slice(0,32)||(kind==='poll'?'未命名意願調查':'未命名揪團'),
   date:String(m.date||'').trim().slice(0,20),
   timeRange:String(m.timeRange||'').trim().slice(0,24),
   location:String(m.location||'').trim().slice(0,36),
@@ -5671,9 +5772,13 @@ function normalizeEventItem(raw,id=''){
   courtCount:Math.max(1,Math.min(4,Math.round(Number(m.courtCount)||1))),
   durationHours,
   maxPlayers,
+  minPlayers,
   courtFee:Math.max(0,Math.round(Number(m.courtFee)||0)),
   ballFee:Math.max(0,Math.round(Number(m.ballFee)||0)),
   roundingStep,
+  pollOptions,
+  decidedOptionId:String(m.decidedOptionId||'').trim(),
+  linkedEventId:String(m.linkedEventId||'').trim(),
   note:String(m.note||'').trim().slice(0,240),
   status:m.status==='closed'?'closed':'open',
   linkedRoomId:String(m.linkedRoomId||'').trim(),
@@ -5705,7 +5810,27 @@ function normalizeEventItem(raw,id=''){
    };
   });
  }
- return{id:eid,meta,signups};
+ const votes={};
+ if(raw.votes&&typeof raw.votes==='object'){
+  Object.entries(raw.votes).forEach(([k,v])=>{
+   if(!v||!String(v.name||'').trim())return;
+   const vid=v.id||k;
+   const rawSel=Array.isArray(v.optionIds)?v.optionIds:(v.optionIds&&typeof v.optionIds==='object'?Object.values(v.optionIds):[]);
+   const optionIds=[...new Set(rawSel.map(x=>String(x||'').trim()).filter(Boolean))];
+   votes[vid]={
+    id:vid,
+    name:String(v.name).trim().slice(0,20),
+    memberId:v.memberId?String(v.memberId):null,
+    isGuest:!!v.isGuest,
+    optionIds,
+    cantAttend:!!v.cantAttend,
+    note:String(v.note||'').trim().slice(0,40),
+    createdAt:Number(v.createdAt)||0,
+    updatedAt:Number(v.updatedAt)||0
+   };
+  });
+ }
+ return{id:eid,meta,signups,votes};
 }
 function normalizeEventsMap(raw){
  const out={};
@@ -5788,7 +5913,48 @@ function computeFullCapEstimate(ev){
  const step=[1,5,10].includes(Number(m.roundingStep))?Number(m.roundingStep):1;
  return totalFee>0?Math.ceil((totalFee/cap)/step-1e-9)*step:0;
 }
+function computePollStats(ev){
+ const m=ev?.meta||{};
+ const minPlayers=Math.max(2,Number(m.minPlayers)||4);
+ const allVotes=Object.values(ev?.votes||{}).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)||String(a.id).localeCompare(String(b.id)));
+ const rawOpts=sortPollOptions(m.pollOptions||[]);
+ const options=rawOpts.map(opt=>{
+  const voters=allVotes.filter(v=>!v.cantAttend&&Array.isArray(v.optionIds)&&v.optionIds.includes(opt.id));
+  return{...opt,voters,count:voters.length,label:formatPollOptionText(opt)};
+ });
+ const maxVotes=options.reduce((mx,o)=>Math.max(mx,o.count),0);
+ options.forEach(o=>{
+  o.isTop=maxVotes>0&&o.count===maxVotes;
+  o.meetsMin=o.count>=minPlayers;
+ });
+ const cantAttendVoters=allVotes.filter(v=>v.cantAttend||!Array.isArray(v.optionIds)||!v.optionIds.length);
+ return{options,allVotes,totalRespondents:allVotes.length,maxVotes,minPlayers,cantAttendVoters};
+}
+function buildPollLineSummary(ev){
+ const m=ev.meta,ps=computePollStats(ev);
+ const lines=[];
+ lines.push(`🗳️ 【${m.title}】（意願調查）`);
+ lines.push(`📍 地點：${m.location||'場地待定'}`);
+ if(m.mapUrl)lines.push(`🗺️ 地圖：${m.mapUrl}`);
+ lines.push(`👥 目前已回報：${ps.totalRespondents} 人（成團門檻 ${ps.minPlayers} 人）`);
+ if(ps.options.length){
+  lines.push('');
+  lines.push('【候選日期與投票統計】');
+  ps.options.forEach(o=>{
+   const prefix=o.id===m.decidedOptionId?'✅':o.isTop?'👑':o.meetsMin?'🔥':'・';
+   const names=o.voters.length?`（${o.voters.map(v=>v.name).join('、')}）`:'';
+   lines.push(`${prefix} ${o.label} — ${o.count} 人${names}`);
+  });
+ }
+ if(ps.cantAttendVoters.length){
+  lines.push(`😅 這次不克參加（${ps.cantAttendVoters.length} 人）：${ps.cantAttendVoters.map(v=>v.name).join('、')}`);
+ }
+ if(m.note)lines.push(`📝 備註：${m.note}`);
+ lines.push(`🔗 點此投票／修改意願：${getEventShareUrl(m.id)}`);
+ return lines.join('\n');
+}
 function buildEventLineSummary(ev,mode=null){
+ if(isPollEvent(ev))return buildPollLineSummary(ev);
  const m=ev.meta,sp=computeEventCostSplit(ev);
  const isSettle=mode?mode==='settlement':(m.status==='closed'||eventsRole==='host');
  const estFull=computeFullCapEstimate(ev);
@@ -5796,7 +5962,7 @@ function buildEventLineSummary(ev,mode=null){
  lines.push(`🏓 【${m.title}】`);
  const when=[m.date,m.timeRange].filter(Boolean).join(' ');
  if(when)lines.push(`📅 時間：${when}（共 ${formatHoursLabel(m.durationHours)}）`);
- if(m.location)lines.push(`📍 地點：${m.location}（${m.courtCount} 場地）`);
+ lines.push(`📍 地點：${m.location||'場地待定'}（${m.courtCount} 場地）`);
  if(m.mapUrl)lines.push(`🗺️ 地圖：${m.mapUrl}`);
  if(sp.totalFee>0){
   const feeDetail=m.ballFee>0?`場地 $${m.courtFee} + 球費 $${m.ballFee} = $${sp.totalFee}`:`$${sp.totalFee}`;
@@ -5847,7 +6013,7 @@ async function saveEventMetaToFirebase(meta){
  try{
   const r=await fetchWithTimeout(`${getEventsBaseUrl()}/${encodeURIComponent(eid)}/meta.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(clean)});
   if(!r.ok)throw Error('HTTP '+r.status);
-  if(!eventsMap[eid])eventsMap[eid]={id:eid,meta:clean,signups:{}};
+  if(!eventsMap[eid])eventsMap[eid]={id:eid,meta:clean,signups:{},votes:{}};
   else eventsMap[eid].meta=clean;
   updateEventEntryButtons();
   return true;
@@ -5875,6 +6041,32 @@ async function deleteEventSignupFromFirebase(evId,signupId){
   updateEventEntryButtons();
   return true;
  }catch{showToast('⚠️ 取消報名失敗，請檢查連線');return false}
+}
+async function saveEventVoteToFirebase(evId,vote){
+ const eid=sanitizeEventId(evId);if(!eid||!vote?.id)return false;
+ eventsFetchSeq++;
+ const clean={...vote,updatedAt:Date.now()};
+ try{
+  const r=await fetchWithTimeout(`${getEventsBaseUrl()}/${encodeURIComponent(eid)}/votes/${encodeURIComponent(clean.id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(clean)});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  if(eventsMap[eid]){
+   if(!eventsMap[eid].votes)eventsMap[eid].votes={};
+   eventsMap[eid].votes[clean.id]=clean;
+  }
+  updateEventEntryButtons();
+  return true;
+ }catch{showToast('⚠️ 意願儲存失敗，請檢查連線');return false}
+}
+async function deleteEventVoteFromFirebase(evId,voteId){
+ const eid=sanitizeEventId(evId);if(!eid||!voteId)return false;
+ eventsFetchSeq++;
+ try{
+  const r=await fetchWithTimeout(`${getEventsBaseUrl()}/${encodeURIComponent(eid)}/votes/${encodeURIComponent(voteId)}.json`,{method:'DELETE'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  if(eventsMap[eid]?.votes)delete eventsMap[eid].votes[voteId];
+  updateEventEntryButtons();
+  return true;
+ }catch{showToast('⚠️ 刪除意願失敗，請檢查連線');return false}
 }
 async function deleteEventFromFirebase(evId){
  const eid=sanitizeEventId(evId);if(!eid)return false;
@@ -5905,18 +6097,23 @@ async function linkSessionPodiumToEvent(evId,sessionId,sessionObj){
  await saveEventMetaToFirebase(updatedMeta);
 }
 function updateEventEntryButtons(){
- const openCount=Object.values(eventsMap).filter(e=>e.meta?.status!=='closed').length;
+ const openAll=Object.values(eventsMap).filter(e=>e.meta?.status!=='closed');
+ const openPolls=openAll.filter(e=>isPollEvent(e)).length;
+ const openEvents=openAll.length-openPolls;
+ const totalOpen=openAll.length;
+ const pillText=openEvents&&openPolls?`${openEvents} 團 · ${openPolls} 調查`:openPolls?`${openPolls} 筆意願調查`:`${openEvents} 團開放中`;
  const lt=$('lobby-events-title'),ls=$('lobby-events-sub');
- if(lt)lt.innerHTML=openCount?`📅 揪團或參戰 <span class="lobby-hero-pill">${openCount} 團開放中</span>`:'📅 揪團或參戰';
- if(ls)ls.textContent=openCount?'點此查看開放中球聚、一鍵報名或主揪開團分錢':'報名球聚、查看場地地圖、主揪開團與按時數分錢';
+ if(lt)lt.innerHTML=totalOpen?`📅 揪團或參戰 <span class="lobby-hero-pill">${pillText}</span>`:'📅 揪團或參戰';
+ if(ls)ls.textContent=totalOpen?'點此查看開放中球聚、日期意願調查、一鍵報名或主揪開團':'發起日期意願調查、正式揪團報名、查看場地地圖與按時數分錢';
  const hb=$('btn-events-header');
- if(hb)hb.textContent=openCount?`📅 揪團或參戰 (${openCount})`:'📅 揪團或參戰';
+ if(hb)hb.textContent=totalOpen?`📅 揪團或參戰 (${totalOpen})`:'📅 揪團或參戰';
  renderSetupEventsPicker();
 }
 function renderSetupEventsPicker(){
  const box=$('setup-events-box'),chips=$('setup-events-chips');
  if(!box||!chips)return;
  const list=Object.values(eventsMap)
+  .filter(ev=>!isPollEvent(ev))
   .map(ev=>({ev,confirmed:getOrderedEventSignups(ev).confirmed}))
   .filter(x=>x.confirmed.length>=4)
   .sort((a,b)=>(b.ev.meta.createdAt||0)-(a.ev.meta.createdAt||0))
@@ -5992,6 +6189,9 @@ function renderEventsModalView(){
   renderEventsList();
  }
 }
+function resetPollVoteState(){
+ pollVoteState={memberId:'',guestName:'',optionIds:new Set(),cantAttend:false,note:'',editingVoteId:''};
+}
 function renderEventsList(){
  const box=$('events-list-box');if(!box)return;
  const list=Object.values(eventsMap)
@@ -5999,13 +6199,46 @@ function renderEventsList(){
   .sort((a,b)=>(b.meta?.createdAt||0)-(a.meta?.createdAt||0));
  if(!list.length){
   box.innerHTML=eventsFilter==='open'
-   ?'<p class="hint" style="text-align:center;padding:26px 0">目前沒有開放中的揪團，點右上角「＋ 開新揪團」發起第一場球聚！</p>'
-   :'<p class="hint" style="text-align:center;padding:26px 0">尚無已結團的歷史揪團。</p>';
+   ?'<p class="hint" style="text-align:center;padding:26px 0">目前沒有開放中的揪團或意願調查，點右上角「＋ 意願調查」或「＋ 開新揪團」發起第一場球聚！</p>'
+   :'<p class="hint" style="text-align:center;padding:26px 0">尚無已結團或已結束的歷史紀錄。</p>';
   return;
  }
  box.innerHTML=list.map(ev=>{
-  const m=ev.meta,sp=computeEventCostSplit(ev);
+  const m=ev.meta;
   const isClosed=m.status==='closed';
+  const mapBtn=m.mapUrl?`<a class="ev-map-link" href="${escapeHtml(m.mapUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🗺️ 地圖</a>`:'';
+  if(isPollEvent(ev)){
+   const ps=computePollStats(ev);
+   const topOpt=ps.options.find(o=>o.isTop)||null;
+   const decidedOpt=m.decidedOptionId?ps.options.find(o=>o.id===m.decidedOptionId):null;
+   const pillCls=isClosed?(m.linkedEventId?'decided':'closed'):'poll';
+   const pillTxt=isClosed?(m.linkedEventId?'✅ 已定案開團':'調查已結束'):'🗳️ 意願調查中';
+   const topSummary=decidedOpt
+    ?` · 🎯 已定案：<strong>${escapeHtml(decidedOpt.label)}</strong>`
+    :topOpt
+     ?` · 👑 最高票：<strong>${escapeHtml(topOpt.label)} (${topOpt.count}人)</strong>`
+     :' · 尚未有人投票';
+   const actionsHtml=isClosed
+    ?`<div class="ev-card-actions two-col">
+      <button type="button" class="ev-card-act act-view" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','view')">👀 查看投票結果</button>
+      <button type="button" class="ev-card-act act-host" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','host')">👑 我是主揪</button>
+     </div>`
+    :`<div class="ev-card-actions">
+      <button type="button" class="ev-card-act act-view" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','view')">👀 查看統計</button>
+      <button type="button" class="ev-card-act act-player" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','player')">🗳️ 我要投票</button>
+      <button type="button" class="ev-card-act act-host" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','host')">👑 主揪定案</button>
+     </div>`;
+   return`<div class="ev-card is-poll ${isClosed?'closed':''}" onclick="openEventDetail('${escapeHtml(m.id)}','view')">
+    <div class="ev-card-top">
+     <div class="ev-card-title">🗳️ ${escapeHtml(m.title)}</div>
+     <span class="ev-pill ${pillCls}">${pillTxt}</span>
+    </div>
+    <div class="ev-card-meta">🗓️ ${ps.options.length} 個候選時段 · 📍 ${escapeHtml(m.location||'場地待定')}${mapBtn} · 成團門檻 ${ps.minPlayers} 人</div>
+    <div class="ev-card-meta">👥 已回報 <strong>${ps.totalRespondents}</strong> 人${topSummary}</div>
+    ${actionsHtml}
+   </div>`;
+  }
+  const sp=computeEventCostSplit(ev);
   const isFull=!isClosed&&sp.confirmedCount>=m.maxPlayers;
   const pillCls=isClosed?'closed':isFull?'full':'open';
   const pillTxt=isClosed?'已結團':isFull?(sp.waitlistCount?`已額滿（候補 ${sp.waitlistCount}）`:'已額滿'):`開放報名中`;
@@ -6013,7 +6246,6 @@ function renderEventsList(){
   const estFull=computeFullCapEstimate(ev);
   const feeStr=sp.totalFee>0?(isClosed?`💰 結算已收 $${sp.totalPaid}/$${sp.totalDue} (${sp.paidCount}/${sp.confirmedCount}人)`:`💰 總計 $${sp.totalFee}（滿額約 $${estFull}/人 · 打完結算）`):'費用待主揪設定';
   const pod=m.podiumSummary?.top3?.length?`<div class="session-podium-line" style="margin-top:6px">🏆 ${m.podiumSummary.top3.map((p,i)=>`${['🥇','🥈','🥉'][(p.rank||i+1)-1]||''}${escapeHtml(p.name)}${p.isTied?'(並列)':''}`).join(' · ')}（共 ${m.podiumSummary.totalMatches||0} 場）</div>`:'';
-  const mapBtn=m.mapUrl?`<a class="ev-map-link" href="${escapeHtml(m.mapUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🗺️ 地圖</a>`:'';
   const actionsHtml=isClosed
    ?`<div class="ev-card-actions two-col">
      <button type="button" class="ev-card-act act-view" onclick="event.stopPropagation();openEventDetail('${escapeHtml(m.id)}','view')">👀 查看名單與費用</button>
@@ -6029,7 +6261,7 @@ function renderEventsList(){
     <div class="ev-card-title">${escapeHtml(m.title)}</div>
     <span class="ev-pill ${pillCls}">${pillTxt}</span>
    </div>
-   <div class="ev-card-meta">📅 ${escapeHtml(when)} · ${formatHoursLabel(m.durationHours)}${m.location?` · 📍 ${escapeHtml(m.location)}`:''}${mapBtn} · ${m.courtCount} 場地</div>
+   <div class="ev-card-meta">📅 ${escapeHtml(when)} · ${formatHoursLabel(m.durationHours)} · 📍 ${escapeHtml(m.location||'場地待定')}${mapBtn} · ${m.courtCount} 場地</div>
    <div class="ev-card-meta">👥 正取 <strong>${sp.confirmedCount}/${m.maxPlayers}</strong> 人${sp.waitlistCount?`（候補 ${sp.waitlistCount}）`:''} · ${feeStr}</div>
    ${pod}
    ${actionsHtml}
@@ -6041,60 +6273,247 @@ function openEventDetail(evId,role='player'){
  activeEventId=evId;
  eventsRole=['host','view'].includes(role)?role:'player';
  expandedAdjSignupId=null;lastEventSignupFeedback=null;pendingEventMemberIds.clear();
+ resetPollVoteState();
  setEventsModalPane('detail');
  renderEventDetail();
 }
 function backToEventsList(){
  activeEventId=null;expandedAdjSignupId=null;lastEventSignupFeedback=null;pendingEventMemberIds.clear();
+ resetPollVoteState();
  setEventsModalPane('list');
  renderEventsList();
 }
-function openEventForm(evId=null){
+function setEventFormKind(kind){
+ eventFormKind=kind==='poll'?'poll':'event';
+ const isPoll=eventFormKind==='poll';
+ $('ev-kind-btn-event')?.classList.toggle('active',!isPoll);
+ $('ev-kind-btn-poll')?.classList.toggle('active',isPoll);
+ $('ev-form-event-fields')?.classList.toggle('hidden',isPoll);
+ $('ev-form-poll-fields')?.classList.toggle('hidden',!isPoll);
+ if(!editingEventId&&!convertingFromPoll){
+  $('ev-form-heading').textContent=isPoll?'🗳️ 建立日期意願調查':'✨ 建立新揪團';
+  $('btn-save-event').textContent=isPoll?'✓ 發起意願調查並同步':'✓ 建立揪團並同步';
+ }
+}
+function renderPollBuilderSlots(){
+ document.querySelectorAll('#poll-slot-picks .poll-slot-chip').forEach(btn=>{
+  btn.classList.toggle('selected',pollBuilderSlots.has(btn.dataset.pslot));
+ });
+}
+function togglePollBuilderSlot(slotId){
+ if(pollBuilderSlots.has(slotId)){
+  if(pollBuilderSlots.size<=1)return showToast('至少保留 1 個時段');
+  pollBuilderSlots.delete(slotId);
+ }else{
+  pollBuilderSlots.add(slotId);
+ }
+ renderPollBuilderSlots();
+}
+function renderPollDraftOptions(){
+ const box=$('poll-draft-options');if(!box)return;
+ pollDraftOptions=sortPollOptions(pollDraftOptions);
+ if(!pollDraftOptions.length){
+  box.innerHTML='<span class="hint" style="margin:0">尚未加入候選日期，請選上方日期與時段後點「＋ 加入候選」。</span>';
+  return;
+ }
+ box.innerHTML=pollDraftOptions.map(o=>`<span class="poll-opt-tag"><span>${escapeHtml(formatPollOptionText(o))}</span><button type="button" aria-label="移除" onclick="removePollDraftOption('${escapeHtml(o.id)}')">✕</button></span>`).join('');
+}
+function addPollOptionsForDates(dates,slots){
+ let added=0;
+ dates.forEach(date=>{
+  if(!date)return;
+  slots.forEach(slot=>{
+   if(pollDraftOptions.some(o=>o.date===date&&o.slot===slot))return;
+   if(pollDraftOptions.length>=24)return;
+   pollDraftOptions.push({id:createPollOptionId(),date,slot});
+   added++;
+  });
+ });
+ renderPollDraftOptions();
+ return added;
+}
+function addPollCandidateFromBuilder(){
+ const date=String($('poll-pick-date')?.value||'').trim();
+ if(!date)return showToast('請先選擇日期');
+ const slots=[...pollBuilderSlots];
+ if(!slots.length)return showToast('請至少勾選一個時段（早上／下午／晚上）');
+ const added=addPollOptionsForDates([date],slots);
+ if(!added)showToast('這個日期與時段已經在候選名單中了');
+}
+function addUpcomingWeekendPollOptions(){
+ const slots=[...pollBuilderSlots];
+ if(!slots.length)return showToast('請先勾選想要的時段');
+ const d=new Date();
+ const dow=d.getDay();
+ const fmt=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+ const addDays=(base,n)=>{const x=new Date(base.getFullYear(),base.getMonth(),base.getDate()+n);return fmt(x)};
+ const daysToSat=(6-dow+7)%7;
+ const sat=addDays(d,daysToSat);
+ const sun=addDays(d,daysToSat+1);
+ const added=addPollOptionsForDates([sat,sun],slots);
+ if(added)showToast(`已加入 ${formatPollDateLabel(sat)}、${formatPollDateLabel(sun)} 共 ${added} 組候選`);
+ else showToast('這週六日的所選時段已在候選名單中');
+}
+function removePollDraftOption(optId){
+ pollDraftOptions=pollDraftOptions.filter(o=>o.id!==optId);
+ renderPollDraftOptions();
+}
+function openEventForm(evId=null,defaultKind='event'){
+ convertingFromPoll=null;
+ $('ev-convert-banner')?.classList.add('hidden');
  editingEventId=evId&&eventsMap[evId]?evId:null;
  const ev=editingEventId?eventsMap[editingEventId]:null;
  const m=ev?.meta;
  const today=new Date();
  const defaultDate=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
- $('ev-form-heading').textContent=m?`✏️ 編輯揪團：${m.title}`:'✨ 建立新揪團';
- $('ev-in-title').value=m?.title||'';
- $('ev-in-date').value=m?.date||defaultDate;
- $('ev-in-time').value=m?.timeRange||'14:00-17:00';
- $('ev-in-location').value=m?(m.location||''):'一一匹克';
+ const tomorrow=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
+ const tomorrowIso=`${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,'0')}-${String(tomorrow.getDate()).padStart(2,'0')}`;
+ const targetKind=m?(isPollEvent(ev)?'poll':'event'):(defaultKind==='poll'?'poll':'event');
+ $('ev-kind-switch')?.classList.toggle('hidden',!!m);
+ setEventFormKind(targetKind);
+ // Populate confirmed event inputs
+ const [st,ed]=parseTimeRangeToPair(m?.timeRange);
+ $('ev-in-title').value=(!m||!isPollEvent(ev))?(m?.title||''):'';
+ $('ev-in-date').value=(!m||!isPollEvent(ev))?(m?.date||defaultDate):defaultDate;
+ if($('ev-in-start'))$('ev-in-start').value=st;
+ if($('ev-in-end'))$('ev-in-end').value=ed;
+ $('ev-in-location').value=m?(m.location||''):'';
  $('ev-in-mapurl').value=m?.mapUrl||'';
  $('ev-in-courts').value=String(m?.courtCount||1);
- $('ev-in-hours').value=String(m?.durationHours||3);
+ $('ev-in-hours').value=String(m?.durationHours||computeDurationHoursFromPair(st,ed)||3);
  $('ev-in-max').value=String(m?.maxPlayers||10);
  $('ev-in-round').value=String(m?.roundingStep||1);
  $('ev-in-courtfee').value=String(m?.courtFee??0);
  $('ev-in-ballfee').value=String(m?.ballFee??0);
  $('ev-in-note').value=m?.note||'';
- $('btn-save-event').textContent=m?'✓ 儲存揪團修改':'✓ 建立揪團並同步';
+ // Populate poll inputs
+ $('poll-in-title').value=(m&&isPollEvent(ev))?(m.title||''):'';
+ if($('poll-pick-date'))$('poll-pick-date').value=tomorrowIso;
+ pollBuilderSlots=new Set(['afternoon']);
+ pollDraftOptions=(m&&isPollEvent(ev))?(m.pollOptions||[]).map(o=>({...o})):[];
+ $('poll-in-location').value=(m&&isPollEvent(ev))?(m.location||''):'';
+ $('poll-in-mapurl').value=(m&&isPollEvent(ev))?(m.mapUrl||''):'';
+ $('poll-in-min').value=String((m&&isPollEvent(ev))?(m.minPlayers||4):4);
+ $('poll-in-note').value=(m&&isPollEvent(ev))?(m.note||''):'';
+ renderPollBuilderSlots();
+ renderPollDraftOptions();
+ if(m){
+  $('ev-form-heading').textContent=isPollEvent(ev)?`✏️ 編輯意願調查：${m.title}`:`✏️ 編輯揪團：${m.title}`;
+  $('btn-save-event').textContent=isPollEvent(ev)?'✓ 儲存意願調查修改':'✓ 儲存揪團修改';
+ }
+ setEventsModalPane('form');
+}
+function startConvertPollToEvent(pollId,optionId){
+ const ev=eventsMap[pollId];if(!ev||!isPollEvent(ev))return;
+ const ps=computePollStats(ev);
+ const opt=ps.options.find(o=>o.id===optionId);if(!opt)return;
+ editingEventId=null;
+ convertingFromPoll={pollId,optionId,label:opt.label,voters:opt.voters};
+ $('ev-kind-switch')?.classList.add('hidden');
+ setEventFormKind('event');
+ const slotDef=POLL_SLOTS.find(s=>s.id===opt.slot)||POLL_SLOTS[1];
+ const [st,ed]=slotDef.defaultRange;
+ const cleanTitle=String(ev.meta.title||'').replace(/意願調查|時間調查|調查/g,'').trim()||ev.meta.title;
+ $('ev-form-heading').textContent=`🎯 定案轉為正式揪團`;
+ $('ev-in-title').value=cleanTitle;
+ $('ev-in-date').value=opt.date;
+ if($('ev-in-start'))$('ev-in-start').value=st;
+ if($('ev-in-end'))$('ev-in-end').value=ed;
+ $('ev-in-hours').value=String(computeDurationHoursFromPair(st,ed)||3);
+ $('ev-in-location').value=ev.meta.location||'';
+ $('ev-in-mapurl').value=ev.meta.mapUrl||'';
+ $('ev-in-courts').value='1';
+ $('ev-in-max').value=String(Math.max(10,opt.voters.length));
+ $('ev-in-round').value='1';
+ $('ev-in-courtfee').value='0';
+ $('ev-in-ballfee').value='0';
+ $('ev-in-note').value=ev.meta.note||'';
+ const banner=$('ev-convert-banner');
+ if(banner){
+  const voterNames=opt.voters.map(v=>v.name).join('、');
+  banner.innerHTML=`<strong>🎯 由意願調查定案：${escapeHtml(opt.label)}</strong><br>可於下方補填場地、精確時間與費用（皆選填）。${opt.voters.length?`<label class="checkbox-label" style="margin-top:7px;color:#ecffaa"><input id="ev-convert-import-chk" type="checkbox" checked> 自動將投此時段的 ${opt.voters.length} 位球友加入正式正取名單（${escapeHtml(voterNames)}）</label>`:''}`;
+  banner.classList.remove('hidden');
+ }
+ $('btn-save-event').textContent='✓ 確認定案並建立正式揪團';
  setEventsModalPane('form');
 }
 function editCurrentEvent(){if(activeEventId)openEventForm(activeEventId)}
 function cancelEventForm(){
- editingEventId=null;
+ editingEventId=null;convertingFromPoll=null;
+ $('ev-convert-banner')?.classList.add('hidden');
  if(activeEventId&&eventsMap[activeEventId]){setEventsModalPane('detail');renderEventDetail()}
  else{setEventsModalPane('list');renderEventsList()}
 }
 async function saveEventFromForm(){
+ if(eventFormKind==='poll'){
+  const title=String($('poll-in-title')?.value||'').trim().slice(0,32);
+  if(!title)return showToast('請輸入意願調查名稱');
+  if(!pollDraftOptions.length)return showToast('請至少加入 1 個候選日期與時段');
+  const prev=editingEventId?eventsMap[editingEventId]?.meta:null;
+  const eid=prev?.id||createEventId();
+  const meta={
+   id:eid,
+   kind:'poll',
+   title,
+   date:'',
+   timeRange:'',
+   location:String($('poll-in-location')?.value||'').trim().slice(0,36),
+   mapUrl:sanitizeMapUrl($('poll-in-mapurl')?.value),
+   courtCount:1,
+   durationHours:3,
+   maxPlayers:10,
+   minPlayers:Math.max(2,Math.min(60,Math.round(Number($('poll-in-min')?.value)||4))),
+   courtFee:0,
+   ballFee:0,
+   roundingStep:1,
+   pollOptions:sortPollOptions(pollDraftOptions),
+   decidedOptionId:prev?.decidedOptionId||'',
+   linkedEventId:prev?.linkedEventId||'',
+   note:String($('poll-in-note')?.value||'').trim().slice(0,240),
+   status:prev?.status||'open',
+   linkedRoomId:'',
+   linkedSessionId:'',
+   podiumSummary:null,
+   createdAt:prev?.createdAt||Date.now(),
+   updatedAt:Date.now()
+  };
+  const ok=await saveEventMetaToFirebase(meta);
+  if(!ok)return;
+  editingEventId=null;
+  activeEventId=eid;
+  eventsRole='host';
+  lastEventSignupFeedback=prev?null:{type:'poll_created',title:meta.title};
+  resetPollVoteState();
+  setEventsModalPane('detail');
+  renderEventDetail();
+  showToast(prev?'✅ 已更新意願調查':'✅ 意願調查已建立！快複製連結請大家投票');
+  return;
+ }
  const title=String($('ev-in-title')?.value||'').trim().slice(0,32);
  if(!title)return showToast('請輸入揪團名稱');
+ const startT=String($('ev-in-start')?.value||'').trim();
+ const endT=String($('ev-in-end')?.value||'').trim();
+ const timeRange=(startT&&endT)?`${startT}-${endT}`:(startT||endT||'');
  const prev=editingEventId?eventsMap[editingEventId]?.meta:null;
  const eid=prev?.id||createEventId();
  const meta={
   id:eid,
+  kind:'event',
   title,
   date:String($('ev-in-date')?.value||'').trim().slice(0,20),
-  timeRange:String($('ev-in-time')?.value||'').trim().slice(0,24),
+  timeRange:timeRange.slice(0,24),
   location:String($('ev-in-location')?.value||'').trim().slice(0,36),
   mapUrl:sanitizeMapUrl($('ev-in-mapurl')?.value),
   courtCount:Math.max(1,Math.min(4,Number($('ev-in-courts')?.value)||1)),
   durationHours:Math.max(0.5,Math.min(12,Math.round((Number($('ev-in-hours')?.value)||3)*2)/2)),
   maxPlayers:Math.max(4,Math.min(60,Math.round(Number($('ev-in-max')?.value)||10))),
+  minPlayers:4,
   courtFee:Math.max(0,Math.round(Number($('ev-in-courtfee')?.value)||0)),
   ballFee:Math.max(0,Math.round(Number($('ev-in-ballfee')?.value)||0)),
   roundingStep:[1,5,10].includes(Number($('ev-in-round')?.value))?Number($('ev-in-round')?.value):1,
+  pollOptions:[],
+  decidedOptionId:'',
+  linkedEventId:'',
   note:String($('ev-in-note')?.value||'').trim().slice(0,240),
   status:prev?.status||'open',
   linkedRoomId:prev?.linkedRoomId||'',
@@ -6105,18 +6524,52 @@ async function saveEventFromForm(){
  };
  const ok=await saveEventMetaToFirebase(meta);
  if(!ok)return;
+ let importedCount=0;
+ const conv=convertingFromPoll;
+ if(conv){
+  const shouldImport=!!$('ev-convert-import-chk')?.checked;
+  if(shouldImport&&Array.isArray(conv.voters)&&conv.voters.length){
+   let ts=Date.now();
+   for(let i=0;i<conv.voters.length;i++){
+    const v=conv.voters[i];
+    const su={
+     id:createSignupId(),
+     name:v.name,
+     memberId:v.memberId||null,
+     isGuest:!!v.isGuest,
+     invitedBy:'',
+     hours:meta.durationHours,
+     feeMode:'auto',
+     feeValue:0,
+     paid:false,
+     originallyWaitlist:i>=meta.maxPlayers,
+     createdAt:ts++,
+     updatedAt:Date.now()
+    };
+    const okSu=await saveEventSignupToFirebase(eid,su);
+    if(okSu)importedCount++;
+   }
+  }
+  const origPoll=eventsMap[conv.pollId];
+  if(origPoll){
+   await saveEventMetaToFirebase({...origPoll.meta,status:'closed',decidedOptionId:conv.optionId,linkedEventId:eid});
+  }
+  convertingFromPoll=null;
+  $('ev-convert-banner')?.classList.add('hidden');
+ }
  editingEventId=null;
  activeEventId=eid;
  eventsRole='host';
- lastEventSignupFeedback=prev?null:{type:'created',title:meta.title};
+ lastEventSignupFeedback=prev?null:{type:'created',title:meta.title,importedCount};
  setEventsModalPane('detail');
  renderEventDetail();
- showToast(prev?'✅ 已更新揪團設定':'✅ 揪團已建立！請複製公告或連結傳給球友');
+ showToast(conv?`✅ 已定案轉為正式揪團${importedCount?`（已自動帶入 ${importedCount} 位球友）`:''}`:(prev?'✅ 已更新揪團設定':'✅ 揪團已建立！請複製公告或連結傳給球友'));
 }
 function renderEventDetail(){
  const box=$('ev-detail-body');if(!box)return;
  const ev=activeEventId?eventsMap[activeEventId]:null;
  if(!ev){backToEventsList();return}
+ if(isPollEvent(ev)){renderPollDetail(ev);return}
  const m=ev.meta,sp=computeEventCostSplit(ev);
  const isClosed=m.status==='closed';
  const isHost=eventsRole==='host';
@@ -6141,7 +6594,8 @@ function renderEventDetail(){
 
  let feedbackHtml='';
  if(lastEventSignupFeedback?.type==='created'){
-  feedbackHtml=`<div class="ev-confirm-banner"><strong>🎉 揪團已建立成功！</strong><br>下一步請點下方「📋 複製 LINE 揪團公告」或「🔗 分享報名連結」傳到群組；球友點連結進來會自動進入「🙋 我要報名」畫面，不會誤觸開局或管理按鈕。</div>`;
+  const impNote=lastEventSignupFeedback.importedCount?` 已自動將原調查的 <strong>${lastEventSignupFeedback.importedCount} 位球友</strong>帶入正式正取名單！`:'';
+  feedbackHtml=`<div class="ev-confirm-banner"><strong>🎉 揪團已建立成功！</strong>${impNote}<br>下一步請點下方「📋 複製 LINE 揪團公告」或「🔗 分享報名連結」傳到群組；球友點連結進來會自動進入「🙋 我要報名」畫面，不會誤觸開局或管理按鈕。</div>`;
  }else if(lastEventSignupFeedback?.type==='signed'){
   const fb=lastEventSignupFeedback;
   const priceHint=sp.totalFee>0?`（滿團預估約 $${estFull}/人，打完後依實際時數結算）`:'（費用將於打完後結算）';
@@ -6289,7 +6743,7 @@ function renderEventDetail(){
    <div class="ev-card-top">
     <div>
      <div style="font-size:18px;font-weight:900;color:#fff">${escapeHtml(m.title)}</div>
-     <div class="ev-card-meta">📅 ${escapeHtml(when)}（總時數 ${formatHoursLabel(m.durationHours)}）${m.location?` · 📍 ${escapeHtml(m.location)}`:''}${m.mapUrl?`<a class="ev-map-link" href="${escapeHtml(m.mapUrl)}" target="_blank" rel="noopener noreferrer">🗺️ 開啟地圖</a>`:''} · 🏟️ ${m.courtCount} 場地</div>
+     <div class="ev-card-meta">📅 ${escapeHtml(when)}（總時數 ${formatHoursLabel(m.durationHours)}） · 📍 ${escapeHtml(m.location||'場地待定')}${m.mapUrl?`<a class="ev-map-link" href="${escapeHtml(m.mapUrl)}" target="_blank" rel="noopener noreferrer">🗺️ 開啟地圖</a>`:''} · 🏟️ ${m.courtCount} 場地</div>
      ${m.note?`<div class="ev-card-meta" style="color:#d2e6f7">📝 ${escapeHtml(m.note)}</div>`:''}
     </div>
     <span class="ev-pill ${isClosed?'closed':sp.confirmedCount>=m.maxPlayers?'full':'open'}">${isClosed?'已結團／收款中':sp.confirmedCount>=m.maxPlayers?'已額滿':'開放報名中'}</span>
@@ -6307,6 +6761,296 @@ function renderEventDetail(){
   ${waitlistHtml}
   ${bottomSection}
  `;
+}
+function renderPollDetail(ev){
+ const box=$('ev-detail-body');if(!box||!ev)return;
+ const m=ev.meta,ps=computePollStats(ev);
+ const isClosed=m.status==='closed';
+ const isHost=eventsRole==='host';
+ const isView=eventsRole==='view';
+ const modeTag=$('ev-detail-mode-tag');
+ if(modeTag){
+  modeTag.textContent=isHost?'👑 主揪定案模式':isView?'👀 查看投票統計':'🗳️ 意願調查投票';
+  modeTag.classList.toggle('host',isHost);
+  modeTag.classList.toggle('view',isView);
+ }
+ const members=getClubMemberList(clubData);
+ const voteByMember=new Map();
+ ps.allVotes.forEach(v=>{if(v.memberId)voteByMember.set(v.memberId,v)});
+ const topOpt=ps.options.find(o=>o.isTop)||null;
+ const decidedOpt=m.decidedOptionId?ps.options.find(o=>o.id===m.decidedOptionId):null;
+ const linkedEv=m.linkedEventId&&eventsMap[m.linkedEventId]?eventsMap[m.linkedEventId]:null;
+
+ let feedbackHtml='';
+ if(lastEventSignupFeedback?.type==='poll_created'){
+  feedbackHtml=`<div class="ev-confirm-banner"><strong>🎉 意願調查已建立成功！</strong><br>下一步請點下方「📋 複製 LINE 意願調查公告」或「🔗 分享投票連結」傳到群組；球友點連結進來可直接勾選能打的日期與時段。</div>`;
+ }else if(lastEventSignupFeedback?.type==='poll_voted'){
+  const fb=lastEventSignupFeedback;
+  feedbackHtml=`<div class="ev-confirm-banner"><strong>✅ 「${escapeHtml(fb.name)}」已${fb.updated?'更新':'送出'}意願調查！</strong><br>${fb.cantAttend?'已標記為「這次不克參加（僅回報）」。':`已勾選 <strong>${fb.count}</strong> 個可參加時段。`}隨時可回來點自己名字修改。</div>`;
+ }
+
+ const decidedBanner=(decidedOpt||linkedEv)?`<div class="poll-decided-banner">
+  <div><strong>✅ 本調查已定案${decidedOpt?`：${escapeHtml(decidedOpt.label)}`:''}</strong>${linkedEv?`<br>已轉為正式揪團「${escapeHtml(linkedEv.meta.title)}」`:''}</div>
+  ${linkedEv?`<button type="button" class="btn-mini ok" style="padding:8px 12px" onclick="openEventDetail('${escapeHtml(linkedEv.id)}','${isHost?'host':'player'}')">👉 前往正式揪團</button>`:''}
+ </div>`:'';
+
+ const renderOptionCard=(o,interactive=false)=>{
+  const pct=ps.totalRespondents>0?Math.round(100*o.count/ps.totalRespondents):0;
+  const picked=interactive&&!pollVoteState.cantAttend&&pollVoteState.optionIds.has(o.id);
+  const isDecided=o.id===m.decidedOptionId;
+  const badges=[
+   isDecided?'<span class="ev-pill decided">✅ 已定案</span>':'',
+   !isDecided&&o.isTop?'<span class="ev-pill promo">👑 最高票</span>':'',
+   o.meetsMin?'<span class="ev-pill open">🔥 達標</span>':''
+  ].filter(Boolean).join('');
+  const votersHtml=o.voters.length
+   ?`<div class="poll-voters-row">${o.voters.map(v=>`<span class="poll-voter-chip">${escapeHtml(v.name)}</span>`).join('')}</div>`
+   :`<div class="hint" style="margin:6px 0 0;font-size:11px">尚無人勾選此時段</div>`;
+  const convertBtn=(isHost&&!isClosed&&!interactive)
+   ?`<button type="button" class="btn-mini ok" style="padding:6px 10px" onclick="event.stopPropagation();startConvertPollToEvent('${escapeHtml(m.id)}','${escapeHtml(o.id)}')">🎯 選這天轉正式揪團 (${o.count}人)</button>`
+   :'';
+  return`<div class="poll-opt-card ${interactive?'clickable':''} ${picked?'picked':''} ${!interactive&&o.isTop?'top-choice':''} ${isDecided?'decided':''}" ${interactive?`onclick="togglePollVoteOption('${escapeHtml(o.id)}')"`:''}>
+   <div class="poll-opt-head">
+    <div class="poll-opt-title">
+     ${interactive?`<span class="poll-check-box">${picked?'✓':''}</span>`:''}
+     <span>${escapeHtml(o.label)}</span>
+     ${badges}
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+     <strong style="font:900 17px 'Barlow Condensed','Noto Sans TC',sans-serif;color:${o.meetsMin?'var(--lime)':'#d7eaf8'}">${o.count} 人</strong>
+     ${convertBtn}
+    </div>
+   </div>
+   <div class="poll-bar-track"><div class="poll-bar-fill" style="width:${pct}%"></div></div>
+   ${votersHtml}
+  </div>`;
+ };
+
+ const regChips=members.length?members.map(mem=>{
+  const voted=voteByMember.get(mem.id);
+  const sel=pollVoteState.memberId===mem.id;
+  const sub=mem.title?`<small>${escapeHtml(mem.title)}</small>`:'';
+  const cls=sel?'pending':voted?'signed-lock':'';
+  const prefix=sel?'● ':voted?'✓ ':'';
+  return`<button type="button" class="regular-chip ${cls}" onclick="selectPollVoteMember('${escapeHtml(mem.id)}')">${prefix}${escapeHtml(mem.name)}${sub}</button>`;
+ }).join(''):'<span class="hint" style="margin:0">尚無常用成員名片，可直接在下方輸入暱稱投票。</span>';
+
+ const activeVoterName=pollVoteState.memberId&&clubData?.members?.[pollVoteState.memberId]
+  ?clubData.members[pollVoteState.memberId].name
+  :String(pollVoteState.guestName||'').trim();
+ const voteSubmitText=getPollSubmitBtnLabel(activeVoterName);
+
+ const votingSection=(!isView&&!isClosed)?`<div class="lobby-section">
+  <h3 style="font-size:14px">${isHost?'✋ 代球友填寫／修改意願':'🗳️ 填寫我的意願（點名字 → 複選可打日期）'}</h3>
+  <div class="regular-pick-box" style="margin-bottom:8px">
+   <div class="regular-pick-head"><span>⭐ 常用成員（綠＝已投票，再點可修改｜藍＝目前選取）</span></div>
+   <div class="regular-chips">${regChips}</div>
+  </div>
+  <div style="margin-bottom:9px">
+   <input id="poll-vote-guest" type="text" maxlength="20" value="${escapeHtml(pollVoteState.guestName)}" placeholder="👤 或輸入訪客／朋友暱稱（點上方名片則免填）" oninput="onPollGuestInput(this.value)">
+  </div>
+  <div style="font-size:11px;font-weight:800;color:#9eb3c6;margin-bottom:6px">📅 點選可以打的日期與時段（可複選）：</div>
+  ${ps.options.map(o=>renderOptionCard(o,true)).join('')}
+  <button type="button" class="poll-cant-btn ${pollVoteState.cantAttend?'active':''}" onclick="togglePollCantAttend()">${pollVoteState.cantAttend?'✓ ':''}😅 這幾天都不行（僅回報）</button>
+  <div style="margin-top:8px">
+   <input id="poll-vote-note" type="text" maxlength="40" value="${escapeHtml(pollVoteState.note)}" placeholder="📝 選填備註（例：晚上 7 點後才能到、只能打 2 小時）" oninput="onPollNoteInput(this.value)">
+  </div>
+  <button type="button" id="btn-poll-submit" class="ev-submit-btn" style="margin-top:9px" onclick="submitPollVote('${escapeHtml(m.id)}')">${escapeHtml(voteSubmitText)}</button>
+ </div>`:(isClosed&&!isView?`<div class="lobby-section" style="padding:10px 12px"><p style="margin:0;color:#9eb3c6">🔒 此意願調查已結束${isHost?'（可於下方點「🔓 重新開放調查」繼續收集，或前往已定案的正式揪團）':'（投票已截止，下方可查看最終統計結果）'}。</p></div>`:'');
+
+ const resultsSection=(isView||isHost||isClosed)?`<div class="lobby-section">
+  <h3 style="font-size:14px">${isHost&&!isClosed?'👑 各時段統計與定案開團（點選任一時段即可一鍵轉正式揪團）':'📊 各日期與時段統計'}</h3>
+  ${ps.options.length?ps.options.map(o=>renderOptionCard(o,false)).join(''):'<p class="hint">尚無候選時段</p>'}
+ </div>`:'';
+
+ const optLabelMap=new Map(ps.options.map(o=>[o.id,o.label]));
+ const votersListHtml=ps.allVotes.length?ps.allVotes.map(v=>{
+  const pickedTags=v.cantAttend||!v.optionIds.length
+   ?'<span class="ev-pill closed">😅 本次不克參加</span>'
+   :v.optionIds.filter(id=>optLabelMap.has(id)).map(id=>`<span class="ev-pill poll">${escapeHtml(optLabelMap.get(id))}</span>`).join('');
+  const noteTag=v.note?`<div class="roster-meta" style="margin-top:4px;color:#b8d4ea">💬 ${escapeHtml(v.note)}</div>`:'';
+  const rowActs=(!isView&&(!isClosed||isHost))
+   ?`<div class="ev-signup-right">
+     ${!isClosed?`<button type="button" class="btn-mini" onclick="editPollVoter('${escapeHtml(m.id)}','${escapeHtml(v.id)}')">✏️ 修改</button>`:''}
+     <button type="button" class="btn-mini danger" onclick="deletePollVote('${escapeHtml(m.id)}','${escapeHtml(v.id)}')">刪除</button>
+    </div>`:'';
+  return`<div class="ev-signup-row">
+   <div class="ev-signup-main">
+    <div class="ev-signup-left">
+     <span class="ev-signup-name">${escapeHtml(v.name)}</span>
+     ${v.isGuest?'<span class="ev-pill guest">訪客</span>':''}
+     ${pickedTags}
+    </div>
+    ${rowActs}
+   </div>
+   ${noteTag}
+  </div>`;
+ }).join(''):'<p class="hint" style="text-align:center;padding:12px 0">尚無人回報，快投下第一票！</p>';
+
+ const bottomSection=isHost
+  ?`<div class="ev-share-bar">
+    <button type="button" class="btn-primary" style="margin-top:0" onclick="copyEventLineSummary('poll')">📋 複製 LINE 意願調查公告（含連結）</button>
+    <button type="button" class="btn-save-history" style="margin-top:0" onclick="shareCurrentEventLink()">🔗 分享投票連結</button>
+   </div>
+   <div class="ev-host-drawer" style="margin-top:10px">
+    <div style="font-size:12px;font-weight:900;color:#ffe699">👑 主揪管理控制台</div>
+    <div class="ev-host-actions">
+     <button type="button" class="btn-mini ok" style="padding:10px" onclick="editCurrentEvent()">✏️ 編輯調查／增減日期</button>
+     <button type="button" class="btn-mini warn" style="padding:10px" onclick="toggleEventStatus('${escapeHtml(m.id)}')">${isClosed?'🔓 重新開放調查':'🔒 結束意願調查'}</button>
+     <button type="button" class="btn-mini danger" style="padding:10px;grid-column:1/-1" onclick="requestGuardedDeleteEvent('${escapeHtml(m.id)}')">🗑️ 刪除意願調查</button>
+    </div>
+   </div>`
+  :`<div class="ev-share-bar">
+    <button type="button" class="btn-save-history" style="margin-top:0" onclick="copyEventLineSummary('poll')">📋 複製 LINE 投票統計</button>
+    <button type="button" class="btn-util" onclick="backToEventsList()">← 返回所有揪團</button>
+   </div>`;
+
+ box.innerHTML=`
+  <div class="ev-summary-box">
+   <div class="ev-card-top">
+    <div>
+     <div style="font-size:18px;font-weight:900;color:#fff">🗳️ ${escapeHtml(m.title)}</div>
+     <div class="ev-card-meta">📍 ${escapeHtml(m.location||'場地待定')}${m.mapUrl?`<a class="ev-map-link" href="${escapeHtml(m.mapUrl)}" target="_blank" rel="noopener noreferrer">🗺️ 開啟地圖</a>`:''} · 成團門檻 ${ps.minPlayers} 人</div>
+     ${m.note?`<div class="ev-card-meta" style="color:#d2e6f7">📝 ${escapeHtml(m.note)}</div>`:''}
+    </div>
+    <span class="ev-pill ${isClosed?(m.linkedEventId?'decided':'closed'):'poll'}">${isClosed?(m.linkedEventId?'✅ 已定案開團':'調查已結束'):'🗳️ 意願調查中'}</span>
+   </div>
+   <div class="ev-summary-grid">
+    <div class="ev-stat-tile"><small>已回報人數</small><strong class="lime">${ps.totalRespondents} 人</strong></div>
+    <div class="ev-stat-tile"><small>候選時段</small><strong>${ps.options.length} 組</strong></div>
+    <div class="ev-stat-tile"><small>${topOpt?escapeHtml(topOpt.label):'目前最高票'}</small><strong class="${ps.maxVotes>=ps.minPlayers?'ok':'warn'}">${ps.maxVotes>0?`${ps.maxVotes} 人`:'待投票'}</strong></div>
+   </div>
+  </div>
+  ${decidedBanner}
+  ${feedbackHtml}
+  ${isHost?resultsSection:''}
+  ${!isHost?votingSection:''}
+  ${(isView||(!isHost&&isClosed))?resultsSection:''}
+  <div class="lobby-section" style="margin-bottom:${isHost&&!isClosed?'10px':'0'}">
+   <h3 style="font-size:14px">📋 已回報球友名單（${ps.totalRespondents} 人）</h3>
+   ${votersListHtml}
+  </div>
+  ${isHost?votingSection:''}
+  ${bottomSection}
+ `;
+}
+function getPollSubmitBtnLabel(name){
+ const isEdit=!!pollVoteState.editingVoteId;
+ const n=pollVoteState.optionIds.size;
+ if(!name)return isEdit?'✓ 確認更新意願':'✓ 確認送出意願';
+ if(pollVoteState.cantAttend)return`✓ ${isEdit?'更新':'送出'}「${name}」（這次不克參加）`;
+ return n?`✓ ${isEdit?'更新':'送出'}「${name}」的意願（已選 ${n} 個時段）`:`✓ ${isEdit?'更新':'送出'}「${name}」的意願`;
+}
+function refreshPollSubmitBtn(){
+ const btn=$('btn-poll-submit');if(!btn)return;
+ const name=pollVoteState.memberId&&clubData?.members?.[pollVoteState.memberId]
+  ?clubData.members[pollVoteState.memberId].name
+  :String(pollVoteState.guestName||'').trim();
+ btn.textContent=getPollSubmitBtnLabel(name);
+}
+function selectPollVoteMember(memberId){
+ const ev=activeEventId?eventsMap[activeEventId]:null;if(!ev)return;
+ if(pollVoteState.memberId===memberId){
+  resetPollVoteState();
+  renderPollDetail(ev);
+  return;
+ }
+ const existing=Object.values(ev.votes||{}).find(v=>v.memberId===memberId);
+ pollVoteState={
+  memberId,
+  guestName:'',
+  optionIds:new Set(existing&&!existing.cantAttend?(existing.optionIds||[]):[]),
+  cantAttend:!!existing?.cantAttend,
+  note:existing?.note||'',
+  editingVoteId:existing?.id||''
+ };
+ renderPollDetail(ev);
+ if(existing)showToast(`已載入「${existing.name}」原本的投票紀錄，調整後按送出即可更新`);
+}
+function onPollGuestInput(val){
+ pollVoteState.guestName=val;
+ if(String(val||'').trim()&&pollVoteState.memberId){
+  pollVoteState.memberId='';
+  pollVoteState.editingVoteId='';
+  document.querySelectorAll('#ev-detail-body .regular-chip.pending').forEach(el=>el.classList.remove('pending'));
+ }
+ refreshPollSubmitBtn();
+}
+function onPollNoteInput(val){pollVoteState.note=val}
+function togglePollVoteOption(optId){
+ const ev=activeEventId?eventsMap[activeEventId]:null;if(!ev)return;
+ pollVoteState.cantAttend=false;
+ if(pollVoteState.optionIds.has(optId))pollVoteState.optionIds.delete(optId);
+ else pollVoteState.optionIds.add(optId);
+ renderPollDetail(ev);
+}
+function togglePollCantAttend(){
+ const ev=activeEventId?eventsMap[activeEventId]:null;if(!ev)return;
+ pollVoteState.cantAttend=!pollVoteState.cantAttend;
+ if(pollVoteState.cantAttend)pollVoteState.optionIds.clear();
+ renderPollDetail(ev);
+}
+function editPollVoter(evId,voteId){
+ const ev=eventsMap[evId],v=ev?.votes?.[voteId];
+ if(!ev||!v)return;
+ pollVoteState={
+  memberId:v.memberId&&clubData?.members?.[v.memberId]?v.memberId:'',
+  guestName:v.memberId&&clubData?.members?.[v.memberId]?'':v.name,
+  optionIds:new Set(!v.cantAttend?(v.optionIds||[]):[]),
+  cantAttend:!!v.cantAttend,
+  note:v.note||'',
+  editingVoteId:v.id
+ };
+ renderPollDetail(ev);
+ $('btn-poll-submit')?.scrollIntoView({behavior:'smooth',block:'center'});
+ showToast(`正在修改「${v.name}」的意願`);
+}
+async function submitPollVote(evId){
+ const ev=eventsMap[evId];if(!ev||!isPollEvent(ev))return;
+ if(ev.meta.status==='closed')return showToast('此意願調查已結束');
+ const mem=pollVoteState.memberId?clubData?.members?.[pollVoteState.memberId]:null;
+ const guestName=String(pollVoteState.guestName||'').trim().slice(0,20);
+ const name=mem?mem.name:guestName;
+ if(!name)return showToast('請先點選自己的名字，或輸入訪客暱稱');
+ const validOptIds=new Set((ev.meta.pollOptions||[]).map(o=>o.id));
+ const chosen=[...pollVoteState.optionIds].filter(id=>validOptIds.has(id));
+ const cantAttend=!!pollVoteState.cantAttend;
+ if(!cantAttend&&!chosen.length)return showToast('請至少勾選 1 個可參加的日期時段，或點選「這幾天都不行」');
+ const matchedByName=!mem?findClubMemberByName(clubData,name):null;
+ const resolvedMem=mem||matchedByName;
+ const existingByMem=resolvedMem?Object.values(ev.votes||{}).find(v=>v.memberId===resolvedMem.id):null;
+ const existingByEdit=pollVoteState.editingVoteId?ev.votes?.[pollVoteState.editingVoteId]:null;
+ const existingByName=!resolvedMem?Object.values(ev.votes||{}).find(v=>!v.memberId&&v.name.toLowerCase()===name.toLowerCase()):null;
+ const prev=existingByEdit||existingByMem||existingByName||null;
+ const vid=prev?.id||(resolvedMem?`vm-${resolvedMem.id}`:createVoteId());
+ const vote={
+  id:vid,
+  name,
+  memberId:resolvedMem?resolvedMem.id:null,
+  isGuest:!resolvedMem,
+  optionIds:cantAttend?[]:chosen,
+  cantAttend,
+  note:String(pollVoteState.note||'').trim().slice(0,40),
+  createdAt:prev?.createdAt||Date.now(),
+  updatedAt:Date.now()
+ };
+ const ok=await saveEventVoteToFirebase(evId,vote);
+ if(!ok)return;
+ resetPollVoteState();
+ lastEventSignupFeedback={type:'poll_voted',name,updated:!!prev,cantAttend,count:chosen.length};
+ renderPollDetail(eventsMap[evId]);
+ showToast(prev?`✅ 已更新「${name}」的意願`:`✅ 「${name}」已完成投票！`);
+}
+async function deletePollVote(evId,voteId){
+ const ev=eventsMap[evId],v=ev?.votes?.[voteId];
+ if(!ev||!v)return;
+ if(!confirm(`確定刪除「${v.name}」的投票紀錄嗎？`))return;
+ const ok=await deleteEventVoteFromFirebase(evId,voteId);
+ if(ok){
+  if(pollVoteState.editingVoteId===voteId)resetPollVoteState();
+  renderPollDetail(eventsMap[evId]);
+  showToast(`已刪除「${v.name}」的投票紀錄`);
+ }
 }
 function captureEventDraftInputs(){
  return{
@@ -6440,32 +7184,38 @@ async function toggleEventStatus(evId){
  const ev=eventsMap[evId];if(!ev)return;
  const nextStatus=ev.meta.status==='closed'?'open':'closed';
  const ok=await saveEventMetaToFirebase({...ev.meta,status:nextStatus});
- if(ok){renderEventDetail();showToast(nextStatus==='closed'?'已將揪團標記為結團':'已重新開放揪團報名')}
+ if(ok){
+  renderEventDetail();
+  const isPoll=isPollEvent(ev);
+  showToast(isPoll?(nextStatus==='closed'?'已結束此意願調查':'已重新開放意願調查'):(nextStatus==='closed'?'已將揪團標記為結團':'已重新開放揪團報名'));
+ }
 }
 function requestGuardedDeleteEvent(evId){
  const ev=eventsMap[evId];if(!ev)return;
+ const isPoll=isPollEvent(ev);
  openGuardConfirm({
-  title:`🗑️ 確認刪除揪團「${ev.meta.title}」？`,
-  desc:'刪除後此揪團的報名名單與分錢紀錄將會一併移除（已存入球友檔案的生涯戰績不受影響）。為避免誤觸，請等待 5 秒後再按下確認。',
-  confirmText:'✓ 確認永久刪除揪團',
+  title:`🗑️ 確認刪除${isPoll?'意願調查':'揪團'}「${ev.meta.title}」？`,
+  desc:isPoll?'刪除後此意願調查的所有投票紀錄將會一併移除（已轉出的正式揪團不受影響）。為避免誤觸，請等待 5 秒後再按下確認。':'刪除後此揪團的報名名單與分錢紀錄將會一併移除（已存入球友檔案的生涯戰績不受影響）。為避免誤觸，請等待 5 秒後再按下確認。',
+  confirmText:isPoll?'✓ 確認永久刪除意願調查':'✓ 確認永久刪除揪團',
   seconds:5,
   onConfirm:async()=>{
    const ok=await deleteEventFromFirebase(evId);
-   if(ok){backToEventsList();showToast('已刪除揪團')}
+   if(ok){backToEventsList();showToast(isPoll?'已刪除意願調查':'已刪除揪團')}
   }
  });
 }
 async function shareCurrentEventLink(){
  if(!activeEventId)return;
  const ev=eventsMap[activeEventId];
+ const isPoll=isPollEvent(ev);
  const url=getEventShareUrl(activeEventId);
- if(navigator.share){try{await navigator.share({title:`匹克球揪團：${ev?.meta?.title||''}`,url});return}catch{}}
- try{await navigator.clipboard.writeText(url);showToast('✅ 已複製揪團報名連結')}catch{prompt('複製揪團連結',url)}
+ if(navigator.share){try{await navigator.share({title:`${isPoll?'匹克球意願調查':'匹克球揪團'}：${ev?.meta?.title||''}`,url});return}catch{}}
+ try{await navigator.clipboard.writeText(url);showToast(isPoll?'✅ 已複製意願調查投票連結':'✅ 已複製揪團報名連結')}catch{prompt(isPoll?'複製投票連結':'複製揪團連結',url)}
 }
 async function copyEventLineSummary(mode=null){
  const ev=activeEventId?eventsMap[activeEventId]:null;if(!ev)return;
  const text=buildEventLineSummary(ev,mode);
- const label=mode==='settlement'?'LINE 收款明細':mode==='recruit'?'LINE 揪團公告':'LINE 公告與明細';
+ const label=isPollEvent(ev)?'LINE 意願調查公告':(mode==='settlement'?'LINE 收款明細':mode==='recruit'?'LINE 揪團公告':'LINE 公告與明細');
  try{await navigator.clipboard.writeText(text);showToast(`✅ 已複製 ${label}`)}catch{prompt(`複製 ${label}`,text)}
 }
 function requestGuardedLaunchFromEvent(evId){
