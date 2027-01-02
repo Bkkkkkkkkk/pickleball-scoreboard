@@ -3489,6 +3489,7 @@ async function triggerPodiumReveal(){
   closeStatsModal();
   playPodiumReveal(n,true);
   await saveStateToFirebase(n);
+  autoSaveSessionToClub(n,{reason:'podium',minMatches:1,showToastOnSave:true});
  }finally{setTimeout(()=>setBusyLock(false),350)}
 }
 function showToast(msg){const e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(e._timer);e._timer=setTimeout(()=>e.classList.remove('show'),2600)}
@@ -4626,6 +4627,7 @@ async function dispatchAction(action,targetCourtId=null){
    const remoteCourt=await fetchLatestCourtFromFirebase(cid);
    const baseCourt=remoteCourt||getCourtObj(currentState,cid);
    if(!currentState.initialized)return showToast('請先開局');
+   const prevWinner=baseCourt?.winner||null;
    const nextCourt=processCourtLogic(baseCourt,a,currentState.targetScore||7,!!currentState.winByTwo);
    nextCourt.updatedAt=Date.now();
    const next=clone(currentState);
@@ -4633,16 +4635,23 @@ async function dispatchAction(action,targetCourtId=null){
    syncPrimaryCourtToTop(next);
    currentState=next;
    render(next,true);
-   await saveCourtToFirebase(cid,nextCourt);
+   const saved=await saveCourtToFirebase(cid,nextCourt);
+   if(saved&&!prevWinner&&nextCourt.winner){
+    autoSaveSessionToClub(next,{reason:'winner',minMatches:3,refreshRemoteState:true});
+   }
   }else{
    const latest=await fetchLatestStateFromFirebase();
    const base=ensureCourts(latest?.initialized?latest:currentState);
    if(!base.initialized)return showToast('請先開局');
+   const prevWinner=base.courts?.[cid]?.winner||null;
    const next=processLogic(base,a,cid);
    next.updatedAt=Date.now();
    currentState=next;
    render(next,true);
-   await saveStateToFirebase(next);
+   const saved=await saveStateToFirebase(next);
+   if(saved&&!prevWinner&&next.courts?.[cid]?.winner){
+    autoSaveSessionToClub(next,{reason:'winner',minMatches:3});
+   }
   }
  }finally{setTimeout(()=>setBusyLock(false),350)}
 }
@@ -4773,7 +4782,10 @@ async function handleNextMatch(targetCourtId=null){
   if(rankingBefore&&winner){n.rankingReveal={id:now,courtId:cid,pointsMode:ptsMode,bonusTags,winnerIds,before:rankingBefore,after:rankingSnapshot(n)}}else delete n.rankingReveal;
   currentState=n;render(n);
   const saved=await saveStateToFirebase(n);
-  if(saved&&(selectedCourtView===cid||!isMultiCourt(n)))playPostMatchSequence(n);
+  if(saved){
+   if(selectedCourtView===cid||!isMultiCourt(n))playPostMatchSequence(n);
+   autoSaveSessionToClub(n,{reason:'match',minMatches:3});
+  }
  }finally{setTimeout(()=>setBusyLock(false),400)}
 }
 function openStatsModal(){if(currentState.mode==='standard'||!currentState.players?.length)return;hideModals();renderStatsTable();$('stats-modal').classList.remove('hidden')}
@@ -5184,7 +5196,8 @@ function normalizeClubData(raw,id=CLUB_ID){
     podiumTop3:Array.isArray(v.podiumTop3)?v.podiumTop3:[],
     specialAwards:Array.isArray(v.specialAwards)?v.specialAwards:[],
     entries:Array.isArray(v.entries)?v.entries:(v.entries&&typeof v.entries==='object'?Object.values(v.entries):[]),
-    matchLogs:Array.isArray(v.matchLogs)?v.matchLogs:(v.matchLogs&&typeof v.matchLogs==='object'?Object.values(v.matchLogs):[])
+    matchLogs:Array.isArray(v.matchLogs)?v.matchLogs:(v.matchLogs&&typeof v.matchLogs==='object'?Object.values(v.matchLogs):[]),
+    autoSaved:!!v.autoSaved
    };
   });
  }
@@ -5256,7 +5269,7 @@ async function deleteMemberFromFirebase(mid,id=CLUB_ID){
   return true;
  }catch{showToast('⚠️ 移除失敗，請檢查連線');return false}
 }
-async function saveSessionToFirebase(session,id=CLUB_ID){
+async function saveSessionToFirebase(session,id=CLUB_ID,silent=false){
  const cid=sanitizeClubId(id)||DEFAULT_CLUB_ID;
  try{
   const r=await fetchWithTimeout(`${FIREBASE_DB_URL}/clubs/${encodeURIComponent(cid)}/sessions/${encodeURIComponent(session.id)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(session)});
@@ -5264,7 +5277,7 @@ async function saveSessionToFirebase(session,id=CLUB_ID){
   if(!clubData)clubData=normalizeClubData({},cid);
   clubData.sessions[session.id]=session;
   return true;
- }catch{showToast('⚠️ 歷史紀錄儲存失敗，請檢查連線');return false}
+ }catch{if(!silent)showToast('⚠️ 歷史紀錄儲存失敗，請檢查連線');return false}
 }
 async function deleteSessionFromFirebase(sid,id=CLUB_ID){
  const cid=sanitizeClubId(id)||DEFAULT_CLUB_ID;
@@ -5771,22 +5784,27 @@ function getSessionIdForState(state){
  state.sessionId=fallback;
  return fallback;
 }
-function isCurrentSessionSavedInClub(){
- if(!clubData?.sessions||!currentState?.initialized)return false;
+function getCurrentSavedSessionInClub(){
+ if(!clubData?.sessions||!currentState?.initialized)return null;
  const sid=currentState.sessionId;
- return !!(sid&&clubData.sessions[sid]);
+ return (sid&&clubData.sessions[sid])||null;
+}
+function isCurrentSessionSavedInClub(){
+ return !!getCurrentSavedSessionInClub();
 }
 function updateSaveHistoryButtons(){
- const saved=isCurrentSessionSavedInClub();
+ const savedSes=getCurrentSavedSessionInClub();
+ const saved=!!savedSes;
+ const isAuto=!!savedSes?.autoSaved;
  const sBtn=$('btn-stats-save-history');
  if(sBtn){
   sBtn.classList.toggle('saved',saved);
-  sBtn.textContent=saved?'✅ 已存入歷史紀錄（點擊更新）':'💾 存入球友歷史紀錄';
+  sBtn.textContent=saved?(isAuto?'✅ 已自動存入紀錄（補建新朋友／手動更新）':'✅ 已存入歷史紀錄（點擊更新）'):'💾 存入球友歷史紀錄';
  }
  const pBtn=$('btn-podium-save-history');
  if(pBtn){
   pBtn.classList.toggle('saved',saved);
-  pBtn.textContent=saved?'✅ 已存入紀錄':'💾 存入紀錄';
+  pBtn.textContent=saved?(isAuto?'✅ 已自動存入':'✅ 已存入紀錄'):'💾 存入紀錄';
  }
 }
 function syncAllProfileViews(){
@@ -6173,6 +6191,7 @@ function renderClubSessionsTab(){
   const pCnt=Math.max(Number(ses.playerCount)||0,(ses.entries||[]).length);
   const sw=getSessionSizeWeight(pCnt);
   const weightTag=sw<1?` · ⚖️ 小局權重 ×${sw}（不計冠軍王）`:'';
+  const autoTag=ses.autoSaved?' · ⚡ 自動同步':'';
   const podiumStr=(ses.podiumTop3||[]).length?ses.podiumTop3.map((p,i)=>`${['🥇','🥈','🥉'][(p.rank||i+1)-1]||''} ${escapeHtml(p.name)}${p.isTied?'(並列)':''} (${isPts?p.avgPointsText+' PTS':p.rateText})`).join('　'):'無前三名紀錄';
   const spList=Array.isArray(ses.specialAwards)?ses.specialAwards.filter(a=>!a.vacant&&a.winners?.length):[];
   const specialLine=spList.length?`<div class="session-special-line">${spList.map(a=>{
@@ -6187,7 +6206,7 @@ function renderClubSessionsTab(){
    const awTags=`${e.wonUpsetAward?' ⚡黑馬':''}${e.wonEliteAward?' 🎯殺手':''}${e.wonCloseAward?' 🥟鍋貼':''}`;
    return`<div class="session-entry-row"><strong>#${e.rank||'-'}${e.isTied?'(並列)':''} ${escapeHtml(curName)}${awTags}</strong><span>${rec}</span></div>`;
   }).join('')}<div style="text-align:right;margin-top:4px"><button type="button" class="btn-mini danger" onclick="event.stopPropagation();deleteClubSession('${escapeHtml(ses.id)}')">🗑️ 刪除此筆球聚</button></div></div>`:'';
-  return`<div class="session-card"><div class="session-head" onclick="toggleSessionDetail('${escapeHtml(ses.id)}')"><div><div class="session-title">📅 ${escapeHtml(ses.dateText||'未註記日期')} · ${modeStr}</div><div class="session-sub">共 ${ses.totalMatches} 場 · ${ses.playerCount} 人參與 · 已登錄 ${(ses.entries||[]).length} 位常用成員${weightTag}</div></div><button type="button" class="btn-mini">${open?'收合 ▲':'展開 ▼'}</button></div><div class="session-podium-line">${podiumStr}</div>${specialLine}${detail}</div>`;
+  return`<div class="session-card"><div class="session-head" onclick="toggleSessionDetail('${escapeHtml(ses.id)}')"><div><div class="session-title">📅 ${escapeHtml(ses.dateText||'未註記日期')} · ${modeStr}</div><div class="session-sub">共 ${ses.totalMatches} 場 · ${ses.playerCount} 人參與 · 已登錄 ${(ses.entries||[]).length} 位常用成員${weightTag}${autoTag}</div></div><button type="button" class="btn-mini">${open?'收合 ▲':'展開 ▼'}</button></div><div class="session-podium-line">${podiumStr}</div>${specialLine}${detail}</div>`;
  }).join('');
 }
 function renderClubManageTab(){
@@ -6297,11 +6316,12 @@ function renderSaveHistoryModal(){
  const {standings,all,podiumIdMap,specialAwardMap}=buildSessionStandingBundle(currentState);
  const ptsMode=standings.pointsMode;
  const sid=getSessionIdForState(currentState);
- const alreadySaved=!!clubData?.sessions?.[sid];
+ const existingSes=clubData?.sessions?.[sid]||null;
+ const alreadySaved=!!existingSes;
  $('save-hist-summary').textContent=`本次共 ${standings.totalMatches} 場 · ${ptsMode?'積分模式':'勝率模式'}（${currentState.targetScore}分${currentState.winByTwo?' Deuce':''}）`;
  const note=$('save-hist-update-note');
  note.classList.toggle('hidden',!alreadySaved);
- note.textContent=alreadySaved?'ℹ️ 本次球聚已存過紀錄，再次確認將「覆蓋更新」為最新戰績，絕不會重複加倍計算。':'';
+ note.textContent=alreadySaved?(existingSes.autoSaved?'⚡ 系統已自動同步最新戰績到雲端！若需幫下方新朋友建立名片並一併入榜，請勾選後按下更新（絕不會重複計算）。':'ℹ️ 本次球聚已存過紀錄，再次確認將「覆蓋更新」為最新戰績，絕不會重複加倍計算。'):'';
  const regulars=[],guests=[];
  all.forEach(p=>{
   const liveP=currentState.players[p.id];
@@ -6327,24 +6347,12 @@ function renderSaveHistoryModal(){
  }
  $('btn-confirm-save-history').textContent=alreadySaved?'✓ 更新本次雲端歷史紀錄':'✓ 確認存入雲端歷史紀錄';
 }
-async function confirmSaveSessionToClub(){
- const {standings,all,podiumIdMap,specialAwardMap}=buildSessionStandingBundle(currentState);
- if(!all.length)return showToast('尚無完賽紀錄');
- const checkedGuestIds=new Set([...document.querySelectorAll('.save-hist-guest-chk:checked')].map(el=>Number(el.dataset.pid)));
- const latest=await fetchClubFromFirebase(CLUB_ID);
- if(latest)clubData=latest;
+function buildClubSessionPayload(state,club,bundle,autoSaved=false){
+ const {standings,all,podiumIdMap,specialAwardMap}=bundle;
  const entries=[];
- let promoted=0;
  for(const p of all){
-  const liveP=currentState.players[p.id];
-  let matched=(liveP?.memberId&&clubData.members?.[liveP.memberId])?clubData.members[liveP.memberId]:findClubMemberByName(clubData,p.name);
-  if(!matched&&checkedGuestIds.has(p.id)){
-   const mid=createMemberId();
-   matched={id:mid,name:p.name,title:'',quote:'',createdAt:Date.now()+promoted,updatedAt:Date.now()};
-   const savedM=await saveMemberToFirebase(matched);
-   if(!savedM)return;
-   promoted++;
-  }
+  const liveP=state.players?.[p.id];
+  const matched=(liveP?.memberId&&club?.members?.[liveP.memberId])?club.members[liveP.memberId]:findClubMemberByName(club,p.name);
   if(!matched)continue;
   if(liveP){liveP.memberId=matched.id;liveP.title=matched.title||'';liveP.quote=matched.quote||''}
   const aw=specialAwardMap.get(p.id)||{upset:false,elite:false,close:false};
@@ -6358,22 +6366,21 @@ async function confirmSaveSessionToClub(){
    wonUpsetAward:!!aw.upset,wonEliteAward:!!aw.elite,wonCloseAward:!!aw.close
   });
  }
- if(!entries.length)return showToast('沒有可寫入的常用成員（請先建立名片或勾選下方新朋友）');
- const sid=getSessionIdForState(currentState);
+ const sid=getSessionIdForState(state);
  const now=new Date();
  const dateText=`${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
  const pidToMemberId=new Map();
- (currentState.players||[]).forEach((pl,idx)=>{
+ (state.players||[]).forEach((pl,idx)=>{
   if(!pl)return;
-  const m=(pl.memberId&&clubData.members?.[pl.memberId])?clubData.members[pl.memberId]:findClubMemberByName(clubData,pl.name);
+  const m=(pl.memberId&&club?.members?.[pl.memberId])?club.members[pl.memberId]:findClubMemberByName(club,pl.name);
   if(m)pidToMemberId.set(idx,m.id);
  });
- const rawLogs=Array.isArray(currentState.matchLogs)?[...currentState.matchLogs]:[];
- if(currentState.mode!=='standard'){
-  for(const cid of currentState.activeCourts||['A']){
-   const c=currentState.courts?.[cid];
+ const rawLogs=Array.isArray(state.matchLogs)?[...state.matchLogs]:[];
+ if(state.mode!=='standard'){
+  for(const cid of state.activeCourts||['A']){
+   const c=state.courts?.[cid];
    if(c?.winner&&Array.isArray(c.courtSlots)&&c.courtSlots.length===4){
-    rawLogs.push(buildMatchLogRecord(currentState,c,c.winner,c.courtSlots,Date.now()));
+    rawLogs.push(buildMatchLogRecord(state,c,c.winner,c.courtSlots,Date.now()));
    }
   }
  }
@@ -6390,17 +6397,107 @@ async function confirmSaveSessionToClub(){
  })).filter(ml=>ml.teamA.length===2&&ml.teamB.length===2);
  const sessionObj={
   id:sid,savedAt:Date.now(),dateText,
-  mode:currentState.mode,scoringMode:standings.pointsMode?'points':'winrate',
-  targetScore:currentState.targetScore||7,winByTwo:!!currentState.winByTwo,
+  mode:state.mode,scoringMode:standings.pointsMode?'points':'winrate',
+  targetScore:state.targetScore||7,winByTwo:!!state.winByTwo,
   totalMatches:standings.totalMatches,playerCount:standings.qualifiedCount,
   podiumTop3:standings.top3.map(p=>({name:p.name,rank:p.rank,isTied:!!p.isTied,avgPointsText:p.avgPointsText,rateText:p.rateText,wins:p.wins,losses:p.losses,games:p.games})),
   specialAwards:(standings.specialAwards||[]).map(a=>({
    key:a.key,name:a.name,vacant:!!a.vacant,count:a.count||0,
-   winners:(a.winners||[]).map(w=>({name:w.name,memberId:currentState.players?.[w.id]?.memberId||null}))
+   winners:(a.winners||[]).map(w=>({name:w.name,memberId:pidToMemberId.get(w.id)||null}))
   })),
   entries,
-  matchLogs:savedMatchLogs
+  matchLogs:savedMatchLogs,
+  autoSaved:!!autoSaved
  };
+ return{sid,entries,sessionObj};
+}
+let autoSaveRunning=false;
+let autoSavePending=null;
+async function autoSaveSessionToClub(state,opts={}){
+ const cfg={
+  reason:opts.reason||'match',
+  minMatches:Number.isFinite(opts.minMatches)?opts.minMatches:3,
+  minRegulars:Number.isFinite(opts.minRegulars)?opts.minRegulars:2,
+  showToastOnSave:!!opts.showToastOnSave,
+  refreshRemoteState:!!opts.refreshRemoteState
+ };
+ if(!state||!state.initialized||state.mode==='standard'||!Array.isArray(state.players)||state.players.length<4)return false;
+ if(autoSaveRunning){
+  autoSavePending={
+   state,
+   opts:{
+    reason:cfg.reason,
+    minMatches:autoSavePending?Math.min(autoSavePending.opts.minMatches,cfg.minMatches):cfg.minMatches,
+    minRegulars:autoSavePending?Math.min(autoSavePending.opts.minRegulars,cfg.minRegulars):cfg.minRegulars,
+    showToastOnSave:!!(autoSavePending?.opts?.showToastOnSave||cfg.showToastOnSave),
+    refreshRemoteState:!!(autoSavePending?.opts?.refreshRemoteState||cfg.refreshRemoteState)
+   }
+  };
+  return false;
+ }
+ autoSaveRunning=true;
+ try{
+  let targetState=ensureCourts(clone(state));
+  if(cfg.refreshRemoteState&&ROOM_ID){
+   try{
+    const fresh=await fetchLatestStateFromFirebase();
+    if(fresh?.initialized)targetState=ensureCourts(fresh);
+   }catch{}
+  }
+  const bundle=buildSessionStandingBundle(targetState);
+  if(!bundle.all.length||bundle.standings.totalMatches<cfg.minMatches)return false;
+  try{
+   const latestClub=await fetchClubFromFirebase(CLUB_ID);
+   if(latestClub)clubData=latestClub;
+  }catch{}
+  if(!clubData)clubData=normalizeClubData({},CLUB_ID);
+  const {sid,entries,sessionObj}=buildClubSessionPayload(targetState,clubData,bundle,true);
+  if(entries.length<cfg.minRegulars)return false;
+  const existing=clubData?.sessions?.[sid];
+  if(existing&&existing.autoSaved===false)sessionObj.autoSaved=false;
+  const ok=await saveSessionToFirebase(sessionObj,CLUB_ID,true);
+  if(ok){
+   if(currentState?.sessionId===sid)currentState.clubId=CLUB_ID;
+   if(targetState.eventId){
+    try{await linkSessionPodiumToEvent(targetState.eventId,sid,sessionObj)}catch{}
+   }
+   syncAllProfileViews();
+   if(cfg.showToastOnSave){
+    showToast(`⚡ 已自動存入雲端紀錄（${entries.length} 位球友）`);
+   }
+   return true;
+  }
+  return false;
+ }finally{
+  autoSaveRunning=false;
+  if(autoSavePending){
+   const nextJob=autoSavePending;
+   autoSavePending=null;
+   setTimeout(()=>autoSaveSessionToClub(nextJob.state,nextJob.opts),0);
+  }
+ }
+}
+async function confirmSaveSessionToClub(){
+ const bundle=buildSessionStandingBundle(currentState);
+ if(!bundle.all.length)return showToast('尚無完賽紀錄');
+ const checkedGuestIds=new Set([...document.querySelectorAll('.save-hist-guest-chk:checked')].map(el=>Number(el.dataset.pid)));
+ const latest=await fetchClubFromFirebase(CLUB_ID);
+ if(latest)clubData=latest;
+ let promoted=0;
+ for(const p of bundle.all){
+  const liveP=currentState.players[p.id];
+  const matched=(liveP?.memberId&&clubData.members?.[liveP.memberId])?clubData.members[liveP.memberId]:findClubMemberByName(clubData,p.name);
+  if(!matched&&checkedGuestIds.has(p.id)){
+   const mid=createMemberId();
+   const newMember={id:mid,name:p.name,title:'',quote:'',createdAt:Date.now()+promoted,updatedAt:Date.now()};
+   const savedM=await saveMemberToFirebase(newMember);
+   if(!savedM)return;
+   if(liveP){liveP.memberId=newMember.id;liveP.title='';liveP.quote=''}
+   promoted++;
+  }
+ }
+ const {sid,entries,sessionObj}=buildClubSessionPayload(currentState,clubData,bundle,false);
+ if(!entries.length)return showToast('沒有可寫入的常用成員（請先建立名片或勾選下方新朋友）');
  const ok=await saveSessionToFirebase(sessionObj);
  if(ok){
   currentState.clubId=CLUB_ID;
